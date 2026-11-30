@@ -1,4 +1,3 @@
-const bcrypt = require('bcryptjs');
 const asyncHandler = require('../middleware/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const { ok, paginated } = require('../utils/response');
@@ -16,23 +15,20 @@ const submit = asyncHandler(async (req, res) => {
     type,
     title,
     content,
-    isAnonymous,
+    submitterEmployeeCode,
     submitterName,
     submitterEmail,
     submitterPhone,
     submitterDepartment,
-    lookupPin,
   } = req.body;
 
   if (!type || !['gop_y', 'phan_anh', 'to_cao'].includes(type)) {
     throw new ApiError(400, 'Loại phản ánh không hợp lệ.');
   }
   if (!title || !content) throw new ApiError(400, 'Vui lòng nhập tiêu đề và nội dung.');
-  if (!isAnonymous && (!submitterName || !submitterEmail)) {
-    throw new ApiError(400, 'Vui lòng cung cấp họ tên và email liên hệ, hoặc chọn gửi ẩn danh.');
-  }
-  if (!lookupPin || lookupPin.length < 4) {
-    throw new ApiError(400, 'Vui lòng đặt mã PIN (tối thiểu 4 số) để tra cứu trạng thái xử lý sau này.');
+  if (typeof submitterName !== 'string' || !submitterName.trim() ||
+      typeof submitterEmployeeCode !== 'string' || !submitterEmployeeCode.trim()) {
+    throw new ApiError(400, 'Vui lòng nhập họ tên và mã nhân viên.');
   }
 
   let trackingCode;
@@ -49,20 +45,18 @@ const submit = asyncHandler(async (req, res) => {
     size: f.size,
   }));
 
-  const lookupPinHash = await bcrypt.hash(String(lookupPin), 10);
-
   const item = await Feedback.create({
     type,
     trackingCode,
     title,
     content,
     attachments,
-    isAnonymous: !!isAnonymous,
-    submitterName: isAnonymous ? '' : submitterName,
-    submitterEmail: isAnonymous ? '' : submitterEmail,
-    submitterPhone: isAnonymous ? '' : submitterPhone,
-    submitterDepartment: isAnonymous ? '' : submitterDepartment,
-    lookupPinHash,
+    isAnonymous: false,
+    submitterName: submitterName.trim(),
+    submitterEmployeeCode: submitterEmployeeCode.trim(),
+    submitterEmail,
+    submitterPhone,
+    submitterDepartment,
     ipAddress: req.ip,
   });
 
@@ -74,16 +68,13 @@ const submit = asyncHandler(async (req, res) => {
   );
 });
 
-// POST /api/public/feedback/track - tra cứu trạng thái bằng mã + PIN
+// POST /api/public/feedback/track - tra cứu trạng thái bằng mã tra cứu
 const track = asyncHandler(async (req, res) => {
-  const { trackingCode, lookupPin } = req.body;
-  if (!trackingCode || !lookupPin) throw new ApiError(400, 'Vui lòng nhập mã tra cứu và mã PIN.');
+  const { trackingCode } = req.body;
+  if (typeof trackingCode !== 'string' || !trackingCode.trim()) throw new ApiError(400, 'Vui lòng nhập mã tra cứu.');
 
-  const item = await Feedback.findOne({ trackingCode: trackingCode.toUpperCase().trim() }).select('+lookupPinHash');
+  const item = await Feedback.findOne({ trackingCode: trackingCode.toUpperCase().trim() });
   if (!item) throw new ApiError(404, 'Không tìm thấy phản ánh với mã tra cứu này.');
-
-  const isMatch = await bcrypt.compare(String(lookupPin), item.lookupPinHash || '');
-  if (!isMatch) throw new ApiError(401, 'Mã PIN không đúng.');
 
   ok(res, {
     trackingCode: item.trackingCode,

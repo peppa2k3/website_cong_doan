@@ -30,6 +30,7 @@ const feedbackSchema = new mongoose.Schema(
     ],
     isAnonymous: { type: Boolean, default: false },
     submitterName: { type: String, default: '' },
+    submitterEmployeeCode: { type: String, trim: true },
     submitterEmail: { type: String, default: '' },
     submitterPhone: { type: String, default: '' },
     submitterDepartment: { type: String, default: '' },

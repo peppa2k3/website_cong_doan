@@ -29,7 +29,7 @@ function hashToken(token) {
 
 /** Sinh mã tra cứu ngắn, dễ đọc cho góp ý/phản ánh/tố cáo, vd: PA-7K3F9D */
 function generateTrackingCode(prefix) {
-  const rand = crypto.randomBytes(4).toString('hex').toUpperCase().slice(0, 6);
+  const rand = crypto.randomBytes(12).toString('hex').toUpperCase();
   return `${prefix}-${rand}`;
 }
 

@@ -12,7 +12,6 @@ import {
   Lock,
   User,
   Building,
-  KeyRound,
   FileText,
   AlertCircle,
   Sparkles,
@@ -25,12 +24,10 @@ const EMPTY_FORM = {
   type: 'gop_y',
   title: '',
   content: '',
-  isAnonymous: false,
   submitterName: '',
-  submitterEmail: '',
+  submitterEmployeeCode: '',
   submitterPhone: '',
   submitterDepartment: '',
-  lookupPin: '',
 };
 
 export default function ContactPage() {
@@ -53,13 +50,8 @@ export default function ContactPage() {
     e.preventDefault();
     setError('');
 
-    if (form.lookupPin.length < 4) {
-      setError('Vui lòng đặt mã PIN gồm ít nhất 4 chữ số để tra cứu trạng thái xử lý.');
-      return;
-    }
-
-    if (!form.isAnonymous && (!form.submitterName || !form.submitterEmail)) {
-      setError('Vui lòng nhập Họ tên và Email, hoặc chọn tính năng "Gửi ẩn danh".');
+    if (!form.submitterName.trim() || !form.submitterEmployeeCode.trim()) {
+      setError('Vui lòng nhập họ tên và mã nhân viên.');
       return;
     }
 
@@ -160,7 +152,7 @@ export default function ContactPage() {
                   <span>Cam kết bảo mật thông tin</span>
                 </div>
                 <p className="text-xs leading-relaxed text-slate-300">
-                  Thông tin góp ý, phản ánh được bảo mật và chỉ cán bộ Công đoàn có thẩm quyền mới được tiếp cận. Bạn có thể chọn <strong>gửi ẩn danh</strong> nếu muốn.
+                  Thông tin góp ý, phản ánh được bảo mật và chỉ cán bộ Công đoàn có thẩm quyền mới được tiếp cận. Hãy giữ riêng mã tra cứu của bạn.
                 </p>
               </div>
             </div>
@@ -181,9 +173,9 @@ export default function ContactPage() {
                     Nội dung của bạn đã được chuyển đến Ban Chấp hành Công đoàn. Vui lòng lưu lại <strong>Mã tra cứu</strong> bên dưới để theo dõi tiến độ xử lý.
                   </p>
 
-                  <div className="mx-auto my-6 flex w-fit items-center gap-3 rounded-xl bg-white px-5 py-3 shadow-md border border-emerald-200">
-                    <span className="font-mono text-xl font-extrabold text-sky-700 tracking-wider">
-                      {result.trackingCode || result.code || 'MN-88392'}
+                  <div className="mx-auto my-6 flex w-fit max-w-full items-center gap-3 rounded-xl bg-white px-5 py-3 shadow-md border border-emerald-200">
+                    <span className="min-w-0 break-all font-mono text-base font-extrabold text-sky-700">
+                      {result.trackingCode}
                     </span>
                     <button
                       type="button"
@@ -305,23 +297,6 @@ export default function ContactPage() {
                     )}
                   </div>
 
-                  {/* Tùy chọn Ẩn danh */}
-                  <div className="pt-2">
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
-                        checked={form.isAnonymous}
-                        onChange={(e) => setForm({ ...form, isAnonymous: e.target.checked })}
-                      />
-                      <span className="text-xs font-bold text-slate-700">
-                        Gửi ẩn danh (Không cung cấp thông tin cá nhân)
-                      </span>
-                    </label>
-                  </div>
-
-                  {/* Thông tin người gửi (Nếu không ẩn danh) */}
-                  {!form.isAnonymous && (
                     <div className="grid grid-cols-1 gap-4 rounded-xl bg-slate-50 p-4 border border-slate-200/80 sm:grid-cols-2">
                       <div>
                         <label className="mb-1 block text-xs font-bold text-slate-700">
@@ -331,7 +306,7 @@ export default function ContactPage() {
                           <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                           <input
                             type="text"
-                            required={!form.isAnonymous}
+                            required
                             className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-2 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
                             placeholder="Nguyễn Văn A"
                             value={form.submitterName}
@@ -342,23 +317,23 @@ export default function ContactPage() {
 
                       <div>
                         <label className="mb-1 block text-xs font-bold text-slate-700">
-                          Email nhận thông báo <span className="text-rose-500">*</span>
+                          Mã nhân viên <span className="text-rose-500">*</span>
                         </label>
                         <div className="relative">
-                          <Mail className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                          <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                           <input
-                            type="email"
-                            required={!form.isAnonymous}
+                            type="text"
+                            required
                             className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-2 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
-                            placeholder="email@example.com"
-                            value={form.submitterEmail}
-                            onChange={(e) => setForm({ ...form, submitterEmail: e.target.value })}
+                            placeholder="Ví dụ: NV00123"
+                            value={form.submitterEmployeeCode}
+                            onChange={(e) => setForm({ ...form, submitterEmployeeCode: e.target.value })}
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="mb-1 block text-xs font-bold text-slate-700">Số điện thoại</label>
+                        <label className="mb-1 block text-xs font-bold text-slate-700">Số điện thoại (không bắt buộc)</label>
                         <div className="relative">
                           <Phone className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                           <input
@@ -372,7 +347,7 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="mb-1 block text-xs font-bold text-slate-700">Phòng ban / Đơn vị</label>
+                        <label className="mb-1 block text-xs font-bold text-slate-700">Phòng ban / Đơn vị (không bắt buộc)</label>
                         <div className="relative">
                           <Building className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                           <input
@@ -385,31 +360,7 @@ export default function ContactPage() {
                         </div>
                       </div>
                     </div>
-                  )}
 
-                  {/* Mã PIN bí mật */}
-                  <div className="pt-2">
-                    <label className="mb-1 block text-xs font-bold text-slate-700">
-                      Đặt mã PIN tra cứu (Tối thiểu 4 số) <span className="text-rose-500">*</span>
-                    </label>
-                    <div className="relative max-w-xs">
-                      <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                      <input
-                        type="password"
-                        maxLength={6}
-                        required
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-9 pr-3 py-2.5 text-xs text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10"
-                        placeholder="Mã PIN (Ví dụ: 1234)"
-                        value={form.lookupPin}
-                        onChange={(e) =>
-                          setForm({ ...form, lookupPin: e.target.value.replace(/\D/g, '') })
-                        }
-                      />
-                    </div>
-                    <p className="mt-1 text-[11px] text-slate-400">
-                      Dùng mã PIN này kết hợp Mã tra cứu để kiểm tra tiến độ giải quyết sau này (Kể cả khi gửi ẩn danh).
-                    </p>
-                  </div>
 
                   {/* Nút gửi */}
                   <button

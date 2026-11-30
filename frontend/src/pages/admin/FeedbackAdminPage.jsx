@@ -129,6 +129,7 @@ export default function FeedbackAdminPage() {
               ) : (
                 <div className="mt-1 space-y-0.5 text-ink-500">
                   <p>Họ tên: {detail.submitterName || '—'}</p>
+                  <p>Mã nhân viên: {detail.submitterEmployeeCode || '—'}</p>
                   <p>Email: {detail.submitterEmail || '—'}</p>
                   <p>Điện thoại: {detail.submitterPhone || '—'}</p>
                   <p>Đơn vị: {detail.submitterDepartment || '—'}</p>
