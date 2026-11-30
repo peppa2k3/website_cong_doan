@@ -57,19 +57,25 @@ const login = asyncHandler(async (req, res) => {
 
 // POST /api/auth/refresh
 const refresh = asyncHandler(async (req, res) => {
+  const optional = req.query.optional === '1';
+  const noSession = (message) => {
+    if (optional) return ok(res, null, message);
+    throw new ApiError(401, message);
+  };
+
   const token = req.cookies?.refreshToken;
-  if (!token) throw new ApiError(401, 'Không tìm thấy phiên đăng nhập.');
+  if (!token) return noSession('Không tìm thấy phiên đăng nhập.');
 
   let payload;
   try {
     payload = verifyRefreshToken(token);
   } catch (err) {
-    throw new ApiError(401, 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.');
+    return noSession('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.');
   }
 
   const user = await User.findById(payload.sub).select('+refreshTokenHash').populate('role');
   if (!user || !user.isActive || user.refreshTokenHash !== hashToken(token)) {
-    throw new ApiError(401, 'Phiên đăng nhập không hợp lệ.');
+    return noSession('Phiên đăng nhập không hợp lệ.');
   }
 
   const accessToken = signAccessToken(user);

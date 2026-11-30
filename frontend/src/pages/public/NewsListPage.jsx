@@ -1,90 +1,63 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useSearchParams, Link } from 'react-router-dom';
 import NewsCard from '../../components/public/NewsCard';
 import { LoadingSpinner, EmptyState, Pagination } from '../../components/common/Feedback';
 import api from '../../services/api';
 import { NEWS_CATEGORIES } from '../../utils/constants';
 
 export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle }) {
+  const { pathname } = useLocation();
   const [params, setParams] = useSearchParams();
-  const page = Number(params.get('page')) || 1;
-  const [category, setCategory] = useState(fixedCategory || params.get('category') || '');
+  const requestedPage = Number(params.get('page'));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const category = fixedCategory || params.get('category') || '';
   const [rows, setRows] = useState([]);
-  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  //-----code gốc
-  // const load = useCallback(async () => {
-  //   setLoading(true);
-  //   try {
-  //     const { data } = await api.get('/public/news', { params: { page, limit: 9, category } });
-  //     setRows(data.data);
-  //     setTotal(data.pagination.total);
-  //   } finally { setLoading(false); }
-  // }, [page, category]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
-  const load = useCallback(async () => {
+  useEffect(() => {
+    const controller = new AbortController();
     setLoading(true);
-    try {
-      // 1. Gọi API lấy dữ liệu từ json-server
-      const res = await api.get('/news');
-      
-      // 2. Kiểm tra dữ liệu trả về từ Axios
-      const rawData = res.data;
-      
-      // 3. Nếu dữ liệu là mảng (json-server), lấy trực tiếp. Nếu là Backend thật, lấy từ rawData.data
-      const list = Array.isArray(rawData) ? rawData : (rawData?.data || []);
-      
-      // 4. Lọc theo danh mục (category) nếu người dùng chọn trên giao diện
-      const filteredList = category 
-        ? list.filter(item => item.category === category)
-        : list;
-  
-      // 5. Cập nhật State cho giao diện
-      setRows(filteredList);
-      setTotal(filteredList.length);
-    } catch (err) {
-      console.error("Lỗi tải danh sách tin tức:", err);
-    } finally {
-      setLoading(false);
+    setError(false);
+
+    async function load() {
+      try {
+        const { data } = await api.get('/public/news', {
+          params: { page, limit: 9, category },
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        setRows(data.data);
+        setTotalPages(data.pagination.totalPages);
+      } catch {
+        if (!controller.signal.aborted) setError(true);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
     }
-  }, [category]); // Cập nhật dependency khi chọn danh mục
 
-  useEffect(() => { load(); }, [load]);
+    load();
+    return () => controller.abort();
+  }, [pathname, page, category]);
 
-  const setPage = (p) => setParams((prev) => { prev.set('page', p); return prev; });
+  const setPage = (nextPage) => {
+    const next = new URLSearchParams(params);
+    next.set('page', nextPage);
+    setParams(next);
+  };
 
-  //--------------code gốc--------------------------------
-//   return (
-//     <div className="container-page py-10">
-//       <div className="mb-8">
-//         <h1 className="font-display text-3xl font-extrabold text-ink-800">{pageTitle}</h1>
-//         {pageSubtitle && <p className="mt-2 max-w-2xl text-ink-500">{pageSubtitle}</p>}
-//         {fixedCategory === 'hoat_dong' && (
-//           <Link to="/thu-vien" className="btn-outline mt-4 inline-flex !py-2 text-sm">Xem thư viện ảnh &amp; video →</Link>
-//         )}
-//       </div>
-
-//       {!fixedCategory && (
-//         <div className="mb-6 flex flex-wrap gap-2">
-//           <button onClick={() => { setCategory(''); setParams((p) => { p.set('page', 1); return p; }); }} className={`badge cursor-pointer border ${category === '' ? 'border-transparent bg-union-500 text-white' : 'border-line bg-white text-ink-500 hover:border-union-300'}`}>Tất cả</button>
-//           {Object.entries(NEWS_CATEGORIES).map(([key, v]) => (
-//             <button key={key} onClick={() => { setCategory(key); setParams((p) => { p.set('page', 1); return p; }); }} className={`badge cursor-pointer border ${category === key ? 'border-transparent bg-union-500 text-white' : 'border-line bg-white text-ink-500 hover:border-union-300'}`}>{v.label}</button>
-//           ))}
-//         </div>
-//       )}
-
-//       {loading ? <LoadingSpinner /> : rows.length === 0 ? <EmptyState title="Chưa có bài viết nào" /> : (
-//         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-//           {rows.map((n) => <NewsCard key={n._id} item={n} />)}
-//         </div>
-//       )}
-
-//       <Pagination page={page} totalPages={Math.max(1, Math.ceil(total / 9))} onChange={setPage} />
-//     </div>
-//   );
-// }
-
+  const setCategory = (nextCategory) => {
+    const next = new URLSearchParams(params);
+    if (nextCategory) next.set('category', nextCategory);
+    else next.delete('category');
+    next.delete('page');
+    setParams(next);
+  };
 
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16">
@@ -133,7 +106,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
         {!fixedCategory && (
           <div className="mb-8 flex flex-wrap gap-2">
             <button
-              onClick={() => { setCategory(''); setParams((p) => { p.set('page', 1); return p; }); }}
+              onClick={() => setCategory('')}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                 category === ''
                   ? 'bg-sky-600 text-white shadow-sm'
@@ -145,7 +118,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
             {Object.entries(NEWS_CATEGORIES).map(([key, v]) => (
               <button
                 key={key}
-                onClick={() => { setCategory(key); setParams((p) => { p.set('page', 1); return p; }); }}
+                onClick={() => setCategory(key)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                   category === key
                     ? 'bg-sky-600 text-white shadow-sm'
@@ -160,6 +133,8 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
 
         {loading ? (
           <div className="py-20"><LoadingSpinner /></div>
+        ) : error ? (
+          <EmptyState title="Kh?ng t?i ???c danh s?ch b?i vi?t" />
         ) : rows.length === 0 ? (
           <EmptyState title="Chưa có bài viết nào" />
         ) : (
@@ -171,7 +146,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
         )}
 
         <div className="mt-10">
-          <Pagination page={page} totalPages={Math.max(1, Math.ceil(total / 9))} onChange={setPage} />
+          {!loading && !error && <Pagination page={page} totalPages={totalPages} onChange={setPage} />}
         </div>
       </div>
     </div>

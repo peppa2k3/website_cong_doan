@@ -10,12 +10,16 @@ export function AuthProvider({ children }) {
 
   const loadSession = useCallback(async () => {
     try {
-      const { data } = await api.post('/auth/refresh');
-      setAccessToken(data.data.accessToken);
-      setUser(data.data.user);
-      const me = await api.get('/auth/me');
-      setPermissions(me.data.data.permissions || []);
-    } catch (err) {
+      const { data } = await api.post('/auth/refresh', null, { params: { optional: '1' } });
+      const session = data.data;
+      if (!session) return;
+
+      setAccessToken(session.accessToken);
+      const { data: me } = await api.get('/auth/me');
+      setUser(me.data.user);
+      setPermissions(me.data.permissions || []);
+    } catch {
+      setAccessToken(null);
       setUser(null);
       setPermissions([]);
     } finally {
