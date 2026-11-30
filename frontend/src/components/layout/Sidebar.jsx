@@ -25,7 +25,7 @@ const ITEMS = [
   { to: '/admin/banners', label: 'Banner', icon: Image, perm: PERMISSIONS.BANNER_MANAGE },
   { to: '/admin/media', label: 'Thư viện ảnh/video', icon: Images, perm: PERMISSIONS.MEDIA_MANAGE },
   { to: '/admin/faqs', label: 'Hỏi đáp', icon: HelpCircle, perm: PERMISSIONS.FAQ_MANAGE },
-  { to: '/admin/feedback', label: 'Góp ý / Phản ánh / Tố cáo', icon: MessageSquareWarning, perm: [PERMISSIONS.FEEDBACK_VIEW, PERMISSIONS.FEEDBACK_MANAGE] },
+  { to: '/admin/feedback', label: 'Góp ý / Phản ánh', icon: MessageSquareWarning, perm: [PERMISSIONS.FEEDBACK_VIEW, PERMISSIONS.FEEDBACK_MANAGE] },
   { to: '/admin/users', label: 'Người dùng & Phân quyền', icon: Users2, perm: [PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE] },
   { to: '/admin/audit-logs', label: 'Nhật ký hệ thống', icon: ScrollText, perm: PERMISSIONS.AUDITLOG_VIEW },
 ];

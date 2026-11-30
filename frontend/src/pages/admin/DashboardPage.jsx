@@ -41,7 +41,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
         <StatCard icon={Newspaper} label="Tin đã đăng" value={data.news.published} />
         <StatCard icon={FileText} label="Văn bản" value={data.documentCount} accent="brass" />
-        <StatCard icon={MessageSquareWarning} label="Góp ý/Phản ánh/Tố cáo" value={data.feedback.total} />
+        <StatCard icon={MessageSquareWarning} label="Góp ý/Phản ánh" value={data.feedback.total} />
         <StatCard icon={Eye} label="Lượt xem tin tức" value={data.totalNewsViews} accent="brass" />
         <StatCard icon={Images} label="Ảnh/Video" value={data.mediaCount} />
         <StatCard icon={Users2} label="Tài khoản quản trị" value={data.userCount} accent="brass" />
@@ -51,7 +51,7 @@ export default function DashboardPage() {
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         <div className="card min-w-0 p-4 sm:p-5 xl:col-span-2">
-          <h3 className="font-display font-semibold text-ink-800">Trạng thái xử lý Góp ý / Phản ánh / Tố cáo</h3>
+          <h3 className="font-display font-semibold text-ink-800">Trạng thái xử lý Góp ý / Phản ánh</h3>
           <div className="mt-4 space-y-3">
             {Object.entries(FEEDBACK_STATUS).map(([key, meta]) => {
               const count = data.feedback.byStatus[key] || 0;

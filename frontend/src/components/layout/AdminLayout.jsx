@@ -11,7 +11,7 @@ const TITLES = {
   '/admin/banners': 'Quản lý Banner',
   '/admin/media': 'Quản lý Thư viện ảnh/video',
   '/admin/faqs': 'Quản lý Hỏi đáp',
-  '/admin/feedback': 'Góp ý / Phản ánh / Tố cáo',
+  '/admin/feedback': 'Góp ý / Phản ánh',
   '/admin/users': 'Người dùng & Phân quyền',
   '/admin/audit-logs': 'Nhật ký hệ thống',
   '/admin/settings': 'Tài khoản của tôi',

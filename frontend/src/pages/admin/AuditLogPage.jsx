@@ -5,7 +5,7 @@ import { Pagination } from '../../components/common/Feedback';
 import { formatDateTime } from '../../utils/format';
 
 const ACTION_LABELS = { create: 'Tạo mới', update: 'Cập nhật', delete: 'Xoá', login: 'Đăng nhập', logout: 'Đăng xuất' };
-const MODULE_LABELS = { news: 'Tin tức', document: 'Văn bản', organization: 'Cơ cấu tổ chức', banner: 'Banner', media: 'Thư viện', faq: 'Hỏi đáp', feedback: 'Góp ý/Phản ánh/Tố cáo', user: 'Người dùng', auth: 'Xác thực' };
+const MODULE_LABELS = { news: 'Tin tức', document: 'Văn bản', organization: 'Cơ cấu tổ chức', banner: 'Banner', media: 'Thư viện', faq: 'Hỏi đáp', feedback: 'Góp ý/Phản ánh', user: 'Người dùng', auth: 'Xác thực' };
 
 export default function AuditLogPage() {
   const [rows, setRows] = useState([]);

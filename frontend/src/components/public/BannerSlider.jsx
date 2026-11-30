@@ -25,7 +25,7 @@ export default function BannerSlider({ banners }) {
             className={`absolute inset-0 transition-opacity duration-700 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <img src={b.imageUrl} alt={b.title} className="h-full w-full object-cover" />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/70 to-transparent p-4 sm:p-6">
+            <div className="absolute inset-x-0 top-0 p-4 sm:p-6">
               <p className="font-display text-base font-semibold text-white sm:text-xl">{b.title}</p>
             </div>
           </a>

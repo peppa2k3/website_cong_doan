@@ -30,7 +30,7 @@ export default function TrackStatusPage() {
     <div className="container-page py-12">
       <div className="mx-auto max-w-lg text-center">
         <h1 className="font-display text-3xl font-extrabold text-ink-800">Tra cứu trạng thái xử lý</h1>
-        <p className="mt-2 text-ink-500">Nhập mã tra cứu và mã PIN đã đặt khi gửi góp ý/phản ánh/tố cáo.</p>
+        <p className="mt-2 text-ink-500">Nhập mã tra cứu và mã PIN đã đặt khi gửi góp ý/phản ánh.</p>
       </div>
 
       <form onSubmit={submit} className="card mx-auto mt-8 max-w-lg p-6">

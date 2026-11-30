@@ -80,7 +80,7 @@ export default function FeedbackAdminPage() {
         </select>
       </div>
 
-      {loading ? <LoadingSpinner /> : rows.length === 0 ? <EmptyState title="Chưa có góp ý/phản ánh/tố cáo nào" icon={ShieldAlert} /> : (
+      {loading ? <LoadingSpinner /> : rows.length === 0 ? <EmptyState title="Chưa có góp ý/phản ánh nào" icon={ShieldAlert} /> : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((f) => (
             <button key={f._id} onClick={() => openDetail(f)} className="card min-w-0 p-4 text-left transition-shadow hover:shadow-lift">

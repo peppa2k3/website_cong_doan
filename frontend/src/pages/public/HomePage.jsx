@@ -137,7 +137,7 @@ export default function HomePage() {
                     <div className="flex items-center gap-3">
                       <img src="/hhcd.svg" alt="CĐVN" className="h-10 w-10 shrink-0" />
                       <div>
-                        <h4 className="text-sm font-bold text-white">Công đoàn Cơ sở BILLION VN</h4>
+                        <h4 className="text-sm font-bold text-white">Công đoàn Cơ sở CTY TNHH BILLION INDUSTRIAL VN</h4>
                         <p className="text-xs text-slate-300">Vì quyền lợi chính đáng của người lao động</p>
                       </div>
                     </div>
@@ -175,7 +175,7 @@ export default function HomePage() {
         </div>
       </section> */}
 
-      <div className="container-page -mt-8 pb-4">
+      <div className="container-page mt-8 pb-4">
         <BannerSlider banners={banners} />
       </div>
 
