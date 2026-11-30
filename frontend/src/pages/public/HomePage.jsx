@@ -202,13 +202,8 @@ export default function HomePage() {
       {highlights?.featured?.length > 0 && (
         <section className="container-page py-6">
           <SectionHeading eyebrow="Tin tức Công đoàn" title="Tin nổi bật" viewAllHref="/tin-tuc" />
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {highlights.featured[0] && (
-              <div className="sm:col-span-2 lg:col-span-2 lg:row-span-2">
-                <NewsCard item={highlights.featured[0]} size="large" />
-              </div>
-            )}
-            {highlights.featured.slice(1, 5).map((n) => <NewsCard key={n._id} item={n} />)}
+          <div className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${highlights.featured.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
+            {highlights.featured.slice(0, 5).map((n) => <NewsCard key={n._id} item={n} size="uniform" />)}
           </div>
         </section>
       )}
