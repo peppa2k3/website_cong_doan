@@ -4,6 +4,33 @@ import api from '../../services/api';
 import { LoadingSpinner, EmptyState } from '../../components/common/Feedback';
 import { ORG_UNITS } from '../../utils/constants';
 
+function MemberList({ members }) {
+  return (
+    <ul className="space-y-2">
+      {members.map((member) => (
+        <li key={member._id} className="rounded-lg border border-sky-100 bg-white p-2 text-left">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sky-50 text-sky-600">
+              {member.avatar ? (
+                <img src={member.avatar} alt="" className="h-full w-full object-cover" />
+              ) : <User className="h-4 w-4" />}
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-xs font-bold text-slate-700">{member.fullName}</p>
+              <p className="truncate text-[11px] text-sky-600">{member.position}</p>
+            </div>
+          </div>
+          {member.children?.length > 0 && (
+            <div className="mt-2 border-l border-sky-100 pl-2">
+              <MemberList members={member.children} />
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function PersonCard({ p }) {
   return (
     <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-sky-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-500/10">
@@ -63,14 +90,7 @@ function PersonCard({ p }) {
         {p.children?.length > 0 && (
           <div className="mt-4 rounded-xl border border-sky-100 bg-sky-50/40 p-3">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Thành viên trực thuộc</p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {p.children.map((c) => (
-                <div key={c._id} className="rounded-lg bg-white p-2 text-left shadow-2xs border border-sky-100">
-                  <p className="text-xs font-bold text-slate-700 truncate">{c.fullName}</p>
-                  <p className="text-[11px] text-sky-600 truncate">{c.position}</p>
-                </div>
-              ))}
-            </div>
+            <MemberList members={p.children} />
           </div>
         )}
       </div>

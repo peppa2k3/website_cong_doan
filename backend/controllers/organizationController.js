@@ -66,7 +66,10 @@ const update = asyncHandler(async (req, res) => {
 
   const fields = ['fullName', 'position', 'unit', 'parent', 'avatar', 'email', 'phone', 'bio', 'order', 'isActive'];
   fields.forEach((f) => {
-    if (req.body[f] !== undefined) item[f] = req.body[f] || (f === 'parent' ? null : item[f]);
+    if (req.body[f] !== undefined) {
+      if (f === 'avatar') item.avatar = req.body.avatar ?? '';
+      else item[f] = req.body[f] || (f === 'parent' ? null : item[f]);
+    }
   });
 
   await item.save();
