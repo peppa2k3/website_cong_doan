@@ -6,6 +6,37 @@ body:has(#admin-mobile-nav[open]) {
   overflow: hidden;
 }
 
+.public-content {
+  color: theme('colors.slate.900');
+}
+
+.public-content :is(.text-ink-300, .text-ink-400, .text-ink-500, .text-slate-400, .text-slate-500) {
+  color: theme('colors.slate.700');
+}
+
+.public-content :is(.text-ink-600, .text-ink-700, .text-ink-800, .text-slate-600, .text-slate-700, .text-slate-800, .label) {
+  color: theme('colors.slate.950');
+}
+
+.public-content :is(.card, .btn-outline, .border-line, .border-slate-100, .border-slate-200, .border-slate-200\/80, .border-sky-100, .border-sky-200\/80) {
+  border-color: theme('colors.slate.400');
+}
+
+.public-content :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select) {
+  border-color: theme('colors.slate.500');
+  color: theme('colors.slate.950');
+}
+
+.public-content :is(input, textarea)::placeholder {
+  color: theme('colors.slate.600');
+  opacity: 1;
+}
+
+.public-content :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select):focus {
+  border-color: theme('colors.sky.700');
+  @apply ring-2 ring-sky-700/30;
+}
+
 @layer base {
   h1, h2, h3, h4 {
     @apply font-display text-ink-800;

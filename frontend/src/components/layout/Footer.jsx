@@ -2,8 +2,44 @@
 //===========================================================================================================================================
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ChevronRight, Shield, Facebook, MessageCircle, Youtube, Music2 } from 'lucide-react';
-import UnionSeal from '../common/UnionSeal';
+import { MapPin, Phone, Mail, ChevronRight, Shield } from 'lucide-react';
+
+const socialLinks = [
+  {
+    label: 'Zalo',
+    href: 'https://zalo.me/0902993488',
+    color: 'bg-[#0068FF] text-white',
+    mark: (
+      <>
+        <path fill="white" d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H8l-5 3v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z" />
+        <text x="12" y="14.7" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="7.8" fontWeight="700" fill="#0068FF">Zalo</text>
+      </>
+    ),
+  },
+  {
+    label: 'Facebook',
+    href: 'https://facebook.com',
+    color: 'bg-[#0866FF] text-white',
+    mark: <path fill="currentColor" d="M14 22v-9h3l.5-3H14V8c0-1 .3-2 2-2h2V3.3C17.2 3.1 16.1 3 15 3c-3 0-5 1.8-5 5v2H7v3h3v9h4Z" />,
+  },
+  {
+    label: 'Youtube',
+    href: 'https://youtube.com',
+    color: 'bg-white text-[#FF0033]',
+    mark: (
+      <>
+        <rect x="1" y="4" width="22" height="16" rx="4" fill="currentColor" />
+        <path fill="white" d="m10 8.5 6 3.5-6 3.5z" />
+      </>
+    ),
+  },
+  {
+    label: 'TikTok',
+    href: 'https://www.tiktok.com',
+    color: 'bg-black text-white',
+    mark: <path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.9 2.9 0 1 1-2-2.76V9.4a6.34 6.34 0 1 0 5.45 6.27V8.74a8.16 8.16 0 0 0 4.77 1.52V6.82c-.34 0-.67-.04-1-.13Z" />,
+  },
+];
 
 export default function Footer() {
   return (
@@ -91,20 +127,23 @@ export default function Footer() {
               <a href="mailto:lopvbillion@gmail.com" className="transition-colors hover:text-blue-400">lopvbillion@gmail.com</a>
             </li>
           </ul>
-          <div className="mt-4 grid grid-cols-4 gap-2 sm:max-w-sm md:max-w-none">
-            <a href="https://zalo.me/0902993488" target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo" className="flex h-10 min-w-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/60 text-blue-400 transition-colors hover:border-blue-500/60 hover:text-white">
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="flex h-10 min-w-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/60 text-blue-400 transition-colors hover:border-blue-500/60 hover:text-white">
-              <Facebook className="h-5 w-5" aria-hidden="true" />
-            </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" className="flex h-10 min-w-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/60 text-red-400 transition-colors hover:border-red-500/60 hover:text-white">
-              <Youtube className="h-5 w-5" aria-hidden="true" />
-            </a>
-            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" className="flex h-10 min-w-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/60 text-slate-200 transition-colors hover:border-slate-500 hover:text-white">
-              <Music2 className="h-5 w-5" aria-hidden="true" />
-            </a>
-          </div>
+          <ul className="mt-4 grid max-w-xs grid-cols-[repeat(auto-fit,minmax(3.5rem,1fr))] gap-2">
+            {socialLinks.map(({ label, href, color, mark }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-1 py-2 text-xs font-semibold text-slate-100 transition-colors hover:border-sky-400 hover:bg-slate-700 focus-visible:outline-sky-400"
+                >
+                  <span className={`grid h-8 w-8 place-items-center rounded-lg ${color}`}>
+                    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">{mark}</svg>
+                  </span>
+                  <span>{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
       </div>
