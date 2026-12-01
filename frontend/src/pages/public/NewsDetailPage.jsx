@@ -4,6 +4,7 @@ import { CalendarDays, Eye, ArrowLeft } from 'lucide-react';
 import api from '../../services/api';
 import { LoadingSpinner, EmptyState } from '../../components/common/Feedback';
 import NewsCard from '../../components/public/NewsCard';
+import NewsArticleBody from '../../components/public/NewsArticleBody';
 import { NEWS_CATEGORIES } from '../../utils/constants';
 import { formatDate } from '../../utils/format';
 
@@ -43,11 +44,7 @@ export default function NewsDetailPage() {
           {item.author?.fullName && <span>Đăng bởi {item.author.fullName}</span>}
         </div>
 
-        {item.thumbnail && (
-          <img src={item.thumbnail} alt={item.title} className="mt-6 w-full rounded-lg object-cover" />
-        )}
-
-        <div className="prose-doc mt-6" dangerouslySetInnerHTML={{ __html: item.content }} />
+        <NewsArticleBody item={item} />
 
         {item.galleryImages?.length > 0 && (
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">

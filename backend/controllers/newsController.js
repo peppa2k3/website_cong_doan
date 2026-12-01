@@ -3,6 +3,16 @@ const ApiError = require('../utils/ApiError');
 const { ok, paginated, uniqueSlug } = require('../utils/response');
 const { logAction } = require('../middleware/auditLogger');
 const News = require('../models/News');
+const { fetchArticle } = require('../utils/newsLink');
+
+const linkPreview = asyncHandler(async (req, res) => {
+  try {
+    ok(res, await fetchArticle(req.body.url));
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    throw new ApiError(422, 'Không thể đọc trang nguồn. Vui lòng kiểm tra liên kết và thử lại.');
+  }
+});
 
 // ---------- ADMIN ----------
 
@@ -35,7 +45,8 @@ const adminGet = asyncHandler(async (req, res) => {
 const create = asyncHandler(async (req, res) => {
   const { title, summary, content, thumbnail, category, tags, status, isPinned, isFeatured, galleryImages } =
     req.body;
-  if (!title || !content) throw new ApiError(400, 'Vui lòng nhập tiêu đề và nội dung.');
+  const { sourceName, sourceUrl, sourcePublishedAt } = req.body;
+  if (!title || (!content && !sourceUrl)) throw new ApiError(400, 'Vui lòng nhập tiêu đề và nội dung hoặc liên kết nguồn.');
 
   const slug = await uniqueSlug(News, title);
 
@@ -43,6 +54,9 @@ const create = asyncHandler(async (req, res) => {
     title,
     slug,
     summary,
+    sourceName,
+    sourceUrl,
+    sourcePublishedAt,
     content,
     thumbnail,
     category,
@@ -66,6 +80,9 @@ const update = asyncHandler(async (req, res) => {
   const fields = [
     'title',
     'summary',
+    'sourceName',
+    'sourceUrl',
+    'sourcePublishedAt',
     'content',
     'thumbnail',
     'category',
@@ -160,6 +177,7 @@ const publicGetBySlug = asyncHandler(async (req, res) => {
 });
 
 module.exports = {
+  linkPreview,
   adminList,
   adminGet,
   create,

@@ -1,11 +1,15 @@
 const mongoose = require('mongoose');
+const { webUrl } = require('../utils/newsLink');
 
 const newsSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, index: true },
     summary: { type: String, default: '', maxlength: 500 },
-    content: { type: String, required: true },
+    content: { type: String, default: '', required() { return !this.sourceUrl; } },
+    sourceName: { type: String, trim: true },
+    sourceUrl: { type: String, trim: true, validate: { validator: v => !v || !!webUrl(v), message: 'Liên kết nguồn không hợp lệ.' } },
+    sourcePublishedAt: { type: Date },
     thumbnail: { type: String, default: '' },
     // Gộp 3 mục menu (Tin tức / Thông báo nổi bật / Hoạt động truyền thông) vào 1 collection
     category: {

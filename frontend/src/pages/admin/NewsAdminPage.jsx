@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Pencil, Trash2, Pin, Star } from 'lucide-react';
 import api from '../../services/api';
 import DataTable from '../../components/admin/DataTable';
@@ -7,6 +7,7 @@ import { Modal, ConfirmDialog } from '../../components/common/Modal';
 import { Pagination } from '../../components/common/Feedback';
 import RichTextEditor from '../../components/admin/RichTextEditor';
 import ImagePickerField from '../../components/admin/ImagePickerField';
+import NewsArticleBody from '../../components/public/NewsArticleBody';
 import { useToast } from '../../context/ToastContext';
 import { NEWS_CATEGORIES, NEWS_STATUS } from '../../utils/constants';
 import { formatDate } from '../../utils/format';
@@ -15,6 +16,7 @@ import { PERMISSIONS } from '../../utils/permissions';
 
 const EMPTY_FORM = {
   title: '', summary: '', content: '', category: 'tin_tuc', status: 'draft', isPinned: false, isFeatured: false,
+  sourceName: '', sourceUrl: '', sourcePublishedAt: '',
 };
 
 export default function NewsAdminPage() {
@@ -30,9 +32,21 @@ export default function NewsAdminPage() {
   const [category, setCategory] = useState('');
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [linkStep, setLinkStep] = useState('');
+  const [linkInput, setLinkInput] = useState('');
+  const [fetching, setFetching] = useState(false);
+  const requestRef = useRef(null);
+  useEffect(() => () => requestRef.current?.abort(), []);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [thumbFile, setThumbFile] = useState(null);
+  const [localPreview, setLocalPreview] = useState('');
+  useEffect(() => {
+    if (!(thumbFile instanceof File)) return;
+    const url = URL.createObjectURL(thumbFile);
+    setLocalPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [thumbFile]);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
@@ -50,19 +64,54 @@ export default function NewsAdminPage() {
   useEffect(() => { load(); }, [load]);
 
   const openCreate = () => {
+    setLinkStep('');
     setEditingId(null);
     setForm(EMPTY_FORM);
     setThumbFile(null);
     setModalOpen(true);
   };
 
+  const closeModal = () => {
+    if (saving) return;
+    requestRef.current?.abort();
+    requestRef.current = null;
+    setFetching(false);
+    setModalOpen(false);
+  };
+
+  const getLinkInfo = async (e) => {
+    e.preventDefault();
+    if (requestRef.current) return;
+    const request = new AbortController();
+    requestRef.current = request;
+    setFetching(true);
+    try {
+      const { data } = await api.post('/news/link-preview', { url: linkInput.trim() }, { signal: request.signal });
+      if (request.signal.aborted) return;
+      const { thumbnail, ...metadata } = data.data;
+      setForm({ ...EMPTY_FORM, ...metadata });
+      setThumbFile({ preview: thumbnail });
+      setLinkStep('review');
+    } catch (err) {
+      if (!request.signal.aborted) toast.error(err.response?.data?.message || 'Không thể lấy thông tin từ liên kết.');
+    } finally {
+      if (requestRef.current === request) {
+        requestRef.current = null;
+        setFetching(false);
+      }
+    }
+  };
+
   const openEdit = async (row) => {
     const { data } = await api.get(`/news/${row._id}`);
     const item = data.data;
+    setLinkStep(item.sourceUrl ? 'review' : '');
     setEditingId(item._id);
     setForm({
       title: item.title, summary: item.summary || '', content: item.content, category: item.category,
       status: item.status, isPinned: item.isPinned, isFeatured: item.isFeatured,
+      sourceName: item.sourceName || '', sourceUrl: item.sourceUrl || '',
+      sourcePublishedAt: item.sourcePublishedAt?.slice(0, 10) || '',
     });
     setThumbFile({ preview: item.thumbnail });
     setModalOpen(true);
@@ -75,15 +124,16 @@ export default function NewsAdminPage() {
       const { data } = await api.post('/uploads/image', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
       return data.data.url;
     }
-    return thumbFile?.preview || undefined;
+    return thumbFile?.preview || '';
   };
 
   const submit = async (e) => {
     e.preventDefault();
+    const status = e.nativeEvent.submitter?.value || form.status;
     setSaving(true);
     try {
       const thumbnail = await uploadThumbIfNeeded();
-      const payload = { ...form, thumbnail };
+      const payload = { ...form, status, thumbnail, sourcePublishedAt: form.sourcePublishedAt || null };
       if (editingId) {
         await api.put(`/news/${editingId}`, payload);
         toast.success('Cập nhật tin thành công.');
@@ -125,7 +175,13 @@ export default function NewsAdminPage() {
             {Object.entries(NEWS_CATEGORIES).map(([key, v]) => <option key={key} value={key}>{v.label}</option>)}
           </select>
         }
-      />
+      >
+        {canManage && (
+          <button className="btn-outline" onClick={() => { openCreate(); setLinkInput(''); setLinkStep('url'); }}>
+            Thêm tin từ liên kết
+          </button>
+        )}
+      </AdminToolbar>
 
       <DataTable
         loading={loading}
@@ -157,7 +213,16 @@ export default function NewsAdminPage() {
 
       <Pagination page={page} totalPages={Math.max(1, Math.ceil(total / 10))} onChange={setPage} />
 
-      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={editingId ? 'Chỉnh sửa tin' : 'Đăng tin mới'} width="max-w-3xl">
+      <Modal open={modalOpen} onClose={closeModal} title={editingId ? 'Chỉnh sửa tin' : linkStep ? 'Thêm tin từ liên kết' : 'Đăng tin mới'} width="max-w-3xl">
+        {linkStep === 'url' ? (
+          <form onSubmit={getLinkInfo} className="space-y-4">
+            <label className="label">Liên kết bài viết
+              <input className="input mt-1" type="url" required autoFocus placeholder="https://…" value={linkInput}
+                disabled={fetching} onChange={e => setLinkInput(e.target.value)} />
+            </label>
+            <button className="btn-primary" disabled={fetching}>{fetching ? 'Đang lấy thông tin…' : 'Lấy thông tin'}</button>
+          </form>
+        ) : (
         <form onSubmit={submit} className="space-y-4">
           <div>
             <label className="label">Tiêu đề</label>
@@ -170,13 +235,13 @@ export default function NewsAdminPage() {
                 {Object.entries(NEWS_CATEGORIES).map(([key, v]) => <option key={key} value={key}>{v.label}</option>)}
               </select>
             </div>
-            <div>
+            {!linkStep && <div>
               <label className="label">Trạng thái</label>
               <select className="select" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="draft">Bản nháp</option>
                 <option value="published">Đăng ngay</option>
               </select>
-            </div>
+            </div>}
           </div>
           <div>
             <label className="label">Tóm tắt</label>
@@ -188,6 +253,19 @@ export default function NewsAdminPage() {
             file={thumbFile instanceof File ? thumbFile : null}
             onChange={(f) => setThumbFile(f)}
           />
+          {linkStep === 'review' && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="label">Tên nguồn
+                <input className="input mt-1" value={form.sourceName} onChange={e => setForm({ ...form, sourceName: e.target.value })} />
+              </label>
+              <label className="label">Ngày đăng gốc
+                <input className="input mt-1" type="date" value={form.sourcePublishedAt} onChange={e => setForm({ ...form, sourcePublishedAt: e.target.value })} />
+              </label>
+              <label className="label sm:col-span-2">Liên kết gốc
+                <input className="input mt-1" type="url" pattern="https?://.+" required value={form.sourceUrl} onChange={e => setForm({ ...form, sourceUrl: e.target.value })} />
+              </label>
+            </div>
+          )}
           <div>
             <label className="label">Nội dung</label>
             <RichTextEditor value={form.content} onChange={(v) => setForm({ ...form, content: v })} placeholder="Soạn nội dung tin..." />
@@ -202,11 +280,21 @@ export default function NewsAdminPage() {
               Tin nổi bật
             </label>
           </div>
+          {linkStep === 'review' && (
+            <details className="rounded-lg border border-line p-4">
+              <summary className="cursor-pointer font-semibold">Xem trước bài viết</summary>
+              <h2 className="mt-4 font-display text-2xl font-bold">{form.title}</h2>
+              <NewsArticleBody item={{ ...form, thumbnail: thumbFile instanceof File ? localPreview : thumbFile?.preview }} />
+            </details>
+          )}
           <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
-            <button type="button" className="btn-outline" onClick={() => setModalOpen(false)}>Huỷ</button>
-            <button disabled={saving} className="btn-primary">{saving ? 'Đang lưu...' : 'Lưu tin'}</button>
+            <button type="button" className="btn-outline" onClick={closeModal}>Huỷ</button>
+            {linkStep === 'review' ? <>
+              <button disabled={saving} value="draft" className="btn-outline">Lưu nháp</button>
+              <button disabled={saving} value="published" className="btn-primary">Đăng tin</button>
+            </> : <button disabled={saving} className="btn-primary">{saving ? 'Đang lưu...' : 'Lưu tin'}</button>}
           </div>
-        </form>
+        </form>)}
       </Modal>
 
       <ConfirmDialog
