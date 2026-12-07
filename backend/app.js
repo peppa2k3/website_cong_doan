@@ -46,6 +46,10 @@ app.use('/api', globalLimiter);
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'API đang hoạt động.' }));
+app.get('/api/upload-limits', (req, res) => {
+  const { maxUploadBytes } = require('./config/upload');
+  res.json({ file: maxUploadBytes, video: maxUploadBytes * 4 });
+});
 
 app.use('/api', routes);
 

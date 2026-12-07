@@ -37,6 +37,8 @@ services:
   frontend:
     build: ./frontend
     container_name: congdoan-frontend
+    environment:
+      UPLOAD_REQUEST_LIMIT: ${UPLOAD_REQUEST_LIMIT:-64m}
     restart: unless-stopped
     depends_on:
       - backend

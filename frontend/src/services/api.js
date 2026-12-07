@@ -17,7 +17,21 @@ export function getAccessToken() {
   return accessToken;
 }
 
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(async (config) => {
+  if (config.data instanceof FormData) {
+    const files = Array.from(config.data.values()).filter(value => value instanceof File);
+    if (files.length) {
+      const { data: limits } = await api.get('/upload-limits');
+      const limit = config.url === '/media/videos' ? limits.video : limits.file;
+      const oversized = files.find(file => file.size >= limit);
+      if (oversized) {
+        const message = `Tệp "${oversized.name}" phải nhỏ hơn ${limit / (1024 * 1024)} MB.`;
+        throw new axios.AxiosError(message, 'ERR_BAD_REQUEST', config, null, {
+          status: 413, data: { message }, config,
+        });
+      }
+    }
+  }
   if (accessToken) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }

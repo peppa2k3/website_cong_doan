@@ -37,24 +37,30 @@ function fileFilterFor(allowedExts) {
   };
 }
 
-const maxSize = () => (parseInt(process.env.MAX_UPLOAD_MB, 10) || 25) * 1024 * 1024;
+const { maxUploadBytes } = require('../config/upload');
 
 const uploadImage = multer({
   storage: makeStorage('images'),
   fileFilter: fileFilterFor(IMAGE_TYPES),
-  limits: { fileSize: maxSize() },
+  limits: { fileSize: maxUploadBytes },
 });
 
 const uploadDocument = multer({
   storage: makeStorage('documents'),
   fileFilter: fileFilterFor([...DOCUMENT_TYPES, ...IMAGE_TYPES]),
-  limits: { fileSize: maxSize() },
+  limits: { fileSize: maxUploadBytes },
 });
 
 const uploadMedia = multer({
   storage: makeStorage('media'),
-  fileFilter: fileFilterFor([...IMAGE_TYPES, ...VIDEO_TYPES]),
-  limits: { fileSize: maxSize() * 4 }, // video lớn hơn
+  fileFilter: fileFilterFor(IMAGE_TYPES),
+  limits: { fileSize: maxUploadBytes },
 });
 
-module.exports = { uploadImage, uploadDocument, uploadMedia, BASE_UPLOAD_DIR };
+const uploadVideo = multer({
+  storage: makeStorage('media'),
+  fileFilter: fileFilterFor(VIDEO_TYPES),
+  limits: { fileSize: maxUploadBytes * 4 },
+});
+
+module.exports = { uploadImage, uploadDocument, uploadMedia, uploadVideo, BASE_UPLOAD_DIR };

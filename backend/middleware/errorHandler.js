@@ -10,6 +10,10 @@ function errorHandler(err, req, res, next) {
   let details = err.details || null;
 
   if (!statusCode) statusCode = 500;
+  if (err.code === 'LIMIT_FILE_SIZE') {
+    statusCode = 413;
+    message = 'Tệp vượt giới hạn dung lượng cho phép.';
+  }
 
   // Lỗi trùng khoá duy nhất của Mongo
   if (err.code === 11000) {
