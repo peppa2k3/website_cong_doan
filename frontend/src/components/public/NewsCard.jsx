@@ -1,12 +1,22 @@
 import React from 'react';
+import FacebookPost from './FacebookPost';
 import { Link } from 'react-router-dom';
 import { Eye, CalendarDays } from 'lucide-react';
 import { NEWS_CATEGORIES } from '../../utils/constants';
 import { formatDate, truncate } from '../../utils/format';
 
-export default function NewsCard({ item, size = 'default' }) {
+export default function NewsCard({ item, size = 'default', showEmbed = false }) {
   const isLarge = size === 'large';
   const isUniform = size === 'uniform';
+  if (showEmbed && item.facebookEmbed) {
+    return (
+      <article className="min-w-0 overflow-hidden rounded-lg border border-line bg-white shadow-card">
+        <FacebookPost markup={item.facebookEmbed} title={item.title} />
+        <Link to={`/tin-tuc/${item.slug}`} className="block p-4 font-display font-bold text-ink-800 hover:text-union-600">{item.title}</Link>
+        {item.summary && <p className="line-clamp-2 px-4 pb-4 text-sm text-ink-500">{item.summary}</p>}
+      </article>
+    );
+  }
   const imageSize = isUniform ? 'h-48 shrink-0 sm:h-52 lg:h-56' : isLarge ? 'aspect-[16/9]' : 'aspect-[4/3]';
   return (
     <Link to={`/tin-tuc/${item.slug}`} className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-white shadow-card transition-shadow hover:shadow-lift">

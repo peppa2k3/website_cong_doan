@@ -16,7 +16,23 @@ export function parseFacebookPost(markup) {
 }
 
 export default function FacebookPost({ markup, title }) {
-  const post = parseFacebookPost(markup);
-  return post && <iframe {...post} title={`Bài viết Facebook – ${title}`} className="mx-auto block max-w-full border-0"
-    loading="lazy" scrolling="no" allowFullScreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" />;
+  const post = React.useMemo(() => parseFacebookPost(markup), [markup]);
+  const container = React.useRef(null);
+  const [width, setWidth] = React.useState(0);
+  React.useLayoutEffect(() => {
+    if (!container.current) return;
+    const element = container.current;
+    const measure = () => setWidth(element.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [post]);
+  if (!post) return null;
+  const src = new URL(post.src);
+  src.searchParams.set('width', String(width));
+  return <div ref={container} className="mx-auto w-full" style={{ maxWidth: post.width }}>
+    {width > 0 && <iframe src={src.href} width={width} height={post.height} title={`Bài viết Facebook – ${title}`} className="block w-full border-0"
+      loading="lazy" allowFullScreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" />}
+  </div>;
 }
