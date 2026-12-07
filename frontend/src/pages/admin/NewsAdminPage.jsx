@@ -8,6 +8,7 @@ import { Pagination } from '../../components/common/Feedback';
 import RichTextEditor from '../../components/admin/RichTextEditor';
 import ImagePickerField from '../../components/admin/ImagePickerField';
 import NewsArticleBody from '../../components/public/NewsArticleBody';
+import { parseFacebookPost } from '../../components/public/FacebookPost';
 import { useToast } from '../../context/ToastContext';
 import { NEWS_CATEGORIES, NEWS_STATUS } from '../../utils/constants';
 import { formatDate } from '../../utils/format';
@@ -111,6 +112,7 @@ export default function NewsAdminPage() {
       title: item.title, summary: item.summary || '', content: item.content, category: item.category,
       status: item.status, isPinned: item.isPinned, isFeatured: item.isFeatured,
       sourceName: item.sourceName || '', sourceUrl: item.sourceUrl || '',
+      facebookEmbed: item.facebookEmbed || '',
       sourcePublishedAt: item.sourcePublishedAt?.slice(0, 10) || '',
     });
     setThumbFile({ preview: item.thumbnail });
@@ -130,6 +132,10 @@ export default function NewsAdminPage() {
   const submit = async (e) => {
     e.preventDefault();
     const status = e.nativeEvent.submitter?.value || form.status;
+    if (form.facebookEmbed?.trim() && !parseFacebookPost(form.facebookEmbed)) {
+      toast.error('Vui lòng dán mã iframe của bài viết Facebook.');
+      return;
+    }
     setSaving(true);
     try {
       const thumbnail = await uploadThumbIfNeeded();
@@ -270,6 +276,9 @@ export default function NewsAdminPage() {
             <label className="label">Nội dung</label>
             <RichTextEditor value={form.content} onChange={(v) => setForm({ ...form, content: v })} placeholder="Soạn nội dung tin..." />
           </div>
+          <label className="label">Mã nhúng bài viết Facebook
+            <textarea className="input mt-1" rows={3} maxLength={8192} placeholder="Dán mã iframe của bài viết Facebook" value={form.facebookEmbed || ''} onChange={e => setForm({ ...form, facebookEmbed: e.target.value })} />
+          </label>
           <div className="flex gap-6">
             <label className="flex items-center gap-2 text-sm text-ink-600">
               <input type="checkbox" checked={form.isPinned} onChange={(e) => setForm({ ...form, isPinned: e.target.checked })} />

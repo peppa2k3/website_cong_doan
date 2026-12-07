@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useSearchParams, Link } from 'react-router-dom';
 import NewsCard from '../../components/public/NewsCard';
+import FacebookPost from '../../components/public/FacebookPost';
 import { LoadingSpinner, EmptyState, Pagination } from '../../components/common/Feedback';
 import api from '../../services/api';
 import { NEWS_CATEGORIES } from '../../utils/constants';
@@ -140,7 +141,13 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rows.map((n) => (
-              <NewsCard key={n._id} item={n} />
+              n.facebookEmbed ? (
+                <article key={n._id} className="min-w-0 overflow-hidden rounded-lg border border-line bg-white shadow-card">
+                  <FacebookPost markup={n.facebookEmbed} title={n.title} />
+                  <Link to={`/tin-tuc/${n.slug}`} className="block p-4 font-display font-bold text-ink-800 hover:text-union-600">{n.title}</Link>
+                  {n.summary && <p className="line-clamp-2 px-4 pb-4 text-sm text-ink-500">{n.summary}</p>}
+                </article>
+              ) : <NewsCard key={n._id} item={n} />
             ))}
           </div>
         )}

@@ -46,13 +46,15 @@ const create = asyncHandler(async (req, res) => {
   const { title, summary, content, thumbnail, category, tags, status, isPinned, isFeatured, galleryImages } =
     req.body;
   const { sourceName, sourceUrl, sourcePublishedAt } = req.body;
-  if (!title || (!content && !sourceUrl)) throw new ApiError(400, 'Vui lòng nhập tiêu đề và nội dung hoặc liên kết nguồn.');
+  const { facebookEmbed } = req.body;
+  if (!title || (!content && !sourceUrl && !facebookEmbed)) throw new ApiError(400, 'Vui lòng nhập tiêu đề và nội dung, mã nhúng hoặc liên kết nguồn.');
 
   const slug = await uniqueSlug(News, title);
 
   const item = await News.create({
     title,
     slug,
+    facebookEmbed,
     summary,
     sourceName,
     sourceUrl,
@@ -84,6 +86,7 @@ const update = asyncHandler(async (req, res) => {
     'sourceUrl',
     'sourcePublishedAt',
     'content',
+    'facebookEmbed',
     'thumbnail',
     'category',
     'tags',
