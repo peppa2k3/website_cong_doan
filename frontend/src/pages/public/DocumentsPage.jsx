@@ -3,9 +3,11 @@ import { Search, FileText, Download, Sparkles, Filter, Calendar, Layers } from '
 import api from '../../services/api';
 import { LoadingSpinner, EmptyState, Pagination } from '../../components/common/Feedback';
 import { DOC_TYPES } from '../../utils/constants';
+import DocumentPreview from '../../components/public/DocumentPreview';
 
 export default function DocumentsPage() {
   const [rows, setRows] = useState([]);
+  const [preview, setPreview] = useState(null);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -156,28 +158,31 @@ export default function DocumentsPage() {
                       </span>
                     </div>
                     <h3 className="text-sm font-bold text-slate-800 transition-colors group-hover:text-sky-600 leading-snug">
-                      {item.title}
+                      <button type="button" onClick={() => setPreview(item)} aria-haspopup="dialog" className="text-left after:absolute after:inset-0 after:rounded-xl">
+                        {item.title}
+                      </button>
                     </h3>
                   </div>
                 </div>
 
                 {/* Nút Tải về được Stylist bắt mắt */}
-                <div className="flex shrink-0 items-center justify-end border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
+                {item.fileUrl && <div className="relative flex shrink-0 items-center justify-end border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
                   <a
-                    href={item.fileUrl || '#'}
-                    download
+                    href={item.fileUrl}
+                    download={item.fileName || true}
                     className="inline-flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition-all hover:bg-sky-600 hover:text-white hover:shadow-md hover:shadow-sky-600/20 border border-slate-200 hover:border-transparent active:scale-95"
                   >
                     <Download className="h-4 w-4" />
                     <span>Tải xuống</span>
                   </a>
-                </div>
+                </div>}
               </div>
             ))}
           </div>
         )}
 
         {/* Phân trang */}
+        {preview && <DocumentPreview key={preview._id} item={preview} onClose={() => setPreview(null)} />}
         <div className="mt-10">
           <Pagination page={page} totalPages={Math.max(1, Math.ceil(total / 10))} onChange={setPage} />
         </div>
