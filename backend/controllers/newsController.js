@@ -46,7 +46,7 @@ const create = asyncHandler(async (req, res) => {
   const { title, summary, content, thumbnail, category, tags, status, isPinned, isFeatured, galleryImages } =
     req.body;
   const { sourceName, sourceUrl, sourcePublishedAt } = req.body;
-  const { facebookEmbed } = req.body;
+  const { facebookEmbed, displayOrder } = req.body;
   if (!title || (!content && !sourceUrl && !facebookEmbed)) throw new ApiError(400, 'Vui lòng nhập tiêu đề và nội dung, mã nhúng hoặc liên kết nguồn.');
 
   const slug = await uniqueSlug(News, title);
@@ -55,6 +55,7 @@ const create = asyncHandler(async (req, res) => {
     title,
     slug,
     facebookEmbed,
+    displayOrder,
     summary,
     sourceName,
     sourceUrl,
@@ -87,6 +88,7 @@ const update = asyncHandler(async (req, res) => {
     'sourcePublishedAt',
     'content',
     'facebookEmbed',
+    'displayOrder',
     'thumbnail',
     'category',
     'tags',
@@ -133,7 +135,7 @@ const publicList = asyncHandler(async (req, res) => {
   const [items, total] = await Promise.all([
     News.find(query)
       .select('-content')
-      .sort({ publishedAt: -1 })
+      .sort({ displayOrder: -1, publishedAt: -1, _id: -1 })
       .skip((page - 1) * limit)
       .limit(Number(limit)),
     News.countDocuments(query),

@@ -18,6 +18,7 @@ import { PERMISSIONS } from '../../utils/permissions';
 const EMPTY_FORM = {
   title: '', summary: '', content: '', category: 'tin_tuc', status: 'draft', isPinned: false, isFeatured: false,
   sourceName: '', sourceUrl: '', sourcePublishedAt: '',
+  displayOrder: '',
 };
 
 export default function NewsAdminPage() {
@@ -113,6 +114,7 @@ export default function NewsAdminPage() {
       status: item.status, isPinned: item.isPinned, isFeatured: item.isFeatured,
       sourceName: item.sourceName || '', sourceUrl: item.sourceUrl || '',
       facebookEmbed: item.facebookEmbed || '',
+      displayOrder: item.displayOrder ?? '',
       sourcePublishedAt: item.sourcePublishedAt?.slice(0, 10) || '',
     });
     setThumbFile({ preview: item.thumbnail });
@@ -139,7 +141,13 @@ export default function NewsAdminPage() {
     setSaving(true);
     try {
       const thumbnail = await uploadThumbIfNeeded();
-      const payload = { ...form, status, thumbnail, sourcePublishedAt: form.sourcePublishedAt || null };
+      const payload = {
+        ...form,
+        status,
+        thumbnail,
+        sourcePublishedAt: form.sourcePublishedAt || null,
+        displayOrder: form.displayOrder === '' ? null : Number(form.displayOrder),
+      };
       if (editingId) {
         await api.put(`/news/${editingId}`, payload);
         toast.success('Cập nhật tin thành công.');
@@ -206,6 +214,7 @@ export default function NewsAdminPage() {
             ),
           },
           { key: 'status', header: 'Trạng thái', render: (r) => <span className={`badge ${NEWS_STATUS[r.status].color}`}>{NEWS_STATUS[r.status].label}</span> },
+          { key: 'displayOrder', header: 'Thứ tự', render: (r) => r.displayOrder ?? '—' },
           { key: 'views', header: 'Lượt xem' },
           { key: 'createdAt', header: 'Ngày tạo', render: (r) => formatDate(r.createdAt) },
         ]}
@@ -249,6 +258,22 @@ export default function NewsAdminPage() {
               </select>
             </div>}
           </div>
+          <label className="label">
+            Thứ tự hiển thị
+            <input
+              className="input mt-1"
+              type="number"
+              min={1}
+              max={Number.MAX_SAFE_INTEGER}
+              step={1}
+              value={form.displayOrder}
+              onChange={(e) => setForm({ ...form, displayOrder: e.target.value })}
+              aria-describedby="news-display-order-help"
+            />
+            <span id="news-display-order-help" className="mt-1 block text-xs font-normal text-ink-500">
+              Số lớn hơn hiển thị trước trong danh sách tin. Có thể để trống để sắp theo ngày đăng.
+            </span>
+          </label>
           <div>
             <label className="label">Tóm tắt</label>
             <textarea className="textarea !min-h-[70px]" value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} maxLength={500} />

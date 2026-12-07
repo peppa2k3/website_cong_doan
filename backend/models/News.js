@@ -21,6 +21,14 @@ const newsSchema = new mongoose.Schema(
     },
     tags: [{ type: String, trim: true }],
     status: { type: String, enum: ['draft', 'published'], default: 'draft', index: true },
+    displayOrder: {
+      type: Number,
+      default: null,
+      validate: {
+        validator: (value) => value === null || (Number.isSafeInteger(value) && value > 0),
+        message: 'Thứ tự hiển thị phải là số nguyên dương.',
+      },
+    },
     isPinned: { type: Boolean, default: false }, // ghim ở trang chủ / "thông báo mới"
     isFeatured: { type: Boolean, default: false }, // tin nổi bật
     attachments: [
@@ -39,5 +47,6 @@ const newsSchema = new mongoose.Schema(
 );
 
 newsSchema.index({ title: 'text', summary: 'text', content: 'text', tags: 'text' });
+newsSchema.index({ status: 1, displayOrder: -1, publishedAt: -1, _id: -1 });
 
 module.exports = mongoose.model('News', newsSchema);
