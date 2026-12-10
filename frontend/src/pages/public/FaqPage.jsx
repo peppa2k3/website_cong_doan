@@ -133,14 +133,14 @@ export default function FaqPage() {
           {/* <h1 className="font-display text-3xl font-black tracking-tight text-[#801B24] filter drop-shadow-[0_1px_8px_rgba(255,255,255,0.8)] sm:text-4xl ">
             Hỏi Đáp &amp; Tư Vấn
           </h1> */}
-          <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed">
+          <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed hidden md:block">
             Tổng hợp các câu hỏi thường gặp về chế độ, chính sách lao động, bảo hiểm và hoạt động Công đoàn cơ sở.
           </p>
         </div>
       </div>
 
       {/* Thân trang: Bố cục 2 Cột */}
-      <div className="container-page -mt-6 relative z-10">
+      <div className="container-page mt-4 relative z-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* Cột Trái (2/3): Danh sách Accordion Hỏi Đáp */}
           <div className="lg:col-span-2">
@@ -171,7 +171,7 @@ export default function FaqPage() {
             )}
 
             {/* Phân trang */}
-            <div className="mt-8">
+            <div className="mt-1">
               <Pagination
                 page={page}
                 totalPages={Math.max(1, Math.ceil(total / 10))}

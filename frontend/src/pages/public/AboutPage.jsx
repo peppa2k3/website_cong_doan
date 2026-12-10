@@ -1,6 +1,7 @@
 import React from 'react';
 import { HeartHandshake, Scale, Users, Trophy, Target, History, ShieldCheck, Award, Sparkles, CheckCircle2 } from 'lucide-react';
 import UnionSeal from '../../components/common/UnionSeal';
+import BannerSlider from '../../components/public/BannerSlider';
 
 const FUNCTIONS = [
   { 
@@ -35,6 +36,13 @@ const HIGHLIGHTS = [
   'Hoạt động văn hóa, thể thao sôi nổi',
   'Hỗ trợ & Đồng hành cùng người lao động'
 ];
+const banners = [
+  {
+    _id: 'nguoi-cong-doan',
+    imageUrl: '/daihoi2025.jpg',
+    title: '',
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -46,7 +54,7 @@ export default function AboutPage() {
         {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
         <div className="absolute right-0 top-0 w-[50%] h-full pointer-events-none select-none">
             <img 
-                src="/nguoi_congdoan.jpg" 
+                src="/daihoi2025-1.JPG" 
                 alt="Logo Billion VN" 
                 className="w-full h-full object-cover object-center"
             />
@@ -75,7 +83,7 @@ export default function AboutPage() {
                 {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
                 <div className="relative my-2">
                   <div className="bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 rounded-r-2xl border-l-8 border-[#801B24] shadow-2xl inline-block max-w-full">
-                    <h1 className="font-display text-3xl sm:text-4xl font-black text-[#801B24] uppercase tracking-wide drop-shadow-sm">
+                    <h1 className="font-display text-2xl sm:text-2xl font-black text-[#801B24] uppercase tracking-wide drop-shadow-sm">
                     CÔNG ĐOÀN CƠ SỞ <br></br>
                     CÔNG TY BILLION VN
                     </h1>
@@ -91,7 +99,7 @@ export default function AboutPage() {
                 </span> */}
               </h1>
 
-              <p className="max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-base">
+              <p className="max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-base hidden md:block">
                 Mái nhà chung ấm áp của người lao động — Nơi kết nối, bảo vệ quyền, lợi ích chính đáng và đồng hành cùng sự phát triển bền vững của doanh nghiệp.
               </p>
 
@@ -113,7 +121,7 @@ export default function AboutPage() {
             </div>
 
 
-
+     
             {/* Cột phải: Logo nổi bật hiệu ứng Glow
             <div className="flex justify-center lg:col-span-5">
               <div className="relative group">
@@ -132,9 +140,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
+     <div className="container-page mt-2 pb-4 block sm:hidden">
+  <BannerSlider banners={banners} />
+</div>
       {/* 2. KHỐI QUÁ TRÌNH HÌNH THÀNH & TẦM NHÌN */}
-      <section className="container-page mx-auto -mt-8 px-4 relative z-10">
+      <section className="container-page mx-auto mt-8 px-4 relative z-10">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           
           <div className="group rounded-2xl border border-sky-100 bg-white p-7 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">

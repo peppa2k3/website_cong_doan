@@ -68,7 +68,7 @@ export default function HomePage() {
               </div>
 
               {/* Tiêu đề chính */}
-              <h1 className="text-3xl font-extrabold leading-tight text-yellow-300 sm:text-4xl lg:text-5xl">
+              <h1 className="text-2xl font-extrabold leading-tight text-yellow-300 sm:text-4xl lg:text-5xl">
                 Đồng hành cùng đoàn viên, <br />
                 <span className="bg-gradient-to-r text-yellow-300 via-amber-200 to-white bg-clip-text text-transparent drop-shadow-md ">
                   lan toả tiếng nói người lao động
@@ -77,7 +77,7 @@ export default function HomePage() {
 
               {/* Mdescription */}
               <p className="max-w-2xl text-base text-sky-100 sm:text-lg leading-relaxed">
-                Nơi cập nhật tin tức, văn bản chỉ đạo và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi ích hợp pháp của đoàn viên & người lao động.
+                Nơi cập nhật tin tức, văn bản và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi ích hợp pháp của đoàn viên & người lao động.
               </p>
 
               {/* Nút bấm nổi bật */}
@@ -133,7 +133,7 @@ export default function HomePage() {
                   />
                   
                   {/* Overlay thông tin gắn liền trên ảnh */}
-                  <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-slate-900/80 p-4 backdrop-blur-md text-white border border-white/10">
+                  <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-slate-500/80 p-4 backdrop-blur-md text-white border border-white/10">
                     <div className="flex items-center gap-3">
                       <img src="/hhcd.svg" alt="CĐVN" className="h-10 w-10 shrink-0" />
                       <div>

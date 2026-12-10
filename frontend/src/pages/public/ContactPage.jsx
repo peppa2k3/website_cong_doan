@@ -107,14 +107,14 @@ export default function ContactPage() {
           {/* <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl drop-shadow-md">
             Liên Hệ &amp; Góp Ý
           </h1> */}
-          <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed">
-            Thông tin liên hệ và kênh tiếp nhận góp ý, phản ánh của Công đoàn cơ sở. Mọi ý kiến của bạn đều được bảo mật và lắng nghe.
+          <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed hidden md:block sm:hidden">
+            Thông tin liên hệ và kênh tiếp nhận góp ý, phản ánh của Công đoàn. Mọi ý kiến của bạn đều được bảo mật và lắng nghe.
           </p>
         </div>
       </div>
 
       {/* Thân trang: Bố cục 2 Cột */}
-      <div className="container-page -mt-6 relative z-10">
+      <div className="container-page mt-6 relative z-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           
           {/* Cột trái (1/3): Thông tin liên hệ & Cam kết bảo mật */}
@@ -136,7 +136,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-sky-600" />
-                  <span>lopvbillion@gmail.com</span>
+                  <span>info-cdcs@billion.com.vn</span>
                 </li>
               </ul>
             </div>

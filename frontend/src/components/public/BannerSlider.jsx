@@ -17,14 +17,14 @@ export default function BannerSlider({ banners }) {
 
   return (
     <div className="relative overflow-hidden rounded-xl border border-line shadow-card">
-      <div className="aspect-[21/9] sm:aspect-[3/1]">
+      <div className="aspect-[15/9] bg-ink-50 sm:aspect-[2/1]">
         {banners.map((b, i) => (
           <a
             key={b._id}
             href={b.linkUrl || '#'}
-            className={`absolute inset-0 transition-opacity duration-700 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-700 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
-            <img src={b.imageUrl} alt={b.title} className="h-full w-full object-cover" />
+            <img src={b.imageUrl} alt={b.title} className="h-full w-full object-cover object-center" />
             <div className="absolute inset-x-0 top-0 p-4 sm:p-6">
               <p className="font-display text-base font-semibold text-white sm:text-xl">{b.title}</p>
             </div>

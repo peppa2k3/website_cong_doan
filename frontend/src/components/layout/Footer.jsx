@@ -18,13 +18,13 @@ const socialLinks = [
   },
   {
     label: 'Facebook',
-    href: 'https://facebook.com',
+    href: 'https://www.facebook.com/billionvn/',
     color: 'bg-[#0866FF] text-white',
     mark: <path fill="currentColor" d="M14 22v-9h3l.5-3H14V8c0-1 .3-2 2-2h2V3.3C17.2 3.1 16.1 3 15 3c-3 0-5 1.8-5 5v2H7v3h3v9h4Z" />,
   },
   {
     label: 'Youtube',
-    href: 'https://youtube.com',
+    href: 'https://www.youtube.com/@billionvn3826',
     color: 'bg-white text-[#FF0033]',
     mark: (
       <>
@@ -35,7 +35,7 @@ const socialLinks = [
   },
   {
     label: 'TikTok',
-    href: 'https://www.tiktok.com',
+    href: 'https://www.tiktok.com/@billion.vn?_r=1&_t=ZS-9BhEHTH145O',
     color: 'bg-black text-white',
     mark: <path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.9 2.9 0 1 1-2-2.76V9.4a6.34 6.34 0 1 0 5.45 6.27V8.74a8.16 8.16 0 0 0 4.77 1.52V6.82c-.34 0-.67-.04-1-.13Z" />,
   },
@@ -124,9 +124,9 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Mail className="h-3.5 w-3.5 shrink-0 text-blue-400" />
-              <a href="mailto:lopvbillion@gmail.com" className="transition-colors hover:text-blue-400">lopvbillion@gmail.com</a>
+              <a href="mailto:info-cdcs@billion.com.vn" className="transition-colors hover:text-blue-400">info-cdcs@billion.com.vn</a>
             </li>
-          </ul>
+          </ul> 
           <ul className="mt-4 grid max-w-xs grid-cols-[repeat(auto-fit,minmax(3.5rem,1fr))] gap-2">
             {socialLinks.map(({ label, href, color, mark }) => (
               <li key={label}>

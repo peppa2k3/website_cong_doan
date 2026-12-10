@@ -49,7 +49,7 @@ export default function DocumentsPage() {
           <div className="relative my-2">
             <div className="bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 rounded-r-2xl border-l-8 border-[#801B24] shadow-2xl inline-block max-w-full">
               <h1 className="font-display text-3xl sm:text-3xl font-black text-[#801B24] uppercase tracking-wide drop-shadow-sm">
-              Văn Bản &amp; Chỉ Đạo
+              Văn Bản
               </h1>
             </div>
           </div> 
@@ -57,9 +57,8 @@ export default function DocumentsPage() {
             Văn Bản &amp; Chỉ Đạo
           </h1> */}
           <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed">
-            Tra cứu toàn bộ hệ thống nghị quyết, quyết định, công văn và tài liệu hướng dẫn chính thức từ Công đoàn cơ sở.
+            Tra cứu toàn bộ công văn và tài liệu chính thức từ Công đoàn.
           </p>
-
           {/* Card Thống Kê Nhanh */}
           <div className="mt-6 inline-flex items-center gap-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-5 py-3 text-white">
             <div className="flex items-center gap-3">
@@ -76,7 +75,7 @@ export default function DocumentsPage() {
       </div>
 
       {/* Thân trang */}
-      <div className="container-page -mt-6 relative z-10">
+      <div className="container-page mt-6 relative z-10">
         {/* Bộ Lọc & Search nâng cấp */}
         <div className="rounded-2xl bg-white/90 p-5 shadow-xl backdrop-blur-md border border-slate-200/80 mb-8">
           <div className="flex flex-col gap-4">

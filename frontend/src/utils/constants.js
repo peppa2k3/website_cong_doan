@@ -18,14 +18,13 @@ export const ORG_UNITS = {
   ban_chap_hanh: 'Ban Chấp hành',
   uy_ban_kiem_tra: 'Uỷ ban Kiểm tra',
   to_cong_doan: 'Tổ Công đoàn',
-  ban_nu_cong: 'Ban Nữ công',
+  ban_nu_cong: 'Trợ lý',
   khac: 'Khác',
 };
 
 export const FEEDBACK_TYPES = {
   gop_y: { label: 'Góp ý', color: 'bg-brass-100 text-brass-700' },
   phan_anh: { label: 'Phản ánh', color: 'bg-ink-100 text-ink-700' },
-  to_cao: { label: 'Tố cáo', color: 'bg-union-100 text-union-700' },
 };
 
 export const FEEDBACK_STATUS = {

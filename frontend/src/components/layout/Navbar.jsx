@@ -62,8 +62,9 @@ export default function Navbar() {
         <Link to="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 sm:gap-3">
           <img src="/hhcd.svg" alt="Logo Công đoàn" width="40" height="30" className="shrink-0" />
           <div className="leading-tight">
-            <p className="font-display text-lg sm:text-xl font-bold text-slate-800">CĐCS BILLION VN</p>
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">Cổng thông tin nội bộ</p>
+            <p className="font-display text-lg sm:text-xl font-bold text-slate-800">CĐCS BILLION </p> 
+            <p className="font-display text-lg sm:text-xl font-bold text-slate-800">INDUSTRIAL VN</p>
+            {/* <p className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">Cổng thông tin nội bộ</p> */}
           </div>
         </Link>
 
