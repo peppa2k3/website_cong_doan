@@ -42,7 +42,7 @@ export default function Navbar() {
       }}
     >
       {/* Thanh tiện ích trên cùng (Desktop) */}
-      <div className="hidden bg-sky-800 text-sky-100 md:block">
+      {/* <div className="hidden bg-sky-800 text-sky-100 md:block">
         <div className="container-page flex h-9 items-center justify-between text-xs px-4">
           <div className="flex items-center gap-1.5">
             <Phone className="h-3.5 w-3.5" />
@@ -55,18 +55,99 @@ export default function Navbar() {
             </Link>
           </div>
         </div>
+      </div> */}
+   <header className="w-full overflow-hidden border border-[#deded2] bg-[#fffde9]">
+      {/* Header content */} <Link to="/" onClick={() => setOpen(false)}>
+      <div
+        className="
+          relative flex min-h-[140px] w-full items-center
+          gap-3 px-3 py-2
+          sm:gap-4 sm:px-6
+          lg:gap-5 lg:px-10
+          bg-[radial-gradient(ellipse_at_center,#fffef2_0%,#fffbe5_100%)]
+        "
+      >
+        {/* Decorative background */}
+        <div
+          className="
+            pointer-events-none absolute inset-0 opacity-30
+            bg-[radial-gradient(circle_at_20%_40%,#e8d9a8_0%,transparent_25%),radial-gradient(circle_at_75%_50%,#e8d9a8_0%,transparent_30%)]
+          "
+        />
+
+        {/* Left logo */}
+        <div className="relative z-10 flex shrink-0 items-center justify-center">
+          <img
+            src="/hhcd.svg"
+            alt="Logo Liên đoàn Lao động"
+            className="
+              h-[65px] w-[65px] object-contain
+              sm:h-[90px] sm:w-[90px]
+              lg:h-[120px] lg:w-[120px]
+            "
+          />
+        </div>
+
+        {/* Website title */}
+        <div className="relative z-10 min-w-0 flex-1">
+          <p
+            className="
+              mb-1 text-[clamp(11px,1.6vw,21px)]
+              font-normal leading-tight
+              text-[#d7353b]
+            "
+          >
+            TRANG THÔNG TIN ĐIỆN TỬ
+          </p>
+
+          <h1
+            className="
+              text-[clamp(15px,3vw,39px)]
+              font-extrabold uppercase
+              leading-tight tracking-wide
+              text-[#d83238]
+            "
+          >
+          CÔNG ĐOÀN CƠ SỞ CÔNG TY TNHH BILLION INDUSTRIAL VN
+          </h1>
+        </div>
+
+        {/* Right logo */}
+        <div className="relative z-10 flex shrink-0 items-center justify-center">
+          <img
+            src="/logo.png"
+            alt="Logo công ty"
+            className="
+              h-[65px] w-[38px] object-contain
+              sm:h-[95px] sm:w-[50px]
+              lg:h-[124px] lg:w-[68px]
+            "
+          />
+        </div>
       </div>
-  
-      {/* Thanh chính: Logo + Menu + Tìm kiếm */}
-      <div className="container-page mx-auto flex h-[72px] items-center justify-between gap-4 px-4">
-        <Link to="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 sm:gap-3">
+
+      {/* Bottom blue border */}
+      <div className="h-[5px] w-full bg-[#1686c5]" />
+      </Link>
+    </header>
+
+
+  {/* <div className='bg-blue-200'>        
+    
+    <Link to="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2 sm:gap-3">
           <img src="/hhcd.svg" alt="Logo Công đoàn" width="40" height="30" className="shrink-0" />
           <div className="leading-tight">
-            <p className="font-display text-lg sm:text-xl font-bold text-slate-800">CĐCS BILLION </p> 
-            <p className="font-display text-lg sm:text-xl font-bold text-slate-800">INDUSTRIAL VN</p>
-            {/* <p className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">Cổng thông tin nội bộ</p> */}
+            <p className="font-display text-lg sm:text-sm font-bold text-slate-900 text-blue">CĐCS CÔNG TY TNHH</p> 
+            <p className="font-display text-lg sm:text-sm font-bold text-slate-800">BILLION INDUSTRIAL VN</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">Cổng thông tin nội bộ</p>
           </div>
-        </Link>
+        </Link></div> */}
+      
+      <div className="container-page mx-auto flex h-[72px] items-center justify-between gap-4 px-4 bg-blue-600  w-full">
+<div>
+
+</div>
+
 
         {/* Menu Desktop */}
         <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 xl:flex">
@@ -76,7 +157,7 @@ export default function Navbar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold transition-colors ${
+                `whitespace-nowrap rounded-lg px-2 py-1.5 text-xl font-semibold transition-colors ${
                   isActive
                     ? 'bg-blue-50 text-blue-700 font-bold'
                     : 'text-slate-800 hover:text-[#00529C] hover:bg-blue-50/60 active:scale-95'

@@ -3,6 +3,7 @@ import { Mail, Phone, User, ShieldCheck, Award, Layers } from 'lucide-react';
 import api from '../../services/api';
 import { LoadingSpinner, EmptyState } from '../../components/common/Feedback';
 import { ORG_UNITS } from '../../utils/constants';
+import BannerSlider from '../../components/public/BannerSlider';
 
 function MemberList({ members }) {
   return (
@@ -111,13 +112,20 @@ export default function OrganizationPage() {
     acc[p.unit].push(p);
     return acc;
   }, {});
-
+const banners = [
+  {
+    _id: 'nguoi-cong-doan',
+    imageUrl: '/sodotochuc.png',
+    title: '',
+  },
+];
   return (
     <div className="min-h-screen bg-slate-50/60 pb-16">
-        {/* Banner Hướng 2 - Tỷ lệ cân đối, trang trọng */}
+      
+ {/* 
+      
         <div className="relative overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] text-white shadow-lg py-12 px-4 sm:px-8">
-          
-          {/* Vệt sáng Aurora & Hạt chìm */}
+        
           <div className="absolute -left-10 -top-10 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl pointer-events-none" />
           <div className="absolute right-10 bottom-0 h-80 w-80 rounded-full bg-sky-300/15 blur-3xl pointer-events-none" />
           <div className="absolute right-0 top-0 h-full w-1/2 opacity-20 pointer-events-none">
@@ -146,13 +154,13 @@ export default function OrganizationPage() {
           <div className="container-page relative z-10">
             <div className="max-w-3xl">
               
-              {/* Badge nhỏ gọn, nằm đè nhẹ lên góc ruy-băng */}
+              
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-t-lg bg-[#801B24] text-amber-300 text-xs font-bold tracking-wider uppercase shadow-md ml-4 border-t border-x border-amber-400/40">
                 <Award className="h-3.5 w-3.5 text-amber-400" />
                 <span>Công đoàn cơ sở Billion VN</span>
               </div>
 
-              {/* Dải Ruy-băng Vàng Kim Kéo Dài - Không bị còi cọc */}
+              
               <div className="relative">
                 <div className="bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-100 pl-6 pr-12 py-4 rounded-r-2xl border-l-8 border-[#801B24] shadow-2xl inline-block w-full sm:w-auto">
                   <h1 className="font-display text-3xl sm:text-4xl font-black text-[#801B24] uppercase tracking-wide drop-shadow-sm">
@@ -161,7 +169,7 @@ export default function OrganizationPage() {
                 </div>
               </div>
 
-              {/* Dòng mô tả nằm sát phía dưới ruy-băng, có vạch dắt lối */}
+              
               <div className="mt-3 pl-4 border-l-2 border-amber-400/60">
                 <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed">
                   Bộ máy lãnh đạo, Ban Chấp hành, Ủy ban Kiểm tra và các tổ chức trực thuộc Công đoàn.
@@ -171,10 +179,13 @@ export default function OrganizationPage() {
             </div>
           </div>
         </div>
+ */}
         
 
       
-
+      <div className="container-page mt-8 pb-4">
+                <BannerSlider banners={banners} />
+              </div>
       {/* Nội dung chính */}
       <div className="container-page pt-10">
         {loading ? (

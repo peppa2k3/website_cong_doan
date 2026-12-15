@@ -44,7 +44,35 @@ export default function HomePage() {
   if (loading) return <LoadingSpinner label="Đang tải trang chủ..." />;
 
   const hoatDong = highlights?.byCategory?.find((c) => c.category === 'hoat_dong')?.items || [];
-
+const bannersHCM = [
+  {
+    _id: 'nguoi-cong-doan',
+    imageUrl: '/khonggianvanhoahcm.jpg',
+    title: '',
+  },
+    {
+    _id: 'nguoi-cong-doan1',
+    imageUrl: '/khonggianvanhoahcm1.jpg',
+    title: '',
+  },
+    {
+    _id: 'nguoi-cong-doan2',
+    imageUrl: '/khonggianvanhoahcm2.jpg',
+    title: '',
+  },
+];
+const bannersmatuy = [
+  {
+    _id: 'nguoi-cong-doan',
+    imageUrl: '/matuy1.jpg',
+    title: '',
+  },
+    {
+    _id: 'nguoi-cong-doan1',
+    imageUrl: '/matuy2.jpg',
+    title: '',
+  },
+];
   return (
     <div>
       {/* HERO */}
@@ -207,7 +235,11 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
+      {/* Khong gian van hoa HCM */}
+     <div className="container-page mt-2 pb-4 block  bg-yellow-100 border-8 rounded-3xl text-blue p-8">
+        <SectionHeading title="Không gian Văn hóa Hồ Chí Minh" viewAllHref="/hoat-dong"  className="bg-blue-300"/>
+        <BannerSlider banners={bannersHCM} />
+      </div>
       {/* HOẠT ĐỘNG TRUYỀN THÔNG */}
       {hoatDong.length > 0 && (
         <section className="bg-white py-10">
@@ -219,12 +251,16 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
+      {/* Phong chong ma tuy*/}
+     <div className="container-page mt-2 pb-4 block  bg-yellow-100 border-8 rounded-3xl text-blue p-8">
+        <SectionHeading title="Phòng chống ma túy" viewAllHref="/hoat-dong"  className="bg-blue-300"/>
+        <BannerSlider banners={bannersmatuy} />
+      </div>
       {/* VĂN BẢN MỚI + QUICK ACCESS */}
       <section className="container-page py-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <SectionHeading eyebrow="Cập nhật" title="Văn bản mới ban hành" viewAllHref="/van-ban" />
+            <SectionHeading  title="Văn bản mới ban hành" viewAllHref="/van-ban" />
             <div className="space-y-3">
               {documents.map((d) => <DocumentRow key={d._id} item={d} />)}
               {documents.length === 0 && <p className="text-sm text-ink-400">Chưa có văn bản nào.</p>}

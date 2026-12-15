@@ -14,6 +14,7 @@ adminRouter.put('/:id', authorize(PERMISSIONS.NEWS_MANAGE), ctrl.update);
 adminRouter.delete('/:id', authorize(PERMISSIONS.NEWS_MANAGE), ctrl.remove);
 
 const publicRouter = express.Router();
+publicRouter.get('/stats/summary', ctrl.publicStats);
 publicRouter.get('/highlights', ctrl.publicHighlights);
 publicRouter.get('/:slug', ctrl.publicGetBySlug);
 publicRouter.get('/', ctrl.publicList);

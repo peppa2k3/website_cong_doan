@@ -144,6 +144,14 @@ const publicList = asyncHandler(async (req, res) => {
   paginated(res, { items, total, page: Number(page), limit: Number(limit) });
 });
 
+// GET /api/public/news/stats/summary
+const publicStats = asyncHandler(async (_req, res) => {
+  const viewsAgg = await News.aggregate([
+    { $group: { _id: null, totalViews: { $sum: '$views' } } },
+  ]);
+
+  ok(res, { totalViews: viewsAgg[0]?.totalViews || 0 });
+});
 // GET /api/public/news/highlights (dùng cho trang chủ)
 const publicHighlights = asyncHandler(async (req, res) => {
   const [pinned, featured, latestByCategory] = await Promise.all([
@@ -190,5 +198,6 @@ module.exports = {
   remove,
   publicList,
   publicHighlights,
+  publicStats,
   publicGetBySlug,
 };

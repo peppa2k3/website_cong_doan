@@ -159,7 +159,7 @@ export default function FaqPage() {
                 <LoadingSpinner />
               </div>
             ) : rows.length === 0 ? (
-              <div className="rounded-2xl bg-white py-16 shadow-sm border border-slate-200">
+              <div className="rounded-2xl mt-8 bg-white py-20 shadow-sm border border-slate-200">
                 <EmptyState title="Chưa có câu hỏi nào được công khai" icon={HelpCircle} />
               </div>
             ) : (

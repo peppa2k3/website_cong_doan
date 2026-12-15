@@ -1,8 +1,9 @@
 
 //===========================================================================================================================================
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ChevronRight, Shield } from 'lucide-react';
+import api from '../../services/api';
+import { MapPin, Phone, Mail, ChevronRight, Shield, Eye } from 'lucide-react';
 
 const socialLinks = [
   {
@@ -42,6 +43,23 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const [totalViews, setTotalViews] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    api.get('/public/news/stats/summary')
+      .then(({ data }) => {
+        const count = Number(data?.data?.totalViews);
+        if (isMounted && Number.isFinite(count)) setTotalViews(count);
+      })
+      .catch(() => {
+        if (isMounted) setTotalViews(null);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
   return (
     <footer className="mt-12 bg-slate-900 text-slate-300">
       {/* Khối nội dung chính: Mobile hiện 2 cột (grid-cols-2), PC hiện 4 cột (md:grid-cols-4) */}
@@ -59,10 +77,18 @@ export default function Footer() {
           <p className="text-xs leading-relaxed text-slate-400 md:text-sm">
             Đại diện, chăm lo và bảo vệ quyền, lợi ích hợp pháp, chính đáng của đoàn viên, người lao động.
           </p>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-800/50 bg-blue-950/60 px-2.5 py-0.5 text-[11px] font-medium text-blue-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-600/60 bg-slate-800/90 px-3.5 py-1.5 text-xs font-medium text-slate-300 shadow-md shadow-black/10 transition-all hover:border-blue-500/50 hover:bg-slate-800">
+            <Eye className="h-4 w-4 text-blue-400" />
+            <span>Tổng số lượt xem trang:</span>
+            <span className="font-bold tabular-nums text-blue-300">
+              {totalViews === null ? '—' : totalViews.toLocaleString('vi-VN')}
+            </span>
+          </div>
+          {/* <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-800/50 bg-blue-950/60 px-2.5 py-0.5 text-[11px] font-medium text-blue-300">
             <Shield className="h-3 w-3 text-blue-400" />
             <span>Hệ thống bảo mật nội bộ</span>
-          </div>
+          </div> */}
+
         </div>
 
         {/* Cột 2: Liên kết nhanh */}
