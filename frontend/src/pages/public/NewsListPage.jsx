@@ -64,31 +64,32 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
       {/* Banner đồng bộ bộ nhận diện Công đoàn */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] text-white shadow-lg">
         {/* Quầng sáng & Họa tiết */}
-        <div className="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl pointer-events-none" />
-        <div className="absolute left-1/3 -bottom-20 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl pointer-events-none" />
-        <div className="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl" />
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-10">
           <svg viewBox="0 0 400 400" fill="none" className="h-full w-full">
-            <circle cx="200" cy="200" r="180" stroke="white" strokeWidth="2" strokeDasharray="6 6" />
+            <circle
+              cx="200"
+              cy="200"
+              r="180"
+              stroke="white"
+              strokeWidth="2"
+              strokeDasharray="6 6"
+            />
             <circle cx="200" cy="200" r="130" stroke="white" strokeWidth="1.5" />
             <circle cx="200" cy="200" r="80" stroke="white" strokeWidth="2" />
           </svg>
         </div>
-        <div className="container-page relative py-12">
-          {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
+        {/* <div className="container-page relative py-12">
           <div className="relative my-2">
-            <div className="bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 rounded-r-2xl border-l-8 border-[#801B24] shadow-2xl inline-block max-w-full">
-              <h1 className="font-display text-3xl sm:text-3xl font-black text-[#801B24] uppercase tracking-wide drop-shadow-sm">
-              {pageTitle}
+            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
+              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
+                {pageTitle}
               </h1>
             </div>
-          </div>         
-          {/* <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#801B24] sm:text-4xl filter drop-shadow-[0_1px_8px_rgba(255,255,255,0.8)]">
-            {pageTitle}
-          </h1> */}
+          </div>
           {pageSubtitle && (
-            <p className="mt-2 max-w-2xl text-sm text-sky-100 sm:text-base">
-              {pageSubtitle}
-            </p>
+            <p className="mt-2 max-w-2xl text-sm text-sky-100 sm:text-base">{pageSubtitle}</p>
           )}
           {fixedCategory === 'hoat_dong' && (
             <Link
@@ -98,7 +99,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
               Xem thư viện ảnh &amp; video →
             </Link>
           )}
-        </div>
+        </div> */}
       </div>
 
       {/* Thân trang chứa bộ lọc & bài viết */}
@@ -110,7 +111,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                 category === ''
                   ? 'bg-sky-600 text-white shadow-sm'
-                  : 'bg-white text-slate-600 hover:bg-sky-50 hover:text-sky-600 border border-slate-200'
+                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-sky-50 hover:text-sky-600'
               }`}
             >
               Tất cả
@@ -122,7 +123,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                   category === key
                     ? 'bg-sky-600 text-white shadow-sm'
-                    : 'bg-white text-slate-600 hover:bg-sky-50 hover:text-sky-600 border border-slate-200'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:bg-sky-50 hover:text-sky-600'
                 }`}
               >
                 {v.label}
@@ -132,9 +133,11 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
         )}
 
         {loading ? (
-          <div className="py-20"><LoadingSpinner /></div>
+          <div className="py-20">
+            <LoadingSpinner />
+          </div>
         ) : error ? (
-          <EmptyState title="Kh?ng t?i ???c danh s?ch b?i vi?t" />
+          <EmptyState title="Không tải được danh sách bài viết" />
         ) : rows.length === 0 ? (
           <EmptyState title="Chưa có bài viết nào" />
         ) : (
@@ -146,7 +149,9 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
         )}
 
         <div className="mt-10">
-          {!loading && !error && <Pagination page={page} totalPages={totalPages} onChange={setPage} />}
+          {!loading && !error && (
+            <Pagination page={page} totalPages={totalPages} onChange={setPage} />
+          )}
         </div>
       </div>
     </div>

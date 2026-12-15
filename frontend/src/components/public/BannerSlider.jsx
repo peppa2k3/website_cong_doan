@@ -24,24 +24,43 @@ export default function BannerSlider({ banners }) {
             href={b.linkUrl || '#'}
             className={`absolute inset-0 overflow-hidden transition-opacity duration-700 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
-            <img src={b.imageUrl} alt={b.title} className="h-full w-full object-cover object-center" />
-            <div className="absolute inset-x-0 top-0 p-4 sm:p-6">
-              <p className="font-display text-base font-semibold text-white sm:text-xl">{b.title}</p>
+            <img
+              src={b.imageUrl}
+              alt={b.title}
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-x-0 top-0 p-2 sm:p-2">
+              <p className="font-display text-base font-semibold text-white sm:text-xl">
+                {b.title}
+              </p>
             </div>
           </a>
         ))}
       </div>
       {banners.length > 1 && (
         <>
-          <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 hover:bg-white" aria-label="Trước">
+          <button
+            onClick={prev}
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 hover:bg-white"
+            aria-label="Trước"
+          >
             <ChevronLeft className="h-4 w-4 text-ink-700" />
           </button>
-          <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 hover:bg-white" aria-label="Sau">
+          <button
+            onClick={next}
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 hover:bg-white"
+            aria-label="Sau"
+          >
             <ChevronRight className="h-4 w-4 text-ink-700" />
           </button>
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
             {banners.map((_, i) => (
-              <button key={i} onClick={() => setIndex(i)} className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-white' : 'w-1.5 bg-white/50'}`} aria-label={`Banner ${i + 1}`} />
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-white' : 'w-1.5 bg-white/50'}`}
+                aria-label={`Banner ${i + 1}`}
+              />
             ))}
           </div>
         </>
