@@ -86,7 +86,7 @@ export default function Footer() {
   return (
     <footer className="container-page mt-2 bg-slate-900 text-slate-300">
       {/* Khối nội dung chính: Mobile hiện 2 cột (grid-cols-2), PC hiện 4 cột (md:grid-cols-4) */}
-      <div className="container-page mx-auto grid grid-cols-2 gap-x-4 gap-y-6 px-4 py-6 md:grid-cols-4 md:gap-8 md:py-10">
+      <div className="container-page mx-auto grid grid-cols-2 gap-x-4 gap-y-4 px-2 py-2 md:grid-cols-4 md:gap-4 md:py-2">
         {/* Cột 1: Thương hiệu (Chiếm 2 cột trên Mobile) */}
         <div className="col-span-2 space-y-2 md:col-span-1 md:space-y-3">
           <div className="flex items-center gap-2.5">

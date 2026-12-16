@@ -60,7 +60,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
+    <div className="min-h-screen bg-slate-50/60 px-2">
       {/* Banner đồng bộ bộ nhận diện Công đoàn */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] text-white shadow-lg">
         {/* Quầng sáng & Họa tiết */}
@@ -80,6 +80,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
             <circle cx="200" cy="200" r="80" stroke="white" strokeWidth="2" />
           </svg>
         </div>
+        {/* Banner */}
         {/* <div className="container-page relative py-12">
           <div className="relative my-2">
             <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
@@ -103,9 +104,9 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
       </div>
 
       {/* Thân trang chứa bộ lọc & bài viết */}
-      <div className="container-page pt-8">
+      <div className="container-page p-0 pt-2">
         {!fixedCategory && (
-          <div className="mb-8 flex flex-wrap gap-2">
+          <div className="mb-4 flex flex-wrap gap-2">
             <button
               onClick={() => setCategory('')}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
@@ -133,7 +134,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
         )}
 
         {loading ? (
-          <div className="py-20">
+          <div className="py-2">
             <LoadingSpinner />
           </div>
         ) : error ? (
@@ -141,14 +142,14 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
         ) : rows.length === 0 ? (
           <EmptyState title="Chưa có bài viết nào" />
         ) : (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
             {rows.map((n) => (
               <NewsCard key={n._id} item={n} showEmbed />
             ))}
           </div>
         )}
 
-        <div className="mt-10">
+        <div className="mt-2">
           {!loading && !error && (
             <Pagination page={page} totalPages={totalPages} onChange={setPage} />
           )}

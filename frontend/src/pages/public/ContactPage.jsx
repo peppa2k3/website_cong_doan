@@ -77,58 +77,103 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100/70 pb-20">
-      {/* Hero Banner Liên Hệ - Full Width Tràn Viền */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] text-white shadow-lg">
-        {/* Quầng sáng & Họa tiết */}
-        <div className="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl pointer-events-none" />
-        <div className="absolute left-1/3 -bottom-20 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl pointer-events-none" />
-        <div className="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none">
+    <div className="container-page min-h-screen bg-slate-100/70 p-0">
+      {/* Hero Banner Liên Hệ - Full Width Tràn Viền */}{' '}
+      <section className="relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white">
+        {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-[50%] select-none">
+          <img
+            src="/daihoi2025-1.JPG"
+            alt="Logo Billion VN"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+
+        {/* LỚP 2: Nền màu xanh đè lên trên, nhưng MỜ DẦN VỀ BÊN PHẢI để làm lộ bức ảnh ở Lớp 1 */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600"
+          style={{
+            maskImage: 'linear-gradient(to right, black 0%, black 35%, transparent 85%)',
+            WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
+          }}
+        />
+        <div className="container-page relative z-10 py-12">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-sm backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
+            <span>Kênh Tiếp Nhận Trực Tuyến</span>
+          </div>
+          {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
+          <div className="relative my-2">
+            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
+              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
+                Liên Hệ &amp; Góp Ý
+              </h1>
+            </div>
+          </div>
+          {/* <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl drop-shadow-md">
+            Liên Hệ &amp; Góp Ý
+          </h1> */}
+          <p className="mt-2.5 hidden max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:hidden sm:text-base md:block">
+            Thông tin liên hệ và kênh tiếp nhận góp ý, phản ánh của Công đoàn. Mọi ý kiến của bạn
+            đều được bảo mật và lắng nghe.
+          </p>
+        </div>
+      </section>
+      {/* <div className="relative h-[336px] overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] py-6 text-white shadow-lg">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl" />
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-10">
           <svg viewBox="0 0 400 400" fill="none" className="h-full w-full">
-            <circle cx="200" cy="200" r="180" stroke="white" strokeWidth="2" strokeDasharray="6 6" />
+            <circle
+              cx="200"
+              cy="200"
+              r="180"
+              stroke="white"
+              strokeWidth="2"
+              strokeDasharray="6 6"
+            />
             <circle cx="200" cy="200" r="130" stroke="white" strokeWidth="1.5" />
             <circle cx="200" cy="200" r="80" stroke="white" strokeWidth="2" />
           </svg>
         </div>
 
         <div className="container-page relative z-10 py-12">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 backdrop-blur-md border border-white/20 mb-3 shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-sm backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
             <span>Kênh Tiếp Nhận Trực Tuyến</span>
           </div>
-          {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
+
           <div className="relative my-2">
-            <div className="bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 rounded-r-2xl border-l-8 border-[#801B24] shadow-2xl inline-block max-w-full">
-              <h1 className="font-display text-3xl sm:text-3xl font-black text-[#801B24] uppercase tracking-wide drop-shadow-sm">
-              Liên Hệ &amp; Góp Ý
+            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
+              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
+                Liên Hệ &amp; Góp Ý
               </h1>
             </div>
-          </div> 
-          {/* <h1 className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl drop-shadow-md">
-            Liên Hệ &amp; Góp Ý
-          </h1> */}
-          <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed hidden md:block sm:hidden">
-            Thông tin liên hệ và kênh tiếp nhận góp ý, phản ánh của Công đoàn. Mọi ý kiến của bạn đều được bảo mật và lắng nghe.
+          </div>
+
+          <p className="mt-2.5 hidden max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:hidden sm:text-base md:block">
+            Thông tin liên hệ và kênh tiếp nhận góp ý, phản ánh của Công đoàn. Mọi ý kiến của bạn
+            đều được bảo mật và lắng nghe.
           </p>
         </div>
-      </div>
-
+      </div> */}
       {/* Thân trang: Bố cục 2 Cột */}
-      <div className="container-page mt-6 relative z-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          
+      <div className="container-page relative z-10 mt-2 p-0">
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
           {/* Cột trái (1/3): Thông tin liên hệ & Cam kết bảo mật */}
-          <div className="space-y-6 lg:col-span-1">
+          <div className="space-y-2 lg:col-span-1">
             {/* Thông tin văn phòng */}
-            <div className="rounded-2xl bg-white p-6 shadow-sm border border-slate-200/80">
-              <h3 className="font-display font-bold text-slate-800 text-base mb-4 flex items-center gap-2">
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+              <h3 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-slate-800">
                 <MapPin className="h-5 w-5 text-sky-600" />
                 Thông tin văn phòng
               </h3>
-              <ul className="space-y-3.5 text-xs text-slate-600 leading-relaxed">
+              <ul className="space-y-3.5 text-xs leading-relaxed text-slate-600">
                 <li className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 shrink-0 text-sky-600 mt-0.5" />
-                  <span>Lô 43-16 đường N14, KCN Phước Đông, Phường Gia Lộc, Tỉnh Tây Ninh, Việt Nam</span>
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+                  <span>
+                    Lô 43-16 đường N14, KCN Phước Đông, Phường Gia Lộc, Tỉnh Tây Ninh, Việt Nam
+                  </span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="h-4 w-4 shrink-0 text-sky-600" />
@@ -142,17 +187,18 @@ export default function ContactPage() {
             </div>
 
             {/* Thẻ cam kết bảo mật */}
-            <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-sky-950 p-6 text-white shadow-md relative overflow-hidden">
-              <div className="absolute right-[-20px] bottom-[-20px] opacity-10">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 to-sky-950 p-4 text-white shadow-md">
+              <div className="absolute bottom-[-20px] right-[-20px] opacity-10">
                 <ShieldCheck className="h-36 w-36" />
               </div>
               <div className="relative z-10">
-                <div className="flex items-center gap-2.5 text-sky-400 font-bold text-sm mb-2">
+                <div className="mb-2 flex items-center gap-2.5 text-sm font-bold text-sky-400">
                   <Lock className="h-4 w-4" />
                   <span>Cam kết bảo mật thông tin</span>
                 </div>
                 <p className="text-xs leading-relaxed text-slate-300">
-                  Thông tin góp ý, phản ánh được bảo mật và chỉ cán bộ Công đoàn có thẩm quyền mới được tiếp cận. Hãy giữ riêng mã tra cứu của bạn.
+                  Thông tin góp ý, phản ánh được bảo mật và chỉ cán bộ Công đoàn có thẩm quyền mới
+                  được tiếp cận. Hãy giữ riêng mã tra cứu của bạn.
                 </p>
               </div>
             </div>
@@ -160,26 +206,28 @@ export default function ContactPage() {
 
           {/* Cột phải (2/3): Form gửi ý kiến */}
           <div className="lg:col-span-2">
-            <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-xl border border-slate-200/80">
-              
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xl sm:p-6">
               {/* Trường hợp gửi thành công */}
               {result ? (
-                <div className="rounded-2xl bg-emerald-50/60 p-8 text-center border border-emerald-200">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-4 animate-bounce">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+                  <div className="mx-auto mb-4 flex h-16 w-16 animate-bounce items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                     <CheckCircle2 className="h-10 w-10" />
                   </div>
                   <h3 className="text-xl font-black text-emerald-900">Gửi thành công!</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-emerald-700 max-w-md mx-auto leading-relaxed">
-                    Nội dung của bạn đã được chuyển đến Ban Chấp hành Công đoàn. Vui lòng lưu lại <strong>Mã tra cứu</strong> bên dưới để theo dõi tiến độ xử lý.
+                  <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-emerald-700 sm:text-sm">
+                    Nội dung của bạn đã được chuyển đến Ban Chấp hành Công đoàn. Vui lòng lưu lại{' '}
+                    <strong>Mã tra cứu</strong> bên dưới để theo dõi tiến độ xử lý.
                   </p>
 
-                  <div className="mx-auto my-6 flex w-fit max-w-full items-center gap-3 rounded-xl bg-white px-5 py-3 shadow-md border border-emerald-200">
+                  <div className="mx-auto my-6 flex w-fit max-w-full items-center gap-3 rounded-xl border border-emerald-200 bg-white px-5 py-3 shadow-md">
                     <span className="min-w-0 break-all font-mono text-base font-extrabold text-sky-700">
                       {result.trackingCode}
                     </span>
                     <button
                       type="button"
-                      onClick={() => navigator.clipboard.writeText(result.trackingCode || result.code)}
+                      onClick={() =>
+                        navigator.clipboard.writeText(result.trackingCode || result.code)
+                      }
                       className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-sky-600"
                       title="Sao chép mã"
                     >
@@ -197,12 +245,12 @@ export default function ContactPage() {
                 </div>
               ) : (
                 /* Form nhập nội dung */
-                <form onSubmit={submit} className="space-y-5">
-                  <div className="border-b border-slate-100 pb-4">
+                <form onSubmit={submit} className="space-y-2">
+                  <div className="border-b border-slate-100 pb-2">
                     <h3 className="font-display text-lg font-bold text-slate-800">
                       Gửi góp ý, phản ánh
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="mt-1 text-xs text-slate-500">
                       Nhập thông tin và chi tiết thắc mắc hoặc ý kiến của bạn bên dưới
                     </p>
                   </div>
@@ -220,7 +268,7 @@ export default function ContactPage() {
                     <label className="mb-2 block text-xs font-bold text-slate-700">
                       Hình thức gửi
                     </label>
-                    <div className="flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50/60 px-4 py-2.5 text-xs font-bold text-sky-800 w-fit">
+                    <div className="flex w-fit items-center gap-2 rounded-xl border border-sky-200 bg-sky-50/60 px-4 py-2.5 text-xs font-bold text-sky-800">
                       <MessageSquarePlus className="h-4 w-4 text-sky-600" />
                       <span>{FEEDBACK_TYPES.gop_y?.label || 'Góp ý, phản ánh'}</span>
                     </div>
@@ -236,7 +284,7 @@ export default function ContactPage() {
                       <input
                         type="text"
                         required
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-9 pr-3 py-2.5 text-xs text-slate-800 transition-all placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-9 pr-3 text-xs text-slate-800 transition-all placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10"
                         placeholder="Tóm tắt ngắn gọn nội dung ý kiến..."
                         value={form.title}
                         onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -281,7 +329,7 @@ export default function ContactPage() {
                         {files.map((f, i) => (
                           <span
                             key={i}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 border border-sky-200/80"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200/80 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700"
                           >
                             <span className="max-w-[150px] truncate">{f.name}</span>
                             <button
@@ -297,70 +345,77 @@ export default function ContactPage() {
                     )}
                   </div>
 
-                    <div className="grid grid-cols-1 gap-4 rounded-xl bg-slate-50 p-4 border border-slate-200/80 sm:grid-cols-2">
-                      <div>
-                        <label className="mb-1 block text-xs font-bold text-slate-700">
-                          Họ và tên <span className="text-rose-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                          <input
-                            type="text"
-                            required
-                            className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-2 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
-                            placeholder="Nguyễn Văn A"
-                            value={form.submitterName}
-                            onChange={(e) => setForm({ ...form, submitterName: e.target.value })}
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="mb-1 block text-xs font-bold text-slate-700">
-                          Mã nhân viên <span className="text-rose-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                          <input
-                            type="text"
-                            required
-                            className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-2 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
-                            placeholder="Ví dụ: NV00123"
-                            value={form.submitterEmployeeCode}
-                            onChange={(e) => setForm({ ...form, submitterEmployeeCode: e.target.value })}
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="mb-1 block text-xs font-bold text-slate-700">Số điện thoại (không bắt buộc)</label>
-                        <div className="relative">
-                          <Phone className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                          <input
-                            type="tel"
-                            className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-2 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
-                            placeholder="0901234567"
-                            value={form.submitterPhone}
-                            onChange={(e) => setForm({ ...form, submitterPhone: e.target.value })}
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="mb-1 block text-xs font-bold text-slate-700">Phòng ban / Đơn vị (không bắt buộc)</label>
-                        <div className="relative">
-                          <Building className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                          <input
-                            type="text"
-                            className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-2 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
-                            placeholder="Xưởng A / Phòng Kế toán..."
-                            value={form.submitterDepartment}
-                            onChange={(e) => setForm({ ...form, submitterDepartment: e.target.value })}
-                          />
-                        </div>
+                  <div className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200/80 bg-slate-50 p-2 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                        Họ và tên <span className="text-rose-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          required
+                          className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-8 pr-3 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
+                          placeholder="Nguyễn Văn A"
+                          value={form.submitterName}
+                          onChange={(e) => setForm({ ...form, submitterName: e.target.value })}
+                        />
                       </div>
                     </div>
 
+                    <div>
+                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                        Mã nhân viên <span className="text-rose-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          required
+                          className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-8 pr-3 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
+                          placeholder="Ví dụ: NV00123"
+                          value={form.submitterEmployeeCode}
+                          onChange={(e) =>
+                            setForm({ ...form, submitterEmployeeCode: e.target.value })
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                        Số điện thoại (không bắt buộc)
+                      </label>
+                      <div className="relative">
+                        <Phone className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="tel"
+                          className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-8 pr-3 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
+                          placeholder="0901234567"
+                          value={form.submitterPhone}
+                          onChange={(e) => setForm({ ...form, submitterPhone: e.target.value })}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                        Phòng ban / Đơn vị (không bắt buộc)
+                      </label>
+                      <div className="relative">
+                        <Building className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-8 pr-3 text-xs text-slate-800 focus:border-sky-500 focus:outline-none"
+                          placeholder="Xưởng A / Phòng Kế toán..."
+                          value={form.submitterDepartment}
+                          onChange={(e) =>
+                            setForm({ ...form, submitterDepartment: e.target.value })
+                          }
+                        />
+                      </div>
+                    </div>
+                  </div>
 
                   {/* Nút gửi */}
                   <button
@@ -380,10 +435,6 @@ export default function ContactPage() {
     </div>
   );
 }
-
-
-
-
 
 // import React, { useState } from 'react';
 // import { MapPin, Phone, Mail, Send, Paperclip, CheckCircle2, Copy, X } from 'lucide-react';
@@ -430,7 +481,7 @@ export default function ContactPage() {
 //       setError(err.response?.data?.message || 'Gửi thất bại, vui lòng thử lại.');
 //     } finally { setSubmitting(false); }
 //   };
- 
+
 //   return (
 //     <div className="container-page py-10">
 //       <div className="mb-10">

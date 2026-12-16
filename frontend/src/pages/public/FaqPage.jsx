@@ -19,7 +19,7 @@ function AccordionItem({ item }) {
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl bg-white border transition-all duration-300 ${
+      className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
         open
           ? 'border-sky-400 shadow-md ring-2 ring-sky-500/10'
           : 'border-slate-200/80 hover:border-sky-300 hover:shadow-sm'
@@ -28,7 +28,7 @@ function AccordionItem({ item }) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between gap-4 p-4 sm:p-5 text-left transition-colors"
+        className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors sm:p-5"
       >
         <div className="flex items-start gap-3.5">
           <div
@@ -38,7 +38,7 @@ function AccordionItem({ item }) {
           >
             <HelpCircle className="h-4 w-4" />
           </div>
-          <span className="font-bold text-slate-800 text-sm sm:text-base leading-snug">
+          <span className="text-sm font-bold leading-snug text-slate-800 sm:text-base">
             {item.question}
           </span>
         </div>
@@ -51,11 +51,13 @@ function AccordionItem({ item }) {
         </div>
       </button>
 
-      <div className={`grid transition-all duration-300 ease-in-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+      <div
+        className={`grid transition-all duration-300 ease-in-out ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+      >
         <div className="overflow-hidden">
-          <div className="border-t border-slate-100 bg-slate-50/60 p-4 sm:p-5 text-sm leading-relaxed text-slate-600">
+          <div className="border-t border-slate-100 bg-slate-50/60 p-4 text-sm leading-relaxed text-slate-600 sm:p-5">
             <div className="flex gap-3">
-              <span className="inline-block font-bold text-sky-600 shrink-0">Trả lời:</span>
+              <span className="inline-block shrink-0 font-bold text-sky-600">Trả lời:</span>
               <div className="space-y-2 whitespace-pre-line">{item.answer}</div>
             </div>
           </div>
@@ -81,7 +83,9 @@ export default function FaqPage() {
       const { data } = await api.get('/public/faqs', { params: { page, limit: 10 } });
       setRows(data.data);
       setTotal(data.pagination.total);
-    } finally { setLoading(false); }
+    } finally {
+      setLoading(false);
+    }
   }, [page]);
 
   useEffect(() => {
@@ -103,63 +107,109 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100/70 pb-20">
-      {/* Hero Banner Hỏi Đáp - Full Width Tràn Viền */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] text-white shadow-lg">
-        {/* Quầng sáng & Họa tiết */}
-        <div className="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl pointer-events-none" />
-        <div className="absolute left-1/3 -bottom-20 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl pointer-events-none" />
-        <div className="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none">
+    <div className="container-page min-h-scree block bg-slate-100/70 p-0">
+      {/* Hero Banner Hỏi Đáp - Full Width Tràn Viền  container-page text-blue mt-2 block rounded-3xl border-2 bg-orange-100 p-2 pb-2*/}
+      <section className="relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white">
+        {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-[50%] select-none">
+          <img
+            src="/daihoi2025-1.JPG"
+            alt="Logo Billion VN"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+
+        {/* LỚP 2: Nền màu xanh đè lên trên, nhưng MỜ DẦN VỀ BÊN PHẢI để làm lộ bức ảnh ở Lớp 1 */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600"
+          style={{
+            maskImage: 'linear-gradient(to right, black 0%, black 35%, transparent 85%)',
+            WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
+          }}
+        />
+        <div className="container-page relative z-10 py-12">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-sm backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
+            <span>Tư vấn &amp; Giải đáp trực tuyến</span>
+          </div>
+          {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
+          <div className="relative my-2">
+            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
+              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
+                Hỏi Đáp &amp; Tư Vấn
+              </h1>
+            </div>
+          </div>
+          {/* <h1 className="font-display text-3xl font-black tracking-tight text-[#801B24] filter drop-shadow-[0_1px_8px_rgba(255,255,255,0.8)] sm:text-4xl ">
+            Hỏi Đáp &amp; Tư Vấn
+          </h1> */}
+          <p className="mt-2.5 hidden max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:text-base md:block">
+            Tổng hợp các câu hỏi thường gặp về chế độ, chính sách lao động, bảo hiểm và hoạt động
+            Công đoàn cơ sở.
+          </p>
+        </div>
+      </section>
+      {/* <div className="relative h-[336px] overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] text-white shadow-lg">
+        Quầng sáng & Họa tiết
+        <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl" />
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-10">
           <svg viewBox="0 0 400 400" fill="none" className="h-full w-full">
-            <circle cx="200" cy="200" r="180" stroke="white" strokeWidth="2" strokeDasharray="6 6" />
+            <circle
+              cx="200"
+              cy="200"
+              r="180"
+              stroke="white"
+              strokeWidth="2"
+              strokeDasharray="6 6"
+            />
             <circle cx="200" cy="200" r="130" stroke="white" strokeWidth="1.5" />
             <circle cx="200" cy="200" r="80" stroke="white" strokeWidth="2" />
           </svg>
         </div>
 
         <div className="container-page relative z-10 py-12">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 backdrop-blur-md border border-white/20 mb-3 shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-sm backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
             <span>Tư vấn &amp; Giải đáp trực tuyến</span>
           </div>
-          {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
+          Dải Ruy-băng Vàng Kim mang tinh thần Đại hội
           <div className="relative my-2">
-            <div className="bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 rounded-r-2xl border-l-8 border-[#801B24] shadow-2xl inline-block max-w-full">
-              <h1 className="font-display text-3xl sm:text-3xl font-black text-[#801B24] uppercase tracking-wide drop-shadow-sm">
-              Hỏi Đáp &amp; Tư Vấn
+            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
+              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
+                Hỏi Đáp &amp; Tư Vấn
               </h1>
             </div>
-          </div> 
-          {/* <h1 className="font-display text-3xl font-black tracking-tight text-[#801B24] filter drop-shadow-[0_1px_8px_rgba(255,255,255,0.8)] sm:text-4xl ">
-            Hỏi Đáp &amp; Tư Vấn
-          </h1> */}
-          <p className="mt-2.5 max-w-2xl text-sm text-sky-100/90 sm:text-base leading-relaxed hidden md:block">
-            Tổng hợp các câu hỏi thường gặp về chế độ, chính sách lao động, bảo hiểm và hoạt động Công đoàn cơ sở.
+          </div>
+        
+          <p className="mt-2.5 hidden max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:text-base md:block">
+            Tổng hợp các câu hỏi thường gặp về chế độ, chính sách lao động, bảo hiểm và hoạt động
+            Công đoàn cơ sở.
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Thân trang: Bố cục 2 Cột */}
-      <div className="container-page mt-4 relative z-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div className="container-page relative z-10 mt-2 p-0">
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
           {/* Cột Trái (2/3): Danh sách Accordion Hỏi Đáp */}
           <div className="lg:col-span-2">
-            <div className="mb-4 flex items-center justify-between rounded-xl bg-white p-4 shadow-sm border border-slate-200/80">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <div className="mb-2 flex items-center justify-between rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
+              <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                 <MessageCircleQuestion className="h-4 w-4 text-sky-600" />
                 Câu hỏi phổ biến
               </span>
-              <span className="rounded-md bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700 border border-sky-100">
+              <span className="rounded-md border border-sky-100 bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">
                 {total} câu hỏi
               </span>
             </div>
 
             {loading ? (
-              <div className="py-20 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+              <div className="rounded-2xl border border-slate-200/80 bg-white py-8 shadow-sm">
                 <LoadingSpinner />
               </div>
             ) : rows.length === 0 ? (
-              <div className="rounded-2xl mt-8 bg-white py-20 shadow-sm border border-slate-200">
+              <div className="mt-2 rounded-2xl border border-slate-200 bg-white py-8 shadow-sm">
                 <EmptyState title="Chưa có câu hỏi nào được công khai" icon={HelpCircle} />
               </div>
             ) : (
@@ -182,38 +232,41 @@ export default function FaqPage() {
 
           {/* Cột Phải (1/3): Form Đặt Câu Hỏi */}
           <div className="lg:col-span-1">
-            <div className="sticky top-24 rounded-2xl bg-white p-6 shadow-xl border border-slate-200/80">
-              <div className="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div className="sticky top-20 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xl">
+              <div className="mb-2 flex items-center gap-3 border-b border-slate-100 pb-2">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 text-white shadow-md shadow-sky-600/30">
                   <MessageSquare className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-slate-800 text-base">Gửi câu hỏi mới</h3>
-                  <p className="text-xs text-slate-400">Công đoàn sẵn sàng hỗ trợ bạn</p>
+                  <h3 className="font-display text-base font-bold text-slate-800">
+                    Gửi câu hỏi mới
+                  </h3>
+                  <p className="text-sm text-slate-400">Công đoàn sẵn sàng hỗ trợ bạn</p>
                 </div>
               </div>
 
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-8 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 mb-3 animate-bounce">
+                  <div className="mb-3 flex h-14 w-14 animate-bounce items-center justify-center rounded-full bg-emerald-50 text-emerald-500">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
-                  <h4 className="font-bold text-slate-800 text-base">Gửi thành công!</h4>
-                  <p className="mt-1.5 text-xs text-slate-500 leading-relaxed max-w-xs">
-                    Cảm ơn bạn. Câu hỏi đã được gửi tới Ban Chấp hành và sẽ được phản hồi trong thời gian sớm nhất.
+                  <h4 className="text-base font-bold text-slate-800">Gửi thành công!</h4>
+                  <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-slate-500">
+                    Cảm ơn bạn. Câu hỏi đã được gửi tới Ban Chấp hành và sẽ được phản hồi trong thời
+                    gian sớm nhất.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition-all hover:bg-slate-100"
+                    className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition-all hover:bg-slate-100"
                   >
                     Gửi câu hỏi khác
                   </button>
                 </div>
               ) : (
-                <form onSubmit={submit} className="space-y-4">
+                <form onSubmit={submit} className="space-y-2">
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                    <label className="mb-2 block text-xs font-bold text-slate-700">
                       Nội dung câu hỏi <span className="text-rose-500">*</span>
                     </label>
                     <textarea
@@ -227,37 +280,39 @@ export default function FaqPage() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold text-slate-700">Họ và tên</label>
+                    <label className="mb-2 block text-xs font-bold text-slate-700">Họ và tên</label>
                     <div className="relative">
                       <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type="text"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-9 pr-3 py-2.5 text-xs text-slate-800 transition-all placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-9 pr-3 text-xs text-slate-800 transition-all placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10"
                         placeholder="Nguyễn Văn A (Không bắt buộc)"
                         value={form.askerName}
                         onChange={(e) => setForm({ ...form, askerName: e.target.value })}
                       />
                     </div>
                   </div>
-
+                  {/* 
                   <div>
-                    <label className="mb-1.5 block text-xs font-bold text-slate-700">Email nhận phản hồi</label>
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                      Email nhận phản hồi
+                    </label>
                     <div className="relative">
                       <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type="email"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-9 pr-3 py-2.5 text-xs text-slate-800 transition-all placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-9 pr-3 text-xs text-slate-800 transition-all placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/10"
                         placeholder="email@example.com (Không bắt buộc)"
                         value={form.askerEmail}
                         onChange={(e) => setForm({ ...form, askerEmail: e.target.value })}
                       />
                     </div>
-                  </div>
+                  </div> */}
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 py-3 text-xs font-bold text-white transition-all shadow-md shadow-sky-600/25 hover:from-sky-500 hover:to-blue-500 active:scale-95 disabled:opacity-50"
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-2 py-3 text-xs font-bold text-white shadow-md shadow-sky-600/25 transition-all hover:from-sky-500 hover:to-blue-500 active:scale-95 disabled:opacity-50"
                   >
                     <Send className="h-4 w-4" />
                     <span>{submitting ? 'Đang gửi...' : 'Gửi câu hỏi ngay'}</span>
@@ -271,8 +326,6 @@ export default function FaqPage() {
     </div>
   );
 }
-
-
 
 // import React, { useEffect, useState, useCallback } from 'react';
 // import { ChevronDown, Send, HelpCircle, CheckCircle2 } from 'lucide-react';
@@ -290,7 +343,7 @@ export default function FaqPage() {
 //       {open && <div className="border-t border-line bg-ink-50 p-4 text-sm leading-relaxed text-ink-600">{item.answer}</div>}
 //     </div>
 //   );
-// } 
+// }
 
 // export default function FaqPage() {
 //   const [rows, setRows] = useState([]);

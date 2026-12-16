@@ -121,7 +121,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-50 bg-white shadow-md [--nav-height:4.5rem] md:[--nav-height:6.75rem]"
+      className="relative top-0 z-50 bg-white shadow-md [--nav-height:4.5rem] md:[--nav-height:6.75rem]"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && open) {
           setOpen(false);
@@ -129,25 +129,10 @@ export default function Navbar() {
         }
       }}
     >
-      {/* Thanh tiện ích trên cùng (Desktop) */}
-      {/* <div className="hidden bg-sky-800 text-sky-100 md:block">
-        <div className="container-page flex h-9 items-center justify-between text-xs px-4">
-          <div className="flex items-center gap-1.5">
-            <Phone className="h-3.5 w-3.5" />
-            <span>Đường dây nóng Công đoàn: 0908 816 546</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link to="/tra-cuu" className="hover:text-white">Tra cứu trạng thái xử lý</Link>
-            <Link to={adminPath} className="flex items-center gap-1.5 hover:text-white">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {adminLabel}
-            </Link>
-          </div>
-        </div>
-      </div> */}
       <header className="container-page w-full overflow-hidden border border-[#deded2] bg-[#fffde9]">
         {/* Header content */}{' '}
         <Link to="/" onClick={() => setOpen(false)}>
-          <div className="relative flex min-h-[140px] w-full items-center gap-3 bg-[radial-gradient(ellipse_at_center,#fffef2_0%,#fffbe5_100%)] px-3 py-2 sm:gap-4 sm:px-6 lg:gap-5 lg:px-10">
+          <div className="relative flex min-h-[90px] w-full items-center gap-3 bg-[radial-gradient(ellipse_at_center,#fffef2_0%,#fffbe5_100%)] px-3 py-2 sm:gap-4 sm:px-6 lg:gap-5 lg:px-10">
             {/* Decorative background */}
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,#e8d9a8_0%,transparent_25%),radial-gradient(circle_at_75%_50%,#e8d9a8_0%,transparent_30%)] opacity-30" />
 
@@ -167,7 +152,7 @@ export default function Navbar() {
               </p>
 
               <h1 className="text-[clamp(15px,3vw,39px)] font-extrabold uppercase leading-tight tracking-wide text-[#d83238]">
-                CÔNG ĐOÀN CƠ SỞ CÔNG TY TNHH BILLION INDUSTRIAL VN
+                CÔNG ĐOÀN CƠ SỞ CÔNG TY TNHH BILLION INDUSTRIAL VIỆT NAM
               </h1>
             </div>
 
@@ -176,16 +161,16 @@ export default function Navbar() {
               <img
                 src="/logo.png"
                 alt="Logo công ty"
-                className="h-[65px] w-[38px] object-contain sm:h-[95px] sm:w-[50px] lg:h-[124px] lg:w-[68px]"
+                className="h-[65px] w-[38px] object-contain sm:h-[95px] sm:w-[50px] lg:h-[148px] lg:w-[82px]"
               />
             </div>
           </div>
         </Link>
       </header>
-
-      <div className="container-page mx-auto flex h-[62px] w-full items-center justify-between gap-4 bg-blue-500 px-4">
-        <div></div>
-
+      {/* sticky top-0 z-50 container-page mx-auto flex h-[48px] w-full items-center justify-between
+      gap-4 bg-blue-500 px-4 shadow-md */}
+      <div className="container-page mx-auto flex h-[48px] w-full items-center justify-between gap-4 bg-blue-500 px-4">
+        <div></div> <div></div>
         {/* Menu Desktop */}
         <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => {
@@ -196,7 +181,6 @@ export default function Navbar() {
             return <NavItem key={item.to} item={item} active={Boolean(active)} />;
           })}
         </nav>
-
         {/* Nút Tìm kiếm Desktop & Toggle Mobile */}
         <div className="flex items-center gap-3">
           <form onSubmit={submitSearch} className="relative hidden items-center sm:flex">
@@ -230,7 +214,6 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-
       <div
         id="public-mobile-nav"
         className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white shadow-xl xl:hidden ${open ? '' : 'hidden'}`}

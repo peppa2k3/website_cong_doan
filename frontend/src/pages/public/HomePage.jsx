@@ -97,7 +97,7 @@ export default function HomePage() {
     <div>
       {/* HERO */}
       {/* đoạn code sửa */}
-      <section className="container-page relative h-full overflow-hidden bg-gradient-to-r from-sky-600 via-sky-700 to-blue-600 py-2 text-white lg:py-2">
+      <section className="container-page relative h-[336px] h-full overflow-hidden bg-gradient-to-r from-sky-600 via-sky-700 to-blue-600 py-2 text-white lg:py-2">
         {/* Họa tiết Logo Công đoàn chìm mờ phía xa làm nền */}
         <div className="pointer-events-none absolute -right-20 -top-20 opacity-5">
           <img src="/hhcd.svg" alt="" className="h-[600px] w-[600px]" />
@@ -114,8 +114,11 @@ export default function HomePage() {
               </div>
 
               {/* Tiêu đề chính */}
-              <h1 className="text-2xl font-extrabold leading-tight text-yellow-300 sm:text-4xl lg:text-5xl">
-                Đồng hành cùng đoàn viên, <br />
+              <h1 className="text-xl font-extrabold leading-tight text-yellow-300 sm:text-4xl lg:text-5xl">
+                <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-transparent text-yellow-300 drop-shadow-md">
+                  Đồng hành cùng đoàn viên,
+                </span>{' '}
+                <br />
                 <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-transparent text-yellow-300 drop-shadow-md">
                   lan toả tiếng nói người lao động
                 </span>
@@ -226,6 +229,26 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Khong gian van hoa HCM */}
+      <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
+        <SectionHeading
+          title="Không gian Văn hóa Hồ Chí Minh"
+          viewAllHref="/hoat-dong"
+          className="bg-blue-300"
+        />
+        <BannerSlider banners={bannersHCM} />
+      </div>
+
+      {/* Phong chong ma tuy*/}
+      <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
+        <SectionHeading
+          title="Phòng chống ma túy"
+          viewAllHref="/hoat-dong"
+          className="bg-blue-300"
+        />
+        <BannerSlider banners={bannersmatuy} />
+      </div>
+
       {/* TIN NỔI BẬT */}
       {highlights?.featured?.length > 0 && (
         <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-red-100 p-2 pb-2">
@@ -239,15 +262,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-      {/* Khong gian van hoa HCM */}
-      <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
-        <SectionHeading
-          title="Không gian Văn hóa Hồ Chí Minh"
-          viewAllHref="/hoat-dong"
-          className="bg-blue-300"
-        />
-        <BannerSlider banners={bannersHCM} />
-      </div>
       {/* HOẠT ĐỘNG TRUYỀN THÔNG */}
       {hoatDong.length > 0 && (
         <section className="bg-white">
@@ -265,15 +279,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-      {/* Phong chong ma tuy*/}
-      <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
-        <SectionHeading
-          title="Phòng chống ma túy"
-          viewAllHref="/hoat-dong"
-          className="bg-blue-300"
-        />
-        <BannerSlider banners={bannersmatuy} />
-      </div>
       {/* VĂN BẢN MỚI + QUICK ACCESS */}
       <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-4 pb-4">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
