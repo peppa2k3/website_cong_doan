@@ -29,8 +29,8 @@ export default function BannerSlider({ banners }) {
               alt={b.title}
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-x-0 top-0 p-2 sm:p-2">
-              <p className="font-display text-base font-semibold text-white sm:text-xl">
+            <div className="absolute inset-x-0">
+              <p className="rounded-2xl bg-black/60 px-3 py-2 text-center font-display text-base font-semibold text-white shadow-md sm:text-xl">
                 {b.title}
               </p>
             </div>

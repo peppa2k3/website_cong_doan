@@ -28,7 +28,7 @@ export default function NewsListPage({ fixedCategory, pageTitle, pageSubtitle })
     async function load() {
       try {
         const { data } = await api.get('/public/news', {
-          params: { page, limit: 9, category },
+          params: { page, limit: 8, category },
           signal: controller.signal,
         });
         if (controller.signal.aborted) return;

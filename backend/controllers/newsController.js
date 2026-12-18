@@ -127,7 +127,7 @@ const remove = asyncHandler(async (req, res) => {
 
 // GET /api/public/news
 const publicList = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 9, category = '', search = '' } = req.query;
+  const { page = 1, limit = 8, category = '', search = '' } = req.query;
   const query = { status: 'published' };
   if (category) query.category = category;
   if (search) query.$text = { $search: search };

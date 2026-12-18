@@ -10,34 +10,120 @@ import {
   Award,
   Sparkles,
   CheckCircle2,
+  Landmark,
+  MessagesSquare,
+  HandHeart,
+  Megaphone,
+  UserPlus,
+  HardHat,
+  ClipboardCheck,
+  Wallet,
 } from 'lucide-react';
 import UnionSeal from '../../components/common/UnionSeal';
 import BannerSlider from '../../components/public/BannerSlider';
 
+// const FUNCTIONS = [
+//   {
+//     icon: HeartHandshake,
+//     title: 'Chăm lo đời sống',
+//     desc: 'Chăm lo đời sống vật chất, tinh thần, tổ chức thăm hỏi, hỗ trợ đoàn viên khó khăn.',
+//     color: 'from-amber-500 to-orange-500',
+//   },
+//   {
+//     icon: Scale,
+//     title: 'Bảo vệ quyền lợi',
+//     desc: 'Đại diện thương lượng thỏa ước lao động, bảo vệ quyền lợi hợp pháp, chính đáng.',
+//     color: 'from-sky-500 to-blue-600',
+//   },
+//   {
+//     icon: Users,
+//     title: 'Xây dựng đoàn kết',
+//     desc: 'Tuyên truyền, vận động, tổ chức các phong trào thi đua lao động giỏi, lao động sáng tạo.',
+//     color: 'from-emerald-400 to-teal-500',
+//   },
+//   {
+//     icon: Trophy,
+//     title: 'Giám sát, phản biện',
+//     desc: 'Tham gia quản lý, giám sát thực hiện chế độ chính sách, an toàn vệ sinh lao động.',
+//     color: 'from-indigo-500 to-sky-600',
+//   },
+// ];
+
 const FUNCTIONS = [
   {
-    icon: HeartHandshake,
-    title: 'Chăm lo đời sống',
-    desc: 'Chăm lo đời sống vật chất, tinh thần, tổ chức thăm hỏi, hỗ trợ đoàn viên khó khăn.',
-    color: 'from-amber-500 to-orange-500',
-  },
-  {
-    icon: Scale,
-    title: 'Bảo vệ quyền lợi',
-    desc: 'Đại diện thương lượng thỏa ước lao động, bảo vệ quyền lợi hợp pháp, chính đáng.',
+    icon: Users,
+    title: 'Đại diện người lao động',
+    desc: 'Đại diện tiếng nói của đoàn viên, người lao động trong quan hệ lao động và các vấn đề liên quan.',
     color: 'from-sky-500 to-blue-600',
   },
   {
-    icon: Users,
-    title: 'Xây dựng đoàn kết',
-    desc: 'Tuyên truyền, vận động, tổ chức các phong trào thi đua lao động giỏi, lao động sáng tạo.',
+    icon: HeartHandshake,
+    title: 'Chăm lo đời sống',
+    desc: 'Quan tâm đời sống vật chất, tinh thần, phúc lợi và hỗ trợ đoàn viên, người lao động.',
+    color: 'from-amber-500 to-orange-500',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Bảo vệ quyền lợi',
+    desc: 'Bảo vệ quyền và lợi ích hợp pháp, chính đáng của đoàn viên và người lao động.',
     color: 'from-emerald-400 to-teal-500',
   },
   {
+    icon: Landmark,
+    title: 'Tham gia quản lý',
+    desc: 'Tham gia xây dựng quan hệ lao động hài hòa, ổn định và tiến bộ tại doanh nghiệp.',
+    color: 'from-indigo-500 to-violet-600',
+  },
+];
+
+const DUTIES = [
+  {
+    icon: MessagesSquare,
+    title: 'Đối thoại, thương lượng',
+    desc: 'Tham gia đối thoại với người sử dụng lao động, thương lượng và giám sát thực hiện thỏa ước lao động tập thể.',
+    color: 'from-rose-500 to-pink-600',
+  },
+  {
+    icon: HandHeart,
+    title: 'Chăm lo đoàn viên',
+    desc: 'Tổ chức thăm hỏi, hỗ trợ đoàn viên có hoàn cảnh khó khăn, chăm lo đời sống và các hoạt động phúc lợi.',
+    color: 'from-yellow-400 to-amber-500',
+  },
+  {
+    icon: Megaphone,
+    title: 'Tuyên truyền, giáo dục',
+    desc: 'Tuyên truyền chủ trương của Đảng, chính sách pháp luật của Nhà nước và nâng cao nhận thức cho người lao động.',
+    color: 'from-lime-500 to-green-600',
+  },
+  {
     icon: Trophy,
-    title: 'Giám sát, phản biện',
-    desc: 'Tham gia quản lý, giám sát thực hiện chế độ chính sách, an toàn vệ sinh lao động.',
-    color: 'from-indigo-500 to-sky-600',
+    title: 'Tổ chức phong trào thi đua',
+    desc: 'Phát động phong trào lao động giỏi, lao động sáng tạo, khuyến khích sáng kiến và nâng cao năng suất lao động.',
+    color: 'from-cyan-400 to-sky-500',
+  },
+  {
+    icon: UserPlus,
+    title: 'Phát triển đoàn viên',
+    desc: 'Tuyên truyền, vận động người lao động gia nhập Công đoàn, xây dựng tổ chức Công đoàn cơ sở vững mạnh.',
+    color: 'from-fuchsia-500 to-pink-600',
+  },
+  {
+    icon: HardHat,
+    title: 'An toàn, vệ sinh lao động',
+    desc: 'Tham gia giám sát việc thực hiện quy định về an toàn, vệ sinh lao động, góp phần bảo vệ sức khỏe người lao động.',
+    color: 'from-red-500 to-orange-600',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Kiểm tra, giám sát',
+    desc: 'Giám sát việc thực hiện chế độ, chính sách về tiền lương, bảo hiểm, thời giờ làm việc và quyền lợi người lao động.',
+    color: 'from-teal-400 to-emerald-600',
+  },
+  {
+    icon: Wallet,
+    title: 'Quản lý tài chính',
+    desc: 'Quản lý và sử dụng tài chính, tài sản Công đoàn đúng quy định, công khai và minh bạch.',
+    color: 'from-purple-400 to-fuchsia-600',
   },
 ];
 
@@ -216,14 +302,46 @@ export default function AboutPage() {
       {/* 4. KHỐI CHỨC NĂNG & NHIỆM VỤ */}
       <section className="container-page mx-auto mt-2 p-1 pb-2">
         <div className="space-y-2 text-center">
-          <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-            Chức năng & Nhiệm vụ chính
-          </h2>
+          <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Chức năng</h2>
           <div className="mx-auto h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-400 to-blue-600"></div>
         </div>
 
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {FUNCTIONS.map((f) => (
+            <div
+              key={f.title}
+              className="group relative overflow-hidden rounded-xl border border-sky-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-xl"
+            >
+              <div
+                className={`absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r ${f.color}`}
+              ></div>
+
+              <div
+                className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${f.color} text-white shadow-md`}
+              >
+                <f.icon className="h-6 w-6" />
+              </div>
+
+              <h3 className="mt-5 font-display text-base font-bold text-slate-900 transition-colors group-hover:text-sky-600">
+                {f.title}
+              </h3>
+
+              <p className="mt-2 text-xs font-medium leading-relaxed text-slate-500">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      {/* 4. KHỐI CHỨC NĂNG & NHIỆM VỤ */}
+      <section className="container-page mx-auto mt-0 p-1 pb-2">
+        <div className="space-y-2 text-center">
+          <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+            Nhiệm vụ chính
+          </h2>
+          <div className="mx-auto h-1.5 w-20 rounded-full bg-gradient-to-r from-sky-400 to-blue-600"></div>
+        </div>
+
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {DUTIES.map((f) => (
             <div
               key={f.title}
               className="group relative overflow-hidden rounded-xl border border-sky-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-xl"

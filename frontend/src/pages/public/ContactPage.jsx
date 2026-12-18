@@ -264,7 +264,7 @@ export default function ContactPage() {
                   )}
 
                   {/* Hiển thị thẻ Hình thức gửi gọn gàng */}
-                  <div>
+                  {/* <div>
                     <label className="mb-2 block text-xs font-bold text-slate-700">
                       Hình thức gửi
                     </label>
@@ -272,7 +272,7 @@ export default function ContactPage() {
                       <MessageSquarePlus className="h-4 w-4 text-sky-600" />
                       <span>{FEEDBACK_TYPES.gop_y?.label || 'Góp ý, phản ánh'}</span>
                     </div>
-                  </div>
+                  </div> */}
 
                   {/* Tiêu đề */}
                   <div>

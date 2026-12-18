@@ -64,32 +64,109 @@ export default function HomePage() {
   if (loading) return <LoadingSpinner label="Đang tải trang chủ..." />;
 
   const hoatDong = highlights?.byCategory?.find((c) => c.category === 'hoat_dong')?.items || [];
-  const bannersHCM = [
+  const kgvhhcm = [
     {
       _id: 'nguoi-cong-doan',
-      imageUrl: '/khonggianvanhoahcm.jpg',
+      imageUrl: '/kgvhhcm/kgvhhcm1.jpg',
       title: '',
     },
     {
       _id: 'nguoi-cong-doan1',
-      imageUrl: '/khonggianvanhoahcm1.jpg',
+      imageUrl: '/kgvhhcm/kgvhhcm2.jpg',
       title: '',
     },
     {
       _id: 'nguoi-cong-doan2',
-      imageUrl: '/khonggianvanhoahcm2.jpg',
+      imageUrl: '/kgvhhcm/kgvhhcm3.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan3',
+      imageUrl: '/kgvhhcm/kgvhhcm4.jpg',
+      title: '',
+    },
+    ,
+    {
+      _id: 'nguoi-cong-doan1',
+      imageUrl: '/kgvhhcm/kgvhhcm5.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan2',
+      imageUrl: '/kgvhhcm/kgvhhcm6.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan3',
+      imageUrl: '/kgvhhcm/kgvhhcm7.jpg',
+      title: '',
+    },
+    ,
+    {
+      _id: 'nguoi-cong-doan1',
+      imageUrl: '/kgvhhcm/kgvhhcm8.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan2',
+      imageUrl: '/kgvhhcm/kgvhhcm9.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan3',
+      imageUrl: '/kgvhhcm/kgvhhcm10.jpg',
+      title: '',
+    },
+    ,
+    {
+      _id: 'nguoi-cong-doan1',
+      imageUrl: '/kgvhhcm/kgvhhcm11.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan2',
+      imageUrl: '/kgvhhcm/kgvhhcm12.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan3',
+      imageUrl: '/kgvhhcm/kgvhhcm13.jpg',
+      title: '',
+    },
+    ,
+    {
+      _id: 'nguoi-cong-doan2',
+      imageUrl: '/kgvhhcm/kgvhhcm14.jpg',
+      title: '',
+    },
+    {
+      _id: 'nguoi-cong-doan3',
+      imageUrl: '/kgvhhcm/kgvhhcm15.jpg',
       title: '',
     },
   ];
-  const bannersmatuy = [
+  const pcmatuy = [
     {
-      _id: 'nguoi-cong-doan',
-      imageUrl: '/matuy1.jpg',
+      _id: 'pcmatuy1',
+      imageUrl: 'pcmatuy/pcmatuy1.jpg',
+      title: '',
+      linkUrl: '/tin-tuc/tuyen-truyen-phong-chong-ma-tuy',
+    },
+    {
+      _id: 'pcmatuy2',
+      imageUrl: 'pcmatuy/pcmatuy2.jpg',
       title: '',
     },
     {
-      _id: 'nguoi-cong-doan1',
-      imageUrl: '/matuy2.jpg',
+      _id: 'pcmatuy3',
+      imageUrl: 'pcmatuy/pcmatuy3.jpg',
+      title: '',
+    },
+
+    ,
+    {
+      _id: 'pcmatuy4',
+      imageUrl: 'pcmatuy/pcmatuy4.jpg',
       title: '',
     },
   ];
@@ -114,13 +191,13 @@ export default function HomePage() {
               </div>
 
               {/* Tiêu đề chính */}
-              <h1 className="text-xl font-extrabold leading-tight text-yellow-300 sm:text-4xl lg:text-5xl">
+              <h1 className="lg:text-4 xl text-2xl font-extrabold leading-tight text-yellow-300 sm:text-4xl">
                 <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-transparent text-yellow-300 drop-shadow-md">
                   Đồng hành cùng đoàn viên,
                 </span>{' '}
-                <br />
+                <br className="hidden lg:block" />
                 <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-transparent text-yellow-300 drop-shadow-md">
-                  lan toả tiếng nói người lao động
+                  lan tỏa tiếng nói người lao động
                 </span>
               </h1>
 
@@ -174,27 +251,12 @@ export default function HomePage() {
                 <div className="absolute -inset-2 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 opacity-20 blur-lg" />
 
                 {/* Card chứa hình ảnh hoạt động */}
-                <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-xl">
+                <div className="relative hidden overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-xl lg:block">
                   <img
                     src="/Nguoi-lao-dong.jpg"
                     alt="Hoạt động Công đoàn"
                     className="h-80 w-full rounded-xl object-cover"
                   />
-
-                  {/* Overlay thông tin gắn liền trên ảnh */}
-                  <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/10 bg-slate-500/80 p-4 text-white backdrop-blur-md">
-                    <div className="flex items-center gap-3">
-                      <img src="/hhcd.svg" alt="CĐVN" className="h-10 w-10 shrink-0" />
-                      <div>
-                        <h4 className="text-sm font-bold text-white">
-                          Công đoàn Cơ sở CTY TNHH BILLION INDUSTRIAL VN
-                        </h4>
-                        <p className="text-xs text-slate-300">
-                          Vì quyền lợi chính đáng của người lao động
-                        </p>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -233,28 +295,27 @@ export default function HomePage() {
       <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
         <SectionHeading
           title="Không gian Văn hóa Hồ Chí Minh"
-          viewAllHref="/hoat-dong"
+
           className="bg-blue-300"
         />
-        <BannerSlider banners={bannersHCM} />
+        <BannerSlider banners={kgvhhcm} />
       </div>
 
       {/* Phong chong ma tuy*/}
       <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
         <SectionHeading
-          title="Phòng chống ma túy"
-          viewAllHref="/hoat-dong"
-          className="bg-blue-300"
+          title="Phòng chống tác hại ma túy"
+          className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 px-4 py-3 text-center text-white shadow-md"
         />
-        <BannerSlider banners={bannersmatuy} />
+        <BannerSlider banners={pcmatuy} />
       </div>
 
       {/* TIN NỔI BẬT */}
       {highlights?.featured?.length > 0 && (
         <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-red-100 p-2 pb-2">
-          <SectionHeading eyebrow="Tin tức Công đoàn" title="Tin nổi bật" viewAllHref="/tin-tuc" />
+          <SectionHeading title="Tin nổi bật" viewAllHref="/tin-tuc" />
           <div
-            className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${highlights.featured.length >= 3 ? 'lg:grid-cols-3' : ''}`}
+            className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${highlights.featured.length >= 3 ? 'lg:grid-cols-3' : ''}`}
           >
             {highlights.featured.slice(0, 5).map((n) => (
               <NewsCard key={n._id} item={n} size="uniform" />
@@ -266,12 +327,8 @@ export default function HomePage() {
       {hoatDong.length > 0 && (
         <section className="bg-white">
           <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-2 pb-2">
-            <SectionHeading
-              eyebrow="Hình ảnh & sự kiện"
-              title="Hoạt động truyền thông"
-              viewAllHref="/hoat-dong"
-            />
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <SectionHeading title="Hoạt động truyền thông" viewAllHref="/hoat-dong" />
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {hoatDong.map((n) => (
                 <NewsCard key={n._id} item={n} />
               ))}
@@ -281,9 +338,9 @@ export default function HomePage() {
       )}
       {/* VĂN BẢN MỚI + QUICK ACCESS */}
       <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-4 pb-4">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <SectionHeading title="Văn bản mới ban hành" viewAllHref="/van-ban" />
+            <SectionHeading title="Văn bản mới ban hành" />
             <div className="space-y-3">
               {documents.map((d) => (
                 <DocumentRow key={d._id} item={d} />
@@ -307,7 +364,7 @@ export default function HomePage() {
                 <Link
                   key={q.title}
                   to={q.href}
-                  className="card flex items-center gap-3 p-4 hover:border-union-300"
+                  className="card flex h-[78px] items-center gap-3 p-4 hover:border-union-300 hover:shadow-md"
                 >
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${ACCENT[q.color]}`}

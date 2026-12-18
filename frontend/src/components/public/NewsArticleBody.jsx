@@ -23,8 +23,12 @@ export default function NewsArticleBody({ item }) {
       {source && item.summary && (
         <p className="mt-4 whitespace-pre-line font-medium text-ink-700">{item.summary}</p>
       )}
+
       {item.content && (
-        <div className="prose-doc mt-6" dangerouslySetInnerHTML={{ __html: item.content }} />
+        <div
+          className="prose-doc mt-6 [&_img]:mx-auto [&_img]:block [&_img]:h-auto [&_img]:max-w-full [&_img]:border-x [&_img]:border-gray-200 [&_img]:bg-gray-50 [&_img]:p-2"
+          dangerouslySetInnerHTML={{ __html: item.content }}
+        />
       )}
       {item.facebookEmbed && (
         <div className="mt-4">

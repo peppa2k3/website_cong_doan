@@ -36,7 +36,7 @@ function NavItem({ item, mobile = false, active = false, onNavigate }) {
         }`;
     const optionsClassName = mobile
       ? 'pb-2 pl-3'
-      : 'absolute left-0 top-full z-50 mt-2 min-w-[14rem] rounded-lg border border-slate-200 bg-white p-1.5 shadow-xl';
+      : 'absolute left-0 top-full z-50 min-w-[14rem] rounded-lg border border-slate-200 bg-white p-1.5 shadow-xl';
     const optionClassName = mobile
       ? 'block rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700'
       : 'block rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700';
@@ -44,8 +44,26 @@ function NavItem({ item, mobile = false, active = false, onNavigate }) {
     return (
       <details
         className={mobile ? 'group border-b border-slate-100' : 'group relative'}
+        onMouseEnter={(event) => {
+          if (!mobile) event.currentTarget.open = true;
+        }}
+        onMouseLeave={(event) => {
+          if (!mobile) event.currentTarget.open = false;
+        }}
+        onFocus={(event) => {
+          if (!mobile) event.currentTarget.open = true;
+        }}
+        onBlur={(event) => {
+          if (!mobile && !event.currentTarget.contains(event.relatedTarget)) {
+            event.currentTarget.open = false;
+          }
+        }}
         onClick={(event) => {
-          if (event.target.closest('a')) event.currentTarget.open = false;
+          if (event.target.closest('a')) {
+            event.currentTarget.open = false;
+          } else if (!mobile && event.target.closest('summary') && event.detail > 0) {
+            event.preventDefault();
+          }
         }}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
@@ -106,6 +124,23 @@ export default function Navbar() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
+  const currentSearchParams = new URLSearchParams(location.search);
+  const currentNavItem = NAV_ITEMS.find((item) =>
+    item.to === '/'
+      ? location.pathname === '/'
+      : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`),
+  );
+  const currentNavOption = currentNavItem?.options
+    ? Object.values(currentNavItem.options).find((option) => {
+        const [path, search = ''] = option.link.split('?');
+        const optionParams = new URLSearchParams(search);
+        return (
+          location.pathname === path &&
+          [...optionParams].every(([key, value]) => currentSearchParams.get(key) === value)
+        );
+      })
+    : null;
+  const currentNavLabel = currentNavOption?.label || currentNavItem?.label || 'Trang chủ';
   const { user } = useAuth();
   const toggleRef = useRef(null);
   const adminPath = user ? '/admin' : '/admin/login';
@@ -170,7 +205,12 @@ export default function Navbar() {
       {/* sticky top-0 z-50 container-page mx-auto flex h-[48px] w-full items-center justify-between
       gap-4 bg-blue-500 px-4 shadow-md */}
       <div className="container-page mx-auto flex h-[48px] w-full items-center justify-between gap-4 bg-blue-500 px-4">
-        <div></div> <div></div>
+        <div className="min-w-0 flex-1 xl:hidden">
+          <span className="block truncate text-sm font-semibold text-white" aria-live="polite">
+            {currentNavLabel}
+          </span>
+        </div>
+        <div className="hidden xl:block" aria-hidden="true" />
         {/* Menu Desktop */}
         <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => {
