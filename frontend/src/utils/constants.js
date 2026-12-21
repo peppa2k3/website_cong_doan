@@ -2,6 +2,10 @@ export const NEWS_CATEGORIES = {
   tin_tuc: { label: 'Tin tức', path: 'tin-tuc' },
   thong_bao: { label: 'Thông báo', path: 'thong-bao' },
   hoat_dong: { label: 'Hoạt động truyền thông', path: 'hoat-dong' },
+  tuyen_truyen: { label: 'Tuyên truyền', path: 'tuyen-truyen' },
+  cham_lo: { label: 'Hoạt động chăm lo', path: 'cham-lo' },
+  the_thao: { label: 'Thể thao', path: 'the-thao' },
+  thi_dua: { label: 'Thi đua', path: 'thi-dua' },
 };
 
 export const DOC_TYPES = {
@@ -18,7 +22,8 @@ export const ORG_UNITS = {
   ban_chap_hanh: 'Ban Chấp hành',
   uy_ban_kiem_tra: 'Uỷ ban Kiểm tra',
   to_cong_doan: 'Tổ Công đoàn',
-  ban_nu_cong: 'Trợ lý',
+  ke_toan: 'Kế toán',
+  ban_nu_cong: 'Ban Nữ công',
   khac: 'Khác',
 };
 

@@ -2,14 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-export default function SectionHeading({ eyebrow, title, viewAllHref }) {
+export default function SectionHeading({ eyebrow, title, viewAllHref, className = '' }) {
   return (
-    <div className="relative mb-2 flex items-center justify-center">
+    <div className={`relative mb-4 flex items-center justify-center ${className}`}>
       <div className="text-center">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-        <h2 className="mt-1 font-display text-2xl font-bold text-ink-800 sm:text-[26px]">
+        <p className="mt-1 font-display font-bold uppercase text-union-600 sm:text-[20px]">
           {title}
-        </h2>
+        </p>
       </div>
 
       {viewAllHref && (

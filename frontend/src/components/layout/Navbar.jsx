@@ -4,16 +4,21 @@ import { Menu, X, Search, ShieldCheck, Phone, ChevronDown } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 const newsCategories = {
-  'tin-tuc': { label: 'Tin tức quan trọng', link: '/tin-tuc?category=tin_tuc' },
-  'hoat-dong': { label: 'Hoạt động truyền thông', link: '/tin-tuc?category=hoat_dong' },
-  'thong-bao': { label: 'Thông báo', link: '/tin-tuc?category=thong_bao' },
+  'tin-tuc': { label: 'Tin tức Công đoàn', link: '/tin-tuc?category=tin_tuc' },
+  'thong-bao': { label: 'Thông báo chung', link: '/tin-tuc?category=thong_bao' },
+};
+const Actions = {
+  'tuyen-truyen': { label: 'Tuyên truyền', link: '/hoat-dong?category=tuyen_truyen' },
+  'cham-lo': { label: 'Hoạt động chăm lo', link: '/hoat-dong?category=cham_lo' },
+  'the-thao': { label: 'Thế thao', link: '/hoat-dong?category=the_thao' },
+  'thi-dua': { label: 'Thi đua', link: '/hoat-dong?category=thi_dua' },
 };
 const NAV_ITEMS = [
   { to: '/', label: 'Trang chủ' },
   { to: '/gioi-thieu', label: 'Giới thiệu' },
   { to: '/co-cau-to-chuc', label: 'Cơ cấu tổ chức' },
   { to: '/tin-tuc', label: 'Tin tức', options: newsCategories },
-  { to: '/hoat-dong', label: 'Hoạt động' },
+  { to: '/hoat-dong', label: 'Hoạt động', options: Actions },
   { to: '/van-ban', label: 'Văn bản' },
   { to: '/hoi-dap', label: 'Hỏi đáp' },
   { to: '/lien-he', label: 'Liên hệ' },
@@ -29,17 +34,17 @@ function NavItem({ item, mobile = false, active = false, onNavigate }) {
             ? 'rounded-md bg-blue-50/50 px-2 font-bold text-blue-700'
             : 'text-slate-700 hover:text-blue-600'
         }`
-      : `flex cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-md font-semibold transition-colors [&::-webkit-details-marker]:hidden ${
+      : `flex cursor-pointer list-none items-center gap-1 text-white whitespace-nowrap rounded-lg px-2 py-1.5 text-md font-semibold transition-colors [&::-webkit-details-marker]:hidden ${
           active
-            ? 'bg-blue-50 font-bold text-blue-700'
+            ? 'bg-blue-600 font-bold text-blue-700'
             : 'text-slate-800 hover:bg-blue-50/60 hover:text-[#00529C] active:scale-95'
         }`;
     const optionsClassName = mobile
       ? 'pb-2 pl-3'
-      : 'absolute left-0 top-full z-50 min-w-[14rem] rounded-lg border border-slate-200 bg-white p-1.5 shadow-xl';
+      : 'absolute left-0 top-full z-50 min-w-[14rem] rounded-lg border border-slate-200 bg-blue-500 p-2  shadow-xl';
     const optionClassName = mobile
       ? 'block rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700'
-      : 'block rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700';
+      : 'block rounded-md px-3 py-2 text-md font-semibold font-medium text-slate-700 transition-colors text-white  hover:bg-blue-50 hover:text-blue-700';
 
     return (
       <details
@@ -107,9 +112,9 @@ function NavItem({ item, mobile = false, active = false, onNavigate }) {
                 ? 'rounded-md bg-blue-50/50 px-2 font-bold text-blue-700'
                 : 'text-slate-700 hover:text-blue-600'
             }`
-          : `text-md whitespace-nowrap rounded-lg px-2 py-1.5 font-semibold transition-colors ${
+          : `text-md whitespace-nowrap rounded-lg px-2 py-1.5 font-semibold text-white transition-colors ${
               isActive
-                ? 'bg-blue-50 font-bold text-blue-700'
+                ? 'bg-blue-600 font-bold text-blue-700'
                 : 'text-slate-800 hover:bg-blue-50/60 hover:text-[#00529C] active:scale-95'
             }`
       }
@@ -182,12 +187,15 @@ export default function Navbar() {
 
             {/* Website title */}
             <div className="relative z-10 min-w-0 flex-1">
-              <p className="mb-1 text-[clamp(11px,1.6vw,21px)] font-normal leading-tight text-[#d7353b]">
+              <p className="mb-1 text-[clamp(11px,1.6vw,21px)] font-bold leading-tight text-[#d7353b]">
                 TRANG THÔNG TIN ĐIỆN TỬ
               </p>
 
-              <h1 className="text-[clamp(15px,3vw,39px)] font-extrabold uppercase leading-tight tracking-wide text-[#d83238]">
-                CÔNG ĐOÀN CƠ SỞ CÔNG TY TNHH BILLION INDUSTRIAL VIỆT NAM
+              <h1 className="font-extrabold uppercase leading-tight tracking-wide text-[#d83238]">
+                <span className="block text-[clamp(16px,2.2vw,34px)]">CÔNG ĐOÀN CƠ SỞ</span>
+                <span className="mt-1 block text-[clamp(16px,2.1vw,30px)]">
+                  CÔNG TY TNHH BILLION INDUSTRIAL VIỆT NAM
+                </span>
               </h1>
             </div>
 
@@ -204,7 +212,7 @@ export default function Navbar() {
       </header>
       {/* sticky top-0 z-50 container-page mx-auto flex h-[48px] w-full items-center justify-between
       gap-4 bg-blue-500 px-4 shadow-md */}
-      <div className="container-page mx-auto flex h-[48px] w-full items-center justify-between gap-4 bg-blue-500 px-4">
+      <div className="container-page mx-auto flex h-[48px] w-full items-center justify-between gap-4 bg-blue-500 px-4 text-white">
         <div className="min-w-0 flex-1 xl:hidden">
           <span className="block truncate text-sm font-semibold text-white" aria-live="polite">
             {currentNavLabel}
@@ -212,7 +220,7 @@ export default function Navbar() {
         </div>
         <div className="hidden xl:block" aria-hidden="true" />
         {/* Menu Desktop */}
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 uppercase xl:flex">
           {NAV_ITEMS.map((item) => {
             const active =
               item.options &&
@@ -221,6 +229,7 @@ export default function Navbar() {
             return <NavItem key={item.to} item={item} active={Boolean(active)} />;
           })}
         </nav>
+
         {/* Nút Tìm kiếm Desktop & Toggle Mobile */}
         <div className="flex items-center gap-3">
           <form onSubmit={submitSearch} className="relative hidden items-center sm:flex">

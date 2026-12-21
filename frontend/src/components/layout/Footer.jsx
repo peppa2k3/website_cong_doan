@@ -130,7 +130,7 @@ export default function Footer() {
               <p className="font-display text-sm font-bold tracking-wide text-white md:text-base">
                 CĐCS Công Ty TNHH <br></br> Billion Industrial Việt Nam
               </p>
-              <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-[#b4232C] md:text-xs">
+              <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-union-700 md:text-xs">
                 Cổng thông tin nội bộ
               </p>
             </div>

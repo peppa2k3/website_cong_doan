@@ -46,7 +46,7 @@ export default function NewsCard({ item, size = 'default', showEmbed = false }) 
         )}
       </div>
       <div className={`flex flex-1 flex-col p-4 ${isUniform ? 'min-h-22' : ''}`}>
-        <span className="eyebrow">{NEWS_CATEGORIES[item.category]?.label}</span>
+        {/* <span className="eyebrow">{NEWS_CATEGORIES[item.category]?.label}</span> */}
         <h3
           className={`mt-1.5 break-words font-display font-bold text-ink-800 group-hover:text-union-600 ${isLarge ? 'text-lg' : 'text-[15px]'} ${isUniform ? 'line-clamp-2 leading-5' : ''}`}
         >

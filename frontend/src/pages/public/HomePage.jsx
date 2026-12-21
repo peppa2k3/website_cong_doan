@@ -8,6 +8,7 @@ import {
   Search,
   ArrowRight,
   CalendarDays,
+  Sparkles,
 } from 'lucide-react';
 import api from '../../services/api';
 import UnionSeal from '../../components/common/UnionSeal';
@@ -17,12 +18,13 @@ import SectionHeading from '../../components/public/SectionHeading';
 import DocumentRow from '../../components/public/DocumentRow';
 import { LoadingSpinner } from '../../components/common/Feedback';
 import { formatDate } from '../../utils/format';
+import HomeSlider from '../../components/public/HomeSlider';
 
 const QUICK_ACCESS = [
   {
     icon: Megaphone,
     title: 'Gửi góp ý, phản ánh',
-    desc: 'Phản ánh vấn đề cần Công đoàn hỗ trợ',
+    desc: 'Phản ánh vấn đề cần Công đoàn hỗ trợ, bảo vệ quyền lợi',
     href: '/lien-he#gui-phan-anh',
     color: 'ink',
   },
@@ -64,103 +66,75 @@ export default function HomePage() {
   if (loading) return <LoadingSpinner label="Đang tải trang chủ..." />;
 
   const hoatDong = highlights?.byCategory?.find((c) => c.category === 'hoat_dong')?.items || [];
-  const kgvhhcm = [
-    {
-      _id: 'nguoi-cong-doan',
-      imageUrl: '/kgvhhcm/kgvhhcm1.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan1',
-      imageUrl: '/kgvhhcm/kgvhhcm2.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan2',
-      imageUrl: '/kgvhhcm/kgvhhcm3.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan3',
-      imageUrl: '/kgvhhcm/kgvhhcm4.jpg',
-      title: '',
-    },
-    ,
-    {
-      _id: 'nguoi-cong-doan1',
-      imageUrl: '/kgvhhcm/kgvhhcm5.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan2',
-      imageUrl: '/kgvhhcm/kgvhhcm6.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan3',
-      imageUrl: '/kgvhhcm/kgvhhcm7.jpg',
-      title: '',
-    },
-    ,
-    {
-      _id: 'nguoi-cong-doan1',
-      imageUrl: '/kgvhhcm/kgvhhcm8.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan2',
-      imageUrl: '/kgvhhcm/kgvhhcm9.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan3',
-      imageUrl: '/kgvhhcm/kgvhhcm10.jpg',
-      title: '',
-    },
-    ,
-    {
-      _id: 'nguoi-cong-doan1',
-      imageUrl: '/kgvhhcm/kgvhhcm11.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan2',
-      imageUrl: '/kgvhhcm/kgvhhcm12.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan3',
-      imageUrl: '/kgvhhcm/kgvhhcm13.jpg',
-      title: '',
-    },
-    ,
-    {
-      _id: 'nguoi-cong-doan2',
-      imageUrl: '/kgvhhcm/kgvhhcm14.jpg',
-      title: '',
-    },
-    {
-      _id: 'nguoi-cong-doan3',
-      imageUrl: '/kgvhhcm/kgvhhcm15.jpg',
-      title: '',
-    },
-  ];
+  const kgvhhcm = {
+    title: '🌻 RA MẮT MÔ HÌNH “KHÔNG GIAN VĂN HÓA HỒ CHÍ MINH” NGÀY 29/10/2026 🌻',
+    content: `Ngày 29/10/2026, CĐCS Công ty TNHH Billion Industrial Việt Nam long trọng tổ chức Lễ ra mắt mô hình “Không gian văn hóa Hồ Chí Minh”. Buổi lễ vinh dự đón tiếp đồng chí Nguyễn Trọng Danh - Phó Ban Công đoàn KCN tỉnh Tây Ninh, đại diện Ban Giám đốc Công ty cùng đông đảo công nhân, người lao động tham dự. Đây là nơi tham quan, tìm hiểu về cuộc đời, sự nghiệp của Bác Hồ, góp phần lan tỏa tư tưởng, đạo đức, phong cách Hồ Chí Minh đến đoàn viên, người lao động. 🇻🇳 Học tập và làm theo Bác từ những việc làm thiết thực mỗi ngày!`,
+    viewHref: '/tin-tuc/ra-mat-mo-hinh-khong-gian-van-hoa-ho-chi-minh',
+    banners: [
+      {
+        _id: 'nguoi-cong-doan',
+        imageUrl: '/kgvhhcm/kgvhhcm2.jpg',
+        title: '',
+        figcaption:
+          'Ông Nguyễn Trọng Danh - Phó Ban Công đoàn KCN tỉnh Tây Ninh đến tham dự buổi ra mắt Không gian văn hóa Hồ Chí Minh',
+        linkUrl: '',
+      },
+    ],
+  };
+  const phongchongmatuy260805 = {
+    title: 'TUYÊN TRUYỀN PHÒNG CHỐNG TÁC HẠI CỦA MA TÚY NGÀY 05/08/2026',
+    content: `Chiều ngày 05/8/2026, Ban Chấp hành Công đoàn Công ty TNHH Billion Industrial Việt Nam phối hợp với Phòng Cảnh sát điều tra tội phạm về ma túy Công an tỉnh Tây Ninh tổ chức buổi tuyên truyền phòng, chống tác hại của ma túy cho người lao động trong Công ty.
+Đại diện Phòng Cảnh sát điều tra tội phạm về ma túy Công an tỉnh Tây Ninh có Trung tá Vương Hoàng Nam, Phó Đội trưởng Đội Tham mưu tổng hợp và Đại úy Nguyễn Khắc Trọng, Cán bộ báo cáo viên. Đại diện Ban Chấp hành Công đoàn Công ty có ông Phạm Văn Lọ, Chủ tịch Công đoàn Công ty.
+Tại buổi tuyên truyền, đại diện Phòng Cảnh sát điều tra tội phạm về ma túy đã phổ biến các quy định của pháp luật về phòng, chống ma túy; cung cấp kiến thức về tác hại của ma túy, các phương thức, thủ đoạn lôi kéo sử dụng trái phép chất ma túy và hướng dẫn người lao động cách nhận biết, phòng tránh.
+Thông qua chương trình, người lao động được nâng cao nhận thức, ý thức chấp hành pháp luật, góp phần xây dựng môi trường làm việc an toàn, lành mạnh và không có ma túy.`,
+    viewHref: '/tin-tuc/tuyen-truyen-phong-chong-ma-tuy',
+    banners: [
+      {
+        _id: 'pcmatuy1',
+        imageUrl: 'pcmatuy/pcmatuy1.jpg',
+        title: '',
+        linkUrl: '',
+        figcaption:
+          'Đại úy Nguyễn Khắc Trọng - Cán bộ báo cáo viên đang tuyên truyền về tác hại của ma túy cho công nhân, người lao động',
+      },
+      {
+        _id: 'pcmatuy2',
+        imageUrl: 'pcmatuy/pcmatuy2.jpg',
+        title: '',
+        figcaption:
+          'Trung tá Vương Hoàng Nam - Phó Đội trưởng Đội Tham mưu tổng hợp tham dự buổi tuyên truyền về tác hại của ma túy cho công nhân, người lao động',
+      },
+      {
+        _id: 'pcmatuy3',
+        imageUrl: 'pcmatuy/pcmatuy3.jpg',
+        title: '',
+        figcaption:
+          'Toàn thể công nhân, người lao động tham dự buổi tuyên truyền về tác hại của ma túy tại Công ty TNHH Billion Industrial Việt Nam',
+      },
+    ],
+  };
   const pcmatuy = [
     {
       _id: 'pcmatuy1',
       imageUrl: 'pcmatuy/pcmatuy1.jpg',
       title: '',
       linkUrl: '/tin-tuc/tuyen-truyen-phong-chong-ma-tuy',
+      figcaption:
+        'Đại úy Nguyễn Khắc Trọng - Cán bộ báo cáo viên đang tuyên truyền về tác hại của ma túy cho công nhân, người lao động',
     },
     {
       _id: 'pcmatuy2',
       imageUrl: 'pcmatuy/pcmatuy2.jpg',
       title: '',
+      figcaption:
+        'Trung tá Vương Hoàng Nam - Phó Đội trưởng Đội Tham mưu tổng hợp tham dự buổi tuyên truyền về tác hại của ma túy cho công nhân, người lao động',
     },
     {
       _id: 'pcmatuy3',
       imageUrl: 'pcmatuy/pcmatuy3.jpg',
       title: '',
+      figcaption:
+        'Toàn thể công nhân, người lao động tham dự buổi tuyên truyền về tác hại của ma túy tại Công ty TNHH Billion Industrial Việt Nam',
     },
 
     ,
@@ -170,12 +144,16 @@ export default function HomePage() {
       title: '',
     },
   ];
+
   return (
     <div>
       {/* HERO */}
       {/* đoạn code sửa */}
-      <section className="container-page relative h-[336px] h-full overflow-hidden bg-gradient-to-r from-sky-600 via-sky-700 to-blue-600 py-2 text-white lg:py-2">
-        {/* Họa tiết Logo Công đoàn chìm mờ phía xa làm nền */}
+      <section className="container-page relative h-[336px] h-full overflow-hidden bg-sky-600 from-sky-600 via-sky-700 to-blue-600 py-2 text-white lg:py-2">
+        {/* Họa tiết Logo Công đoàn chìm m�?phía xa làm nền 
+        relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white
+        bg-gradient-to-r
+        */}
         <div className="pointer-events-none absolute -right-20 -top-20 opacity-5">
           <img src="/hhcd.svg" alt="" className="h-[600px] w-[600px]" />
         </div>
@@ -185,9 +163,13 @@ export default function HomePage() {
             {/* CỘT TRÁI: Nội dung chính & Nút hành động */}
             <div className="space-y-6 lg:col-span-7">
               {/* Badge nhận diện */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-md">
+              {/* <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-md">
                 <span className="h-2 w-2 animate-ping rounded-full bg-blue-600" />
                 Cổng thông tin điện tử Công đoàn
+              </div> */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Cổng thông tin điện tử Công đoàn</span>
               </div>
 
               {/* Tiêu đề chính */}
@@ -213,8 +195,18 @@ export default function HomePage() {
                   to="/lien-he#gui-phan-anh"
                   className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 focus:outline-none"
                 >
-                  <svg className="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  <svg
+                    className="mr-2 h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                    />
                   </svg>
                   Gửi phản ánh ngay
                 </Link>
@@ -226,28 +218,12 @@ export default function HomePage() {
                   Tra cứu văn bản
                 </Link>
               </div> */}
-
-              {/* Thống kê nhanh nâng tầm uy tín */}
-              {/* <div className="grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 mt-6">
-                <div>
-                  <div className="text-2xl font-black text-blue-700">100%</div>
-                  <div className="text-xs text-slate-500 font-medium">Minh bạch thông tin</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-black text-blue-700">24/7</div>
-                  <div className="text-xs text-slate-500 font-medium">Tiếp nhận phản ánh</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-black text-blue-700">Kịp thời</div>
-                  <div className="text-xs text-slate-500 font-medium">Giải quyết thắc mắc</div>
-                </div>
-              </div> */}
             </div>
 
-            {/* CỘT PHẢI: Khung Banner Hình ảnh/Slider Hoạt động thực tế */}
+            {/* CỘT PHẢI: Khung Banner Hình ảnh/Slider Hoạt động thực t�?*/}
             <div className="relative lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Khung trang trí viền xanh mờ */}
+                {/* Khung trang trí viền xanh m�?*/}
                 <div className="absolute -inset-2 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 opacity-20 blur-lg" />
 
                 {/* Card chứa hình ảnh hoạt động */}
@@ -292,23 +268,13 @@ export default function HomePage() {
       )}
 
       {/* Khong gian van hoa HCM */}
-      <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
-        <SectionHeading
-          title="Không gian Văn hóa Hồ Chí Minh"
-
-          className="bg-blue-300"
-        />
-        <BannerSlider banners={kgvhhcm} />
-      </div>
-
+      <HomeSlider data={kgvhhcm} />
+      <HomeSlider data={phongchongmatuy260805} />
       {/* Phong chong ma tuy*/}
-      <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
-        <SectionHeading
-          title="Phòng chống tác hại ma túy"
-          className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 px-4 py-3 text-center text-white shadow-md"
-        />
+      {/* <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
+        <SectionHeading title="TUYÊN TRUYỀN PHÒNG CHỐNG TÁC HẠI CỦA MA TÚY NGÀY 05/08/2026" />
         <BannerSlider banners={pcmatuy} />
-      </div>
+      </div> */}
 
       {/* TIN NỔI BẬT */}
       {highlights?.featured?.length > 0 && (

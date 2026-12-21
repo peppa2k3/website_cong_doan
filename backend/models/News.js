@@ -15,7 +15,7 @@ const newsSchema = new mongoose.Schema(
     // Gộp 3 mục menu (Tin tức / Thông báo nổi bật / Hoạt động truyền thông) vào 1 collection
     category: {
       type: String,
-      enum: ['tin_tuc', 'thong_bao', 'hoat_dong'],
+      enum: ['tin_tuc', 'thong_bao', 'hoat_dong', 'tuyen_truyen', 'cham_lo', 'the_thao', 'thi_dua'],
       default: 'tin_tuc',
       index: true,
     },

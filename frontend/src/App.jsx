@@ -39,7 +39,13 @@ const SettingsPage = lazy(() => import('./pages/admin/SettingsPage'));
 
 function AdminSuspense({ children }) {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-ink-50"><LoadingSpinner label="Đang tải khu vực quản trị..." /></div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-ink-50">
+          <LoadingSpinner label="Đang tải khu vực quản trị..." />
+        </div>
+      }
+    >
       {children}
     </Suspense>
   );
@@ -54,9 +60,25 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/gioi-thieu" element={<AboutPage />} />
           <Route path="/co-cau-to-chuc" element={<OrganizationPage />} />
-          <Route path="/tin-tuc" element={<NewsListPage pageTitle="Tin tức" pageSubtitle="Cập nhật tin tức, thông báo mới nhất từ Công đoàn." />} />
+          <Route
+            path="/tin-tuc"
+            element={
+              <NewsListPage
+                pageTitle="Tin tức"
+                pageSubtitle="Cập nhật tin tức, thông báo mới nhất từ Công đoàn."
+              />
+            }
+          />
           <Route path="/tin-tuc/:slug" element={<NewsDetailPage />} />
-          <Route path="/hoat-dong" element={<NewsListPage fixedCategory="hoat_dong" pageTitle="Hoạt động truyền thông" pageSubtitle="Hình ảnh, bài viết về các hoạt động, sự kiện của Công đoàn." />} />
+          <Route
+            path="/hoat-dong"
+            element={
+              <NewsListPage
+                pageTitle="Hoạt động truyền thông"
+                pageSubtitle="Hình ảnh, bài viết về các hoạt động, sự kiện của Công đoàn."
+              />
+            }
+          />
           <Route path="/van-ban" element={<DocumentsPage />} />
           <Route path="/hoi-dap" element={<FaqPage />} />
           <Route path="/lien-he" element={<ContactPage />} />
@@ -66,28 +88,138 @@ export default function App() {
         </Route>
 
         {/* ---- Đăng nhập quản trị ---- */}
-        <Route path="/admin/login" element={<AdminSuspense><LoginPage /></AdminSuspense>} />
+        <Route
+          path="/admin/login"
+          element={
+            <AdminSuspense>
+              <LoginPage />
+            </AdminSuspense>
+          }
+        />
 
         {/* ---- Trang quản trị ---- */}
         <Route
           path="/admin"
           element={
             <ProtectedRoute>
-              <AdminSuspense><AdminLayout /></AdminSuspense>
+              <AdminSuspense>
+                <AdminLayout />
+              </AdminSuspense>
             </ProtectedRoute>
           }
         >
-          <Route index element={<AdminSuspense><DashboardPage /></AdminSuspense>} />
-          <Route path="news" element={<ProtectedRoute permissions={[PERMISSIONS.NEWS_VIEW, PERMISSIONS.NEWS_MANAGE]}><AdminSuspense><NewsAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="documents" element={<ProtectedRoute permissions={[PERMISSIONS.DOCUMENT_VIEW, PERMISSIONS.DOCUMENT_MANAGE]}><AdminSuspense><DocumentsAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="organization" element={<ProtectedRoute permissions={[PERMISSIONS.ORGANIZATION_VIEW, PERMISSIONS.ORGANIZATION_MANAGE]}><AdminSuspense><OrganizationAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="banners" element={<ProtectedRoute permissions={[PERMISSIONS.BANNER_MANAGE]}><AdminSuspense><BannerAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="media" element={<ProtectedRoute permissions={[PERMISSIONS.MEDIA_MANAGE]}><AdminSuspense><MediaAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="faqs" element={<ProtectedRoute permissions={[PERMISSIONS.FAQ_MANAGE]}><AdminSuspense><FaqAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="feedback" element={<ProtectedRoute permissions={[PERMISSIONS.FEEDBACK_VIEW, PERMISSIONS.FEEDBACK_MANAGE]}><AdminSuspense><FeedbackAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="users" element={<ProtectedRoute permissions={[PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE]}><AdminSuspense><UsersAdminPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="audit-logs" element={<ProtectedRoute permissions={[PERMISSIONS.AUDITLOG_VIEW]}><AdminSuspense><AuditLogPage /></AdminSuspense></ProtectedRoute>} />
-          <Route path="settings" element={<AdminSuspense><SettingsPage /></AdminSuspense>} />
+          <Route
+            index
+            element={
+              <AdminSuspense>
+                <DashboardPage />
+              </AdminSuspense>
+            }
+          />
+          <Route
+            path="news"
+            element={
+              <ProtectedRoute permissions={[PERMISSIONS.NEWS_VIEW, PERMISSIONS.NEWS_MANAGE]}>
+                <AdminSuspense>
+                  <NewsAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="documents"
+            element={
+              <ProtectedRoute
+                permissions={[PERMISSIONS.DOCUMENT_VIEW, PERMISSIONS.DOCUMENT_MANAGE]}
+              >
+                <AdminSuspense>
+                  <DocumentsAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="organization"
+            element={
+              <ProtectedRoute
+                permissions={[PERMISSIONS.ORGANIZATION_VIEW, PERMISSIONS.ORGANIZATION_MANAGE]}
+              >
+                <AdminSuspense>
+                  <OrganizationAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="banners"
+            element={
+              <ProtectedRoute permissions={[PERMISSIONS.BANNER_MANAGE]}>
+                <AdminSuspense>
+                  <BannerAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="media"
+            element={
+              <ProtectedRoute permissions={[PERMISSIONS.MEDIA_MANAGE]}>
+                <AdminSuspense>
+                  <MediaAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="faqs"
+            element={
+              <ProtectedRoute permissions={[PERMISSIONS.FAQ_MANAGE]}>
+                <AdminSuspense>
+                  <FaqAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="feedback"
+            element={
+              <ProtectedRoute
+                permissions={[PERMISSIONS.FEEDBACK_VIEW, PERMISSIONS.FEEDBACK_MANAGE]}
+              >
+                <AdminSuspense>
+                  <FeedbackAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="users"
+            element={
+              <ProtectedRoute permissions={[PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE]}>
+                <AdminSuspense>
+                  <UsersAdminPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="audit-logs"
+            element={
+              <ProtectedRoute permissions={[PERMISSIONS.AUDITLOG_VIEW]}>
+                <AdminSuspense>
+                  <AuditLogPage />
+                </AdminSuspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="settings"
+            element={
+              <AdminSuspense>
+                <SettingsPage />
+              </AdminSuspense>
+            }
+          />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
