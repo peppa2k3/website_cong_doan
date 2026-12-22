@@ -9,14 +9,57 @@ export const NEWS_CATEGORIES = {
 };
 
 export const DOC_TYPES = {
-  nghi_quyet: 'Nghị quyết',
-  quyet_dinh: 'Quyết định',
-  cong_van: 'Công văn',
-  ke_hoach: 'Kế hoạch',
-  huong_dan: 'Hướng dẫn',
-  bieu_mau: 'Biểu mẫu',
+  van_ban_chinh_phu: 'Văn bản chính phủ',
+  van_ban_cong_doan_vn: 'Văn bản công đoàn Việt Nam',
+  van_ban_cong_doan_tinh: 'Văn bản công đoàn tỉnh',
+  van_ban_thu_vien_phap_luat: 'Văn bản thư viện pháp luật',
+  van_ban_cong_doan_co_so: 'Văn bản công đoàn cơ sở',
   khac: 'Khác',
 };
+
+// CSS riêng cho từng loại văn bản
+export const DOC_TYPE_STYLES = {
+  van_ban_chinh_phu: {
+
+ 
+     active: 'bg-amber-600 text-white shadow-md shadow-amber-600/30',
+    inactive: 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100',
+    columnBorder: 'border-t-amber-600',
+    badge: 'bg-amber-50 text-amber-800 border-amber-200',
+  },
+  van_ban_cong_doan_vn: {
+    active: 'bg-sky-600 text-white shadow-md shadow-sky-600/30',
+    inactive: 'bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100',
+    columnBorder: 'border-t-sky-600',
+    badge: 'bg-sky-50 text-sky-700 border-sky-200',
+  },
+  van_ban_cong_doan_tinh: {
+    active: 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30',
+    inactive: 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100',
+    columnBorder: 'border-t-indigo-600',
+    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  },
+  van_ban_thu_vien_phap_luat: {
+    active: 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30',
+    inactive: 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100',
+    columnBorder: 'border-t-emerald-600',
+    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  },
+  van_ban_cong_doan_co_so: {
+   active: 'bg-rose-600 text-white shadow-md shadow-rose-600/30',
+    inactive: 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100',
+    columnBorder: 'border-t-rose-600',
+    badge: 'bg-rose-50 text-rose-700 border-rose-200',
+  },
+  khac: {
+    active: 'bg-slate-700 text-white shadow-md shadow-slate-700/30',
+    inactive: 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 hover:text-slate-900',
+    columnBorder: 'border-t-slate-600',
+    badge: 'bg-slate-100 text-slate-700 border-slate-200',
+  },
+};
+
+// const DEFAULT_DOC_STYLE = DOC_TYPE_STYLES.khac;
 
 export const ORG_UNITS = {
   ban_chap_hanh: 'Ban Chấp hành',

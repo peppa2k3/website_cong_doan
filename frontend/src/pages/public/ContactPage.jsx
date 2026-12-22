@@ -97,9 +97,9 @@ export default function ContactPage() {
             WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
           }}
         />
-        <div className="container-page relative z-10 py-12">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-sm backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
+        <div className="container-page relative z-10 py-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5" />
             <span>Kênh Tiếp Nhận Trực Tuyến</span>
           </div>
           {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
@@ -117,46 +117,22 @@ export default function ContactPage() {
             Thông tin liên hệ và kênh tiếp nhận góp ý, phản ánh của Công đoàn. Mọi ý kiến của bạn
             đều được bảo mật và lắng nghe.
           </p>
-        </div>
-      </section>
-      {/* <div className="relative h-[336px] overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] py-6 text-white shadow-lg">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl" />
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-10">
-          <svg viewBox="0 0 400 400" fill="none" className="h-full w-full">
-            <circle
-              cx="200"
-              cy="200"
-              r="180"
-              stroke="white"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-            <circle cx="200" cy="200" r="130" stroke="white" strokeWidth="1.5" />
-            <circle cx="200" cy="200" r="80" stroke="white" strokeWidth="2" />
-          </svg>
-        </div>
-
-        <div className="container-page relative z-10 py-12">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-sm backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
-            <span>Kênh Tiếp Nhận Trực Tuyến</span>
-          </div>
-
-          <div className="relative my-2">
-            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
-              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
-                Liên Hệ &amp; Góp Ý
-              </h1>
+          <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
+              <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
+            </div>
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">24/7</div>
+              <div className="text-xs text-sky-100">Lắng nghe & Hỗ trợ</div>
+            </div>
+            <div className="col-span-2 rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md sm:col-span-1">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">Đoàn kết</div>
+              <div className="text-xs text-sky-100">Phát triển bền vững</div>
             </div>
           </div>
-
-          <p className="mt-2.5 hidden max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:hidden sm:text-base md:block">
-            Thông tin liên hệ và kênh tiếp nhận góp ý, phản ánh của Công đoàn. Mọi ý kiến của bạn
-            đều được bảo mật và lắng nghe.
-          </p>
         </div>
-      </div> */}
+      </section>
       {/* Thân trang: Bố cục 2 Cột */}
       <div className="container-page relative z-10 mt-2 p-0">
         <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">

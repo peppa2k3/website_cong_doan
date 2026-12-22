@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Search, FileText, Download, Sparkles, Filter, Calendar, Layers } from 'lucide-react';
 import api from '../../services/api';
 import { LoadingSpinner, EmptyState, Pagination } from '../../components/common/Feedback';
-import { DOC_TYPES } from '../../utils/constants';
+import { DOC_TYPE_STYLES, DOC_TYPES } from '../../utils/constants';
 import DocumentPreview from '../../components/public/DocumentPreview';
 
 export default function DocumentsPage() {
@@ -51,9 +51,9 @@ export default function DocumentsPage() {
             WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
           }}
         />{' '}
-        <div className="container-page relative z-10 py-12">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-sm backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
+        <div className="container-page relative z-10 py-2">
+          <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5" />
             <span>Lưu trữ tài liệu văn bản</span>
           </div>
           {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
@@ -76,6 +76,20 @@ export default function DocumentsPage() {
                 <div className="text-xs text-sky-200">Tổng số văn bản</div>
                 <div className="text-lg font-bold">{total} tài liệu</div>
               </div>
+            </div>
+          </div>{' '}
+          <div className="grid grid-cols-2 gap-3 pt-0 pt-2 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
+              <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
+            </div>
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">24/7</div>
+              <div className="text-xs text-sky-100">Lắng nghe & Hỗ trợ</div>
+            </div>
+            <div className="col-span-2 rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md sm:col-span-1">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">Đoàn kết</div>
+              <div className="text-xs text-sky-100">Phát triển bền vững</div>
             </div>
           </div>
         </div>
@@ -168,22 +182,26 @@ export default function DocumentsPage() {
               >
                 Tất cả
               </button>
-              {Object.entries(DOC_TYPES).map(([key, label]) => (
-                <button
-                  key={key}
-                  onClick={() => {
-                    setDocType(key);
-                    setPage(1);
-                  }}
-                  className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    docType === key
-                      ? 'bg-sky-600 text-white shadow-md shadow-sky-600/30'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+              {Object.entries(DOC_TYPES).map(([key, label]) => {
+                const style = DOC_TYPE_STYLES[key] ?? DEFAULT_DOC_STYLE;
+                const isActive = docType === key;
+
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      setDocType(key);
+                      setPage(1);
+                    }}
+                    className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                      isActive ? style.active : style.inactive
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -199,55 +217,78 @@ export default function DocumentsPage() {
           </div>
         ) : (
           <div className="grid gap-2">
-            {rows.map((item) => (
-              <div
-                key={item._id}
-                className="group relative flex flex-col justify-between gap-4 rounded-xl border border-slate-200/80 bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-lg sm:flex-row sm:items-center"
-              >
-                {/* Dải màu trang trí viền trái tùy theo loại */}
-                <div className="absolute bottom-3 left-0 top-3 w-1 rounded-r-full bg-gradient-to-b from-sky-500 to-blue-600 transition-transform group-hover:scale-y-110" />
+            {rows.map((item) => {
+              const typeKey = item.type || item.docType || 'khac';
+              const typeLabel = DOC_TYPES[typeKey] || DOC_TYPES.khac;
+              const typeStyle = DOC_TYPE_STYLES[typeKey] || DOC_TYPE_STYLES.khac;
 
-                <div className="flex items-start gap-2 pl-2">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600 shadow-sm transition-colors duration-300 group-hover:bg-sky-600 group-hover:text-white">
-                    <FileText className="h-5 w-5" />
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
-                        {item.codeNumber || 'Văn bản'}
-                      </span>
-                      <span className="flex items-center gap-1 text-[11px] font-medium text-slate-400">
-                        <Calendar className="h-3 w-3" /> {item.issuedDate || 'Mới cập nhật'}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold leading-snug text-slate-800 transition-colors group-hover:text-sky-600">
-                      <button
-                        type="button"
-                        onClick={() => setPreview(item)}
-                        aria-haspopup="dialog"
-                        className="text-left after:absolute after:inset-0 after:rounded-xl"
-                      >
-                        {item.title}
-                      </button>
-                    </h3>
-                  </div>
-                </div>
+              return (
+                <div
+                  key={item._id}
+                  className="group relative flex flex-col justify-between gap-4 rounded-xl border border-slate-200/80 bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-lg sm:flex-row sm:items-center"
+                >
+                  {/* Dải màu trang trí viền trái tùy theo loại */}
+                  <div
+                    className={`absolute bottom-3 left-0 top-3 w-1 rounded-r-full bg-gradient-to-b ${typeStyle.accentBar} transition-transform group-hover:scale-y-110`}
+                  />
 
-                {/* Nút Tải về được Stylist bắt mắt */}
-                {item.fileUrl && (
-                  <div className="relative flex shrink-0 items-center justify-end border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
-                    <a
-                      href={item.fileUrl}
-                      download={item.fileName || true}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition-all hover:border-transparent hover:bg-sky-600 hover:text-white hover:shadow-md hover:shadow-sky-600/20 active:scale-95"
+                  <div className="flex items-start gap-2 pl-2">
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-sm transition-colors duration-300 ${typeStyle.iconBox}`}
                     >
-                      <Download className="h-4 w-4" />
-                      <span>Tải xuống</span>
-                    </a>
+                      <FileText className="h-5 w-5" />
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {/* Tag phân biệt chữ giống DOC_TYPES + màu khớp DOC_TYPE_STYLES */}
+                        <span
+                          className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${typeStyle.badge}`}
+                        >
+                          {typeLabel}
+                        </span>
+
+                        {/* Tag số hiệu phụ (nếu có) */}
+                        {item.codeNumber && (
+                          <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                            {item.codeNumber}
+                          </span>
+                        )}
+
+                        <span className="flex items-center gap-1 text-[11px] font-medium text-slate-400">
+                          <Calendar className="h-3 w-3" /> {item.issuedDate || 'Mới cập nhật'}
+                        </span>
+                      </div>
+
+                      <h3 className="text-sm font-bold leading-snug text-slate-800 transition-colors group-hover:text-sky-600">
+                        <button
+                          type="button"
+                          onClick={() => setPreview(item)}
+                          aria-haspopup="dialog"
+                          className="text-left after:absolute after:inset-0 after:rounded-xl"
+                        >
+                          {item.title}
+                        </button>
+                      </h3>
+                    </div>
                   </div>
-                )}
-              </div>
-            ))}
+
+                  {/* Nút Tải về */}
+                  {item.fileUrl && (
+                    <div className="relative flex shrink-0 items-center justify-end border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
+                      <a
+                        href={item.fileUrl}
+                        download={item.fileName || true}
+                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition-all hover:border-transparent hover:bg-sky-600 hover:text-white hover:shadow-md hover:shadow-sky-600/20 active:scale-95"
+                      >
+                        <Download className="h-4 w-4" />
+                        <span>Tải xuống</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 

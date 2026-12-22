@@ -168,7 +168,7 @@ export default function AboutPage() {
         <div className="container-page relative mx-auto px-4">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Cột trái: Văn bản & Thẻ chỉ số Kính Mờ */}
-            <div className="space-y-5 text-center lg:col-span-7 lg:text-left">
+            <div className="space-y-5 pl-4 text-center lg:col-span-7 lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Cổng thông tin chính thức</span>
@@ -179,8 +179,8 @@ export default function AboutPage() {
                 <div className="relative my-2">
                   <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
                     <h1 className="font-display text-2xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-2xl">
-                      CÔNG ĐOÀN CƠ SỞ CÔNG TY TNHH <br></br>
-                      BILLION INDUSTRIAL VN
+                      CÔNG ĐOÀN CƠ SỞ <br></br>
+                      CÔNG TY TNHH BILLION INDUSTRIAL VIỆt NAM
                     </h1>
                   </div>
                 </div>
@@ -237,10 +237,11 @@ export default function AboutPage() {
                 <p className="text-xs font-medium text-sky-600">Lịch sử & Phát triển</p>
               </div>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Công đoàn cơ sở BILLION được thành lập nhằm tập hợp, đoàn kết đội ngũ người lao động;
-              đóng vai trò làm cầu nối vững chắc giữa người lao động và Ban Giám đốc, đảm bảo mối
-              quan hệ lao động hài hòa, tiến bộ và ổn định.
+            <p className="mt-2 text-justify text-sm leading-relaxed text-slate-600">
+              Công đoàn cơ sở công ty TNHH Billion Industrial Việt Nam thành lập ngày 08/04/2019
+              nhằm tập hợp, đoàn kết đội ngũ người lao động; đóng vai trò làm cầu nối vững chắc giữa
+              người lao động và Ban Giám đốc, đảm bảo mối quan hệ lao động hài hòa, tiến bộ và ổn
+              định.
             </p>
           </div>
 
@@ -256,7 +257,7 @@ export default function AboutPage() {
                 <p className="text-xs font-medium text-red-500">Mục tiêu chiến lược</p>
               </div>
             </div>
-            <p className="mt-0 text-sm leading-relaxed text-slate-600">
+            <p className="mt-0 text-justify text-sm leading-relaxed text-slate-600">
               Xây dựng tổ chức Công đoàn hiện đại, vững mạnh, lấy đoàn viên làm trung tâm. Không
               ngừng đổi mới phương thức hoạt động để đại diện, chăm lo thiết thực và bảo vệ quyền,
               lợi ích chính đáng cho toàn thể công nhân viên.

@@ -24,7 +24,7 @@ const QUICK_ACCESS = [
   {
     icon: Megaphone,
     title: 'Gửi góp ý, phản ánh',
-    desc: 'Phản ánh vấn đề cần Công đoàn hỗ trợ, bảo vệ quyền lợi',
+    desc: 'Các vấn đề cần Công đoàn hỗ trợ, bảo vệ',
     href: '/lien-he#gui-phan-anh',
     color: 'ink',
   },
@@ -147,32 +147,19 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
 
   return (
     <div>
-      {/* HERO */}
-      {/* đoạn code sửa */}
-      <section className="container-page relative h-[336px] h-full overflow-hidden bg-sky-600 from-sky-600 via-sky-700 to-blue-600 py-2 text-white lg:py-2">
-        {/* Họa tiết Logo Công đoàn chìm m�?phía xa làm nền 
-        relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white
-        bg-gradient-to-r
-        */}
+      {/* <section className="container-page relative h-[336px] h-full overflow-hidden bg-sky-600 from-sky-600 via-sky-700 to-blue-600 py-2 text-white lg:py-2">
         <div className="pointer-events-none absolute -right-20 -top-20 opacity-5">
           <img src="/hhcd.svg" alt="" className="h-[600px] w-[600px]" />
         </div>
 
         <div className="container-page relative z-10 mx-auto px-4">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* CỘT TRÁI: Nội dung chính & Nút hành động */}
             <div className="space-y-6 lg:col-span-7">
-              {/* Badge nhận diện */}
-              {/* <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-md">
-                <span className="h-2 w-2 animate-ping rounded-full bg-blue-600" />
-                Cổng thông tin điện tử Công đoàn
-              </div> */}
               <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Cổng thông tin điện tử Công đoàn</span>
               </div>
 
-              {/* Tiêu đề chính */}
               <h1 className="lg:text-4 xl text-2xl font-extrabold leading-tight text-yellow-300 sm:text-4xl">
                 <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-transparent text-yellow-300 drop-shadow-md">
                   Đồng hành cùng đoàn viên,
@@ -183,50 +170,16 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
                 </span>
               </h1>
 
-              {/* Mdescription */}
               <p className="max-w-2xl text-base leading-relaxed text-sky-100 sm:text-lg">
                 Nơi cập nhật tin tức, văn bản và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi
                 ích hợp pháp của đoàn viên & người lao động.
               </p>
-
-              {/* Nút bấm nổi bật */}
-              {/* <div className="flex flex-wrap gap-4 pt-2">
-                <Link
-                  to="/lien-he#gui-phan-anh"
-                  className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 focus:outline-none"
-                >
-                  <svg
-                    className="mr-2 h-5 w-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                    />
-                  </svg>
-                  Gửi phản ánh ngay
-                </Link>
-
-                <Link
-                  to="/van-ban"
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:text-blue-700 focus:outline-none"
-                >
-                  Tra cứu văn bản
-                </Link>
-              </div> */}
             </div>
 
-            {/* CỘT PHẢI: Khung Banner Hình ảnh/Slider Hoạt động thực t�?*/}
             <div className="relative lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Khung trang trí viền xanh m�?*/}
                 <div className="absolute -inset-2 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 opacity-20 blur-lg" />
 
-                {/* Card chứa hình ảnh hoạt động */}
                 <div className="relative hidden overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-xl lg:block">
                   <img
                     src="/Nguoi-lao-dong.jpg"
@@ -235,6 +188,67 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
                   />
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section> */}
+
+      <section className="container-page relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white">
+        {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-[50%] select-none">
+          <img
+            src="/daihoi2025-1.JPG"
+            alt="Logo Billion VN"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+
+        {/* LỚP 2: Nền màu xanh đè lên trên, nhưng MỜ DẦN VỀ BÊN PHẢI để làm lộ bức ảnh ở Lớp 1 */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600"
+          style={{
+            maskImage: 'linear-gradient(to right, black 0%, black 35%, transparent 85%)',
+            WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
+          }}
+        />
+        {/* <div className="relative z-10 flex flex-col gap-3"></div> */}
+        <div className="py-auto relative z-10">
+          <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Cổng thông tin điện tử Công đoàn</span>
+          </div>
+          {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
+          <div className="relative my-2">
+            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
+              {/* <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl"> */}
+              {/* Tiêu đề chính */}
+              <h1 className="text-xl font-extrabold leading-tight sm:text-4xl lg:text-4xl">
+                <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-ink-600 text-transparent drop-shadow-md">
+                  "Đồng hành cùng đoàn viên,
+                </span>{' '}
+                <br className="hidden lg:block" />
+                <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-ink-600 text-transparent drop-shadow-md">
+                  lan tỏa tiếng nói người lao động"
+                </span>
+              </h1>
+            </div>
+          </div>
+          <p className="max-w-2xl text-base leading-relaxed text-sky-100 sm:text-lg">
+            Nơi cập nhật tin tức, văn bản và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi ích
+            hợp pháp của đoàn viên & người lao động.
+          </p>{' '}
+          <div className="grid w-fit grid-cols-2 gap-3 pt-0 pt-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
+              <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
+            </div>
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">24/7</div>
+              <div className="text-xs text-sky-100">Lắng nghe & Hỗ trợ</div>
+            </div>
+            <div className="col-span-2 rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md sm:col-span-1">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">Đoàn kết</div>
+              <div className="text-xs text-sky-100">Phát triển bền vững</div>
             </div>
           </div>
         </div>

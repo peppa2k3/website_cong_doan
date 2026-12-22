@@ -128,7 +128,7 @@ export default function Footer() {
             />
             <div>
               <p className="font-display text-sm font-bold tracking-wide text-white md:text-base">
-                CĐCS Công Ty TNHH <br></br> Billion Industrial Việt Nam
+                Công đoàn cơ sở <br></br>Công Ty TNHH Billion Industrial Việt Nam
               </p>
               <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-union-700 md:text-xs">
                 Cổng thông tin nội bộ
@@ -254,7 +254,7 @@ export default function Footer() {
       {/* Dòng Copyright */}
       <div className="py-2">
         <div className="px- mx-auto text-center text-[11px] text-slate-500 md:text-xs">
-          © {new Date().getFullYear()} Công đoàn cơ sở công ty tnhh Billion Industrial Việt Nam. Bản
+          © {new Date().getFullYear()} Công đoàn cơ sở công ty TNHH Billion Industrial Việt Nam. Bản
           quyền nội bộ — Vận hành bởi bộ phận IT Billion.
         </div>
       </div>

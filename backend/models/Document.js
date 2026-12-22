@@ -1,5 +1,10 @@
 const mongoose = require('mongoose');
 
+  // van_ban_chinh_phu: 'Văn bản chính phủ',
+  // van_ban_cong_doan_vn: 'Văn bản công đoàn Việt Nam',
+  // van_ban_cong_doan_tinh: 'Văn bản công đoàn tỉnh',
+  // van_ban_thu_vien_phap_luat: 'Văn bản thư viện pháp luật',
+  // van_ban_cong_doan_co_so: 'Văn bản công đoàn cơ sở',
 const documentSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
@@ -7,7 +12,7 @@ const documentSchema = new mongoose.Schema(
     docNumber: { type: String, default: '', trim: true }, // số hiệu văn bản
     docType: {
       type: String,
-      enum: ['nghi_quyet', 'quyet_dinh', 'cong_van', 'ke_hoach', 'huong_dan', 'bieu_mau', 'khac'],
+      enum: ['van_ban_chinh_phu','van_ban_cong_doan_vn','van_ban_cong_doan_tinh','van_ban_thu_vien_phap_luat','van_ban_cong_doan_co_so','nghi_quyet', 'quyet_dinh', 'cong_van', 'ke_hoach', 'huong_dan', 'bieu_mau', 'khac'],
       default: 'khac',
       index: true,
     },
