@@ -135,7 +135,7 @@ export default function FaqPage() {
           {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
           <div className="relative my-2">
             <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
-              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
+              <h1 className="font-display text-2xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
                 Hỏi Đáp &amp; Tư Vấn
               </h1>
             </div>
@@ -147,7 +147,7 @@ export default function FaqPage() {
             Tổng hợp các câu hỏi thường gặp về chế độ, chính sách lao động, bảo hiểm và hoạt động
             Công đoàn cơ sở.
           </p>{' '}
-          <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
+          <div className="grid w-fit grid-cols-2 gap-3 pt-0 pt-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
               <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
               <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
@@ -161,6 +161,21 @@ export default function FaqPage() {
               <div className="text-xs text-sky-100">Phát triển bền vững</div>
             </div>
           </div>
+          {/* <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3"> */}
+          {/* <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3 sm:gap-3">
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
+              <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
+            </div>
+            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">24/7</div>
+              <div className="text-xs text-sky-100">Lắng nghe & Hỗ trợ</div>
+            </div>
+            <div className="col-span-2 rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md sm:col-span-1">
+              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">Đoàn kết</div>
+              <div className="text-xs text-sky-100">Phát triển bền vững</div>
+            </div>
+          </div> */}
         </div>
       </section>
       {/* <div className="relative h-[336px] overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] text-white shadow-lg">

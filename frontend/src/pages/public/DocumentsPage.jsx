@@ -34,9 +34,9 @@ export default function DocumentsPage() {
   return (
     <div className="container-page min-h-[400px] min-h-screen bg-slate-100/70 p-0">
       {/* Banner Sang Trọng với hiệu ứng Glow */}{' '}
-      <section className="relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white">
+      <section className="relative h-auto min-h-[336px] overflow-hidden bg-sky-600 py-4 text-white md:h-[336px]">
         {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-[50%] select-none">
+        <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[50%] select-none">
           <img
             src="/daihoi2025-1.JPG"
             alt="Logo Billion VN"
@@ -50,7 +50,7 @@ export default function DocumentsPage() {
             maskImage: 'linear-gradient(to right, black 0%, black 35%, transparent 85%)',
             WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
           }}
-        />{' '}
+        />
         <div className="container-page relative z-10 py-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
@@ -64,9 +64,9 @@ export default function DocumentsPage() {
               </h1>
             </div>
           </div>
-          <p className="mt-2.5 hidden max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:text-base md:block">
+          <p className="mt-2.5 hidden max-w-2xl text-xs leading-relaxed text-sky-100/90 sm:text-base md:block">
             Tra cứu toàn bộ công văn và tài liệu chính thức từ Công đoàn.
-          </p>{' '}
+          </p>
           <div className="mt-2 inline-flex items-center gap-6 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-white backdrop-blur-md">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-amber-400/20 p-2 text-amber-300">
@@ -78,7 +78,7 @@ export default function DocumentsPage() {
               </div>
             </div>
           </div>{' '}
-          <div className="grid grid-cols-2 gap-3 pt-0 pt-2 sm:grid-cols-3">
+          <div className="grid w-fit grid-cols-2 gap-3 pt-0 pt-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
               <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
               <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
@@ -94,56 +94,6 @@ export default function DocumentsPage() {
           </div>
         </div>
       </section>
-      {/* <div className="relative h-[336px] overflow-hidden bg-gradient-to-r from-[#00529C] via-[#0075D3] to-[#00A3FF] py-10 text-white shadow-lg">
-        Quầng sáng & Họa tiết
-        <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-amber-400/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-sky-300/30 blur-2xl" />
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-10">
-          <svg viewBox="0 0 400 400" fill="none" className="h-full w-full">
-            <circle
-              cx="200"
-              cy="200"
-              r="180"
-              stroke="white"
-              strokeWidth="2"
-              strokeDasharray="6 6"
-            />
-            <circle cx="200" cy="200" r="130" stroke="white" strokeWidth="1.5" />
-            <circle cx="200" cy="200" r="80" stroke="white" strokeWidth="2" />
-          </svg>
-        </div>
-
-        <div className="container-page relativep-0">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-sky-200 shadow-inner backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-300" />
-            <span>Hệ thống lưu trữ điện tử</span>
-          </div>
-          Dải Ruy-băng Vàng Kim mang tinh thần Đại hội
-          <div className="relative my-2">
-            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
-              <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl">
-                Văn Bản
-              </h1>
-            </div>
-          </div>
-
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-sky-100/90 sm:text-base">
-            Tra cứu toàn bộ công văn và tài liệu chính thức từ Công đoàn.
-          </p>
-          Card Thống Kê Nhanh
-          <div className="mt-2 inline-flex items-center gap-6 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-white backdrop-blur-md">
-            <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-amber-400/20 p-2 text-amber-300">
-                <FileText className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-xs text-sky-200">Tổng số văn bản</div>
-                <div className="text-lg font-bold">{total} tài liệu</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> */}
       {/* Thân trang */}
       <div className="container-page relative z-10 mt-2 p-0">
         {/* Bộ Lọc & Search nâng cấp */}
@@ -202,6 +152,51 @@ export default function DocumentsPage() {
                   </button>
                 );
               })}
+            </div>
+            <div className="grid grid-cols-1 gap-4 p-2 sm:grid-cols-2 lg:grid-cols-4">
+              {/* 1. Cổng thông tin Chính phủ - Tông đỏ trang trọng */}
+              <a
+                href="https://chinhphu.vn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center rounded-xl bg-amber-600 p-2 text-center text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:bg-amber-700 hover:shadow-lg active:scale-95"
+              >
+                <span className="text-base font-bold">Cổng TTĐT Chính phủ</span>
+                <span className="mt-1 text-xs text-red-100">chinhphu.vn</span>
+              </a>
+
+              {/* 2. Tổng Liên đoàn Lao động Việt Nam - Tông xanh dương */}
+              <a
+                href="https://congdoanvietnam.vn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center rounded-xl bg-sky-600 p-2 text-center text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:bg-sky-700 hover:shadow-lg active:scale-95"
+              >
+                <span className="text-base font-bold">Tổng Liên đoàn Lao động VN</span>
+                <span className="mt-1 text-xs text-blue-100">congdoan.vn</span>
+              </a>
+
+              {/* 3. Liên đoàn Lao động tỉnh - Tông xanh ngọc (Teal/Emerald) */}
+              <a
+                href="https://congdoanlongan.org.vn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center rounded-xl bg-blue-600 p-2 text-center text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg active:scale-95"
+              >
+                <span className="text-base font-bold">Liên đoàn Lao động tỉnh</span>
+                <span className="mt-1 text-xs text-emerald-100">Truy cập trang tỉnh</span>
+              </a>
+
+              {/* 4. Thư viện Pháp luật - Tông cam/vàng hổ phách */}
+              <a
+                href="https://thuvienphapluat.vn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center rounded-xl bg-emerald-600 p-2 text-center text-white shadow-md transition-all duration-200 hover:-translate-y-1 hover:bg-emerald-700 hover:shadow-lg active:scale-95"
+              >
+                <span className="text-base font-bold">Thư viện Pháp luật</span>
+                <span className="mt-1 text-xs text-amber-100">thuvienphapluat.vn</span>
+              </a>
             </div>
           </div>
         </div>
@@ -307,59 +302,3 @@ export default function DocumentsPage() {
     </div>
   );
 }
-
-//-----------------------------------CODE GỐC ------------------------------------------------------------
-// import React, { useEffect, useState, useCallback } from 'react';
-// import { Search } from 'lucide-react';
-// import api from '../../services/api';
-// import DocumentRow from '../../components/public/DocumentRow';
-// import { LoadingSpinner, EmptyState, Pagination } from '../../components/common/Feedback';
-// import { DOC_TYPES } from '../../utils/constants';
-
-// export default function DocumentsPage() {
-//   const [rows, setRows] = useState([]);
-//   const [total, setTotal] = useState(0);
-//   const [page, setPage] = useState(1);
-//   const [search, setSearch] = useState('');
-//   const [docType, setDocType] = useState('');
-//   const [loading, setLoading] = useState(true);
-
-//   const load = useCallback(async () => {
-//     setLoading(true);
-//     try {
-//       const { data } = await api.get('/public/documents', { params: { page, limit: 10, search, docType } });
-//       setRows(data.data);
-//       setTotal(data.pagination.total);
-//     } finally { setLoading(false); }
-//   }, [page, search, docType]);
-
-//   useEffect(() => { load(); }, [load]);
-
-//   return (
-//     <div className="container-page py-10">
-//       <div className="mb-8">
-//         <h1 className="font-display text-3xl font-extrabold text-ink-800">Văn bản</h1>
-//         <p className="mt-2 max-w-2xl text-ink-500">Tra cứu nghị quyết, quyết định, công văn, kế hoạch và các văn bản khác của Công đoàn.</p>
-//       </div>
-
-//       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
-//         <div className="relative flex-1">
-//           <input className="input pl-9" placeholder="Tìm theo tiêu đề, số hiệu văn bản..." value={search} onChange={(e) => { setPage(1); setSearch(e.target.value); }} />
-//           <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-ink-400" />
-//         </div>
-//         <select className="select w-full sm:w-56" value={docType} onChange={(e) => { setPage(1); setDocType(e.target.value); }}>
-//           <option value="">Tất cả loại văn bản</option>
-//           {Object.entries(DOC_TYPES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-//         </select>
-//       </div>
-
-//       {loading ? <LoadingSpinner /> : rows.length === 0 ? <EmptyState title="Không tìm thấy văn bản phù hợp" /> : (
-//         <div className="space-y-3">
-//           {rows.map((d) => <DocumentRow key={d._id} item={d} />)}
-//         </div>
-//       )}
-
-//       <Pagination page={page} totalPages={Math.max(1, Math.ceil(total / 10))} onChange={setPage} />
-//     </div>
-//   );
-// }

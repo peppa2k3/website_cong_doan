@@ -34,10 +34,10 @@ export const DOC_TYPE_STYLES = {
     badge: 'bg-sky-50 text-sky-700 border-sky-200',
   },
   van_ban_cong_doan_tinh: {
-    active: 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30',
-    inactive: 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100',
-    columnBorder: 'border-t-indigo-600',
-    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    active: 'bg-blue-600 text-white shadow-md shadow-blue-600/30',
+    inactive: 'bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100',
+    columnBorder: 'border-t-blue-600',
+    badge: 'bg-blue-50 text-blue-700 border-blue-200',
   },
   van_ban_thu_vien_phap_luat: {
     active: 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30',

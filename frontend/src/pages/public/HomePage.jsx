@@ -24,7 +24,7 @@ const QUICK_ACCESS = [
   {
     icon: Megaphone,
     title: 'Gửi góp ý, phản ánh',
-    desc: 'Các vấn đề cần Công đoàn hỗ trợ, bảo vệ',
+    desc: 'Vấn đề cần Công đoàn hỗ trợ, bảo vệ người lao động',
     href: '/lien-he#gui-phan-anh',
     color: 'ink',
   },
@@ -147,59 +147,13 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
 
   return (
     <div>
-      {/* <section className="container-page relative h-[336px] h-full overflow-hidden bg-sky-600 from-sky-600 via-sky-700 to-blue-600 py-2 text-white lg:py-2">
-        <div className="pointer-events-none absolute -right-20 -top-20 opacity-5">
-          <img src="/hhcd.svg" alt="" className="h-[600px] w-[600px]" />
-        </div>
-
-        <div className="container-page relative z-10 mx-auto px-4">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Cổng thông tin điện tử Công đoàn</span>
-              </div>
-
-              <h1 className="lg:text-4 xl text-2xl font-extrabold leading-tight text-yellow-300 sm:text-4xl">
-                <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-transparent text-yellow-300 drop-shadow-md">
-                  Đồng hành cùng đoàn viên,
-                </span>{' '}
-                <br className="hidden lg:block" />
-                <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-transparent text-yellow-300 drop-shadow-md">
-                  lan tỏa tiếng nói người lao động
-                </span>
-              </h1>
-
-              <p className="max-w-2xl text-base leading-relaxed text-sky-100 sm:text-lg">
-                Nơi cập nhật tin tức, văn bản và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi
-                ích hợp pháp của đoàn viên & người lao động.
-              </p>
-            </div>
-
-            <div className="relative lg:col-span-5">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="absolute -inset-2 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 opacity-20 blur-lg" />
-
-                <div className="relative hidden overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-xl lg:block">
-                  <img
-                    src="/Nguoi-lao-dong.jpg"
-                    alt="Hoạt động Công đoàn"
-                    className="h-80 w-full rounded-xl object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> */}
-
-      <section className="container-page relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white">
+      <section className="container-page relative h-auto min-h-[336px] overflow-hidden bg-sky-600 py-4 text-white lg:h-[336px]">
         {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-[50%] select-none">
+        <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[50%] select-none">
           <img
             src="/daihoi2025-1.JPG"
             alt="Logo Billion VN"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center opacity-40 sm:opacity-100"
           />
         </div>
 
@@ -219,7 +173,7 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
           </div>
           {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
           <div className="relative my-2">
-            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
+            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-4 py-3 shadow-2xl sm:px-8 sm:py-4">
               {/* <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl"> */}
               {/* Tiêu đề chính */}
               <h1 className="text-xl font-extrabold leading-tight sm:text-4xl lg:text-4xl">
@@ -233,11 +187,11 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
               </h1>
             </div>
           </div>
-          <p className="max-w-2xl text-base leading-relaxed text-sky-100 sm:text-lg">
+          <p className="max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-lg">
             Nơi cập nhật tin tức, văn bản và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi ích
             hợp pháp của đoàn viên & người lao động.
           </p>{' '}
-          <div className="grid w-fit grid-cols-2 gap-3 pt-0 pt-4 sm:grid-cols-3">
+          <div className="grid w-full grid-cols-2 gap-2 pt-3 sm:w-fit sm:grid-cols-3 sm:gap-3 sm:pt-4">
             <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
               <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
               <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
@@ -284,11 +238,6 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
       {/* Khong gian van hoa HCM */}
       <HomeSlider data={kgvhhcm} />
       <HomeSlider data={phongchongmatuy260805} />
-      {/* Phong chong ma tuy*/}
-      {/* <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-yellow-100 p-4 pb-4">
-        <SectionHeading title="TUYÊN TRUYỀN PHÒNG CHỐNG TÁC HẠI CỦA MA TÚY NGÀY 05/08/2026" />
-        <BannerSlider banners={pcmatuy} />
-      </div> */}
 
       {/* TIN NỔI BẬT */}
       {highlights?.featured?.length > 0 && (
@@ -344,7 +293,7 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
                 <Link
                   key={q.title}
                   to={q.href}
-                  className="card flex h-[78px] items-center gap-3 p-4 hover:border-union-300 hover:shadow-md"
+                  className="card flex h-[78px] items-center gap-3 p-2 hover:border-union-300 hover:shadow-md"
                 >
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${ACCENT[q.color]}`}

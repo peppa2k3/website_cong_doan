@@ -146,13 +146,13 @@ export default function AboutPage() {
     <div className="container-page bg-sky-50/60 p-0 font-sans text-slate-800">
       {/* 1. HERO BANNER: Tone Xanh Da Trời Tươi Sáng + Kính Mờ 
      container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-2 pb-2 */}
-      <section className="relative h-[336px] overflow-hidden bg-sky-600 py-4 text-white">
+      <section className="relative h-auto min-h-[336px] overflow-hidden bg-sky-600 py-4 text-white lg:h-[336px]">
         {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-[50%] select-none">
+        <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[50%] select-none">
           <img
             src="/daihoi2025-1.JPG"
             alt="Logo Billion VN"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center opacity-40 sm:opacity-100"
           />
         </div>
 
@@ -168,7 +168,7 @@ export default function AboutPage() {
         <div className="container-page relative mx-auto px-4">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Cột trái: Văn bản & Thẻ chỉ số Kính Mờ */}
-            <div className="space-y-5 pl-4 text-center lg:col-span-7 lg:text-left">
+            <div className="space-y-4 pl-0 text-center sm:space-y-5 sm:pl-4 lg:col-span-7 lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Cổng thông tin chính thức</span>
@@ -177,8 +177,8 @@ export default function AboutPage() {
               <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
                 <div className="relative my-2">
-                  <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-8 py-4 shadow-2xl">
-                    <h1 className="font-display text-2xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-2xl">
+                  <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-4 py-3 shadow-2xl sm:px-8 sm:py-4">
+                    <h1 className="font-display text-xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-2xl">
                       CÔNG ĐOÀN CƠ SỞ <br></br>
                       CÔNG TY TNHH BILLION INDUSTRIAL VIỆt NAM
                     </h1>
@@ -194,13 +194,13 @@ export default function AboutPage() {
                 </span> */}
               </h1>
 
-              <p className="hidden max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-base md:block">
+              <p className="hidden max-w-2xl text-xs leading-relaxed text-sky-100 sm:text-base">
                 Mái nhà chung ấm áp của người lao động — Nơi kết nối, bảo vệ quyền, lợi ích chính
                 đáng và đồng hành cùng sự phát triển bền vững của doanh nghiệp.
               </p>
 
               {/* Thẻ Kính Mờ */}
-              <div className="grid grid-cols-2 gap-3 pt-0 sm:grid-cols-3">
+              <div className="grid w-full grid-cols-2 gap-2 sm:w-fit sm:grid-cols-3 sm:gap-3">
                 <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
                   <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
                   <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
@@ -214,6 +214,21 @@ export default function AboutPage() {
                   <div className="text-xs text-sky-100">Phát triển bền vững</div>
                 </div>
               </div>
+
+              {/* <div className="grid grid-cols-2 gap-3 pt-0 sm:grid-cols-3">
+                <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+                  <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
+                  <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
+                </div>
+                <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+                  <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">24/7</div>
+                  <div className="text-xs text-sky-100">Lắng nghe & Hỗ trợ</div>
+                </div>
+                <div className="col-span-2 rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md sm:col-span-1">
+                  <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">Đoàn kết</div>
+                  <div className="text-xs text-sky-100">Phát triển bền vững</div>
+                </div>
+              </div> */}
             </div>
           </div>
         </div>
@@ -369,64 +384,3 @@ export default function AboutPage() {
     </div>
   );
 }
-
-//đoạn code sửa
-
-//-------------------------------------------------------------------------------------------------------------------------------------------------------------------
-//CODE GỐC
-// const FUNCTIONS = [
-//   { icon: HeartHandshake, title: 'Chăm lo đời sống', desc: 'Chăm lo đời sống vật chất, tinh thần cho đoàn viên, người lao động.' },
-//   { icon: Scale, title: 'Bảo vệ quyền lợi', desc: 'Đại diện, bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động.' },
-//   { icon: Users, title: 'Xây dựng đoàn kết', desc: 'Tuyên truyền, vận động đoàn viên xây dựng khối đoàn kết, thi đua lao động sản xuất.' },
-//   { icon: Trophy, title: 'Giám sát, phản biện', desc: 'Tham gia quản lý, giám sát thực hiện chế độ chính sách với người lao động.' },
-// ];
-
-// export default function AboutPage() {
-//   return (
-//     <div>
-//       <section className="bg-sky-500 py-14">
-//         <div className="container-page flex flex-col items-center gap-6 text-center lg:flex-row lg:text-left">
-//           {/* <UnionSeal size={120} spin={false} className="shrink-0 text-brass-400" /> */}
-//           <img src="/hhcd.svg" alt="My SVG Logo" width="225" height="150"></img>
-//           <div>
-//             <span className="eyebrow !text-brass-800">Giới thiệu</span>
-//             <h1 className="mt-2 font-display text-3xl font-extrabold text-black">Công đoàn cơ sở</h1>
-//             <p className="mt-3 max-w-2xl text-ink-700">
-//               Tổ chức đại diện cho đoàn viên và người lao động, hoạt động vì mục tiêu chăm lo, bảo vệ quyền và lợi ích hợp pháp, chính đáng, xây dựng mối quan hệ lao động hài hoà, ổn định và tiến bộ.
-//             </p>
-//           </div>
-//         </div>
-//       </section>
-
-//       <section className="container-page py-12">
-//         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-//           <div>
-//             <h2 className="font-display text-xl font-bold text-ink-800">Quá trình hình thành</h2>
-//             <p className="mt-3 leading-relaxed text-ink-600">
-//               Công đoàn cơ sở được thành lập nhằm tập hợp, đoàn kết đội ngũ cán bộ, nhân viên, người lao động trong đơn vị; là cầu nối giữa người lao động với Ban Lãnh đạo, góp phần xây dựng mối quan hệ lao động hài hoà và phát triển bền vững.
-//             </p>
-//           </div>
-//           <div>
-//             <h2 className="font-display text-xl font-bold text-ink-800">Tầm nhìn & Sứ mệnh</h2>
-//             <p className="mt-3 leading-relaxed text-ink-600">
-//               Trở thành tổ chức đại diện tin cậy, gần gũi và hiệu quả của người lao động; không ngừng đổi mới nội dung, phương thức hoạt động để đáp ứng tốt hơn nhu cầu, nguyện vọng chính đáng của đoàn viên.
-//             </p>
-//           </div>
-//         </div>
-
-//         <h2 className="mt-14 mb-6 text-center font-display text-xl font-bold text-ink-800">Chức năng, nhiệm vụ</h2>
-//         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-//           {FUNCTIONS.map((f) => (
-//             <div key={f.title} className="card p-5 text-center">
-//               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-union-50 text-union-600">
-//                 <f.icon className="h-6 w-6" />
-//               </div>
-//               <h3 className="mt-3 font-display font-semibold text-ink-800">{f.title}</h3>
-//               <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{f.desc}</p>
-//             </div>
-//           ))}
-//         </div>
-//       </section>
-//     </div>
-//   );
-// }
