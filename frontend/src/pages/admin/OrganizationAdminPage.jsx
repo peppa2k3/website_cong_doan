@@ -25,6 +25,10 @@ export default function OrganizationAdminPage() {
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
+  const updateFormField = (field, value) => {
+    setForm((current) => ({ ...current, [field]: value }));
+  };
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
@@ -67,7 +71,7 @@ export default function OrganizationAdminPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      let payload = form;
+      let payload = { ...form };
       if (avatarFile) {
         const formData = new FormData();
         formData.append('image', avatarFile);
@@ -177,7 +181,7 @@ export default function OrganizationAdminPage() {
               {(avatarFile || form.avatar) && (
                 <button type="button" className="btn-ghost mt-1 text-union-600" onClick={() => {
                   setAvatarFile(null);
-                  setForm({ ...form, avatar: '' });
+                  updateFormField('avatar', '');
                 }}>
                   Xóa ảnh đại diện
                 </button>
@@ -186,23 +190,23 @@ export default function OrganizationAdminPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="label">Họ và tên</label>
-                <input className="input" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
+                <input className="input" required value={form.fullName} onChange={(e) => updateFormField('fullName', e.target.value)} />
               </div>
               <div>
                 <label className="label">Chức vụ</label>
-                <input className="input" required value={form.position} onChange={(e) => setForm({ ...form, position: e.target.value })} />
+                <input className="input" required value={form.position} onChange={(e) => updateFormField('position', e.target.value)} />
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="label">Đơn vị</label>
-                <select className="select" value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })}>
+                <select className="select" value={form.unit} onChange={(e) => updateFormField('unit', e.target.value)}>
                   {Object.entries(ORG_UNITS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                 </select>
               </div>
               <div>
                 <label className="label">Trực thuộc (cấp trên)</label>
-                <select className="select" value={form.parent} onChange={(e) => setForm({ ...form, parent: e.target.value })}>
+                <select className="select" value={form.parent} onChange={(e) => updateFormField('parent', e.target.value)}>
                   <option value="">— Không có —</option>
                   {rows.filter((r) => r._id !== editingId).map((r) => <option key={r._id} value={r._id}>{r.fullName} ({r.position})</option>)}
                 </select>
@@ -211,20 +215,20 @@ export default function OrganizationAdminPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="label">Email</label>
-                <input type="email" className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                <input type="email" className="input" value={form.email} onChange={(e) => updateFormField('email', e.target.value)} />
               </div>
               <div>
                 <label className="label">Số điện thoại</label>
-                <input className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                <input className="input" value={form.phone} onChange={(e) => updateFormField('phone', e.target.value)} />
               </div>
             </div>
             <div>
               <label className="label">Giới thiệu ngắn</label>
-              <textarea className="textarea !min-h-[80px]" value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} />
+              <textarea className="textarea !min-h-[80px]" value={form.bio} onChange={(e) => updateFormField('bio', e.target.value)} />
             </div>
             <div>
               <label className="label">Thứ tự hiển thị</label>
-              <input type="number" className="input" value={form.order} onChange={(e) => setForm({ ...form, order: e.target.value })} />
+              <input type="number" className="input" value={form.order} onChange={(e) => updateFormField('order', e.target.value)} />
             </div>
             <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
               <button type="button" className="btn-outline" onClick={closeModal}>Huỷ</button>
