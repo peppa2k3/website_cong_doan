@@ -1,0 +1,31 @@
+name: Backup and isolated recovery
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'fix/newui-hardening-20261224'
+      - 'fix/newui-recovery-drill-20261224'
+    paths:
+      - 'scripts/backup.sh'
+      - 'scripts/restore*.sh'
+      - 'scripts/test-recovery.sh'
+      - 'scripts/mongo-init.js'
+      - 'docker-compose.restore.yml'
+      - '.github/workflows/recovery.yml'
+  pull_request:
+    paths:
+      - 'scripts/backup.sh'
+      - 'scripts/restore*.sh'
+      - 'scripts/test-recovery.sh'
+      - 'scripts/mongo-init.js'
+      - 'docker-compose.restore.yml'
+      - '.github/workflows/recovery.yml'
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/test-recovery.sh

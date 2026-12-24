@@ -1,0 +1,38 @@
+# For a NEW, isolated recovery project only; never combine with production.
+services:
+  mongo:
+    image: mongo:7.0
+    command: ["--wiredTigerCacheSizeGB", "0.5"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?Set MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: congdoan_portal
+      MONGO_APP_USER: ${MONGO_APP_USER:?Set MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD}
+      MONGO_BACKUP_USER: ${MONGO_BACKUP_USER:?Set MONGO_BACKUP_USER}
+      MONGO_BACKUP_PASSWORD: ${MONGO_BACKUP_PASSWORD:?Set MONGO_BACKUP_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/10-app-users.js:ro
+    networks: [congdoan-net]
+  restore:
+    image: mongo:7.0
+    profiles: [recovery]
+    environment:
+      MONGO_ROOT_USER: ${MONGO_ROOT_USER:?Set MONGO_ROOT_USER}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD}
+    volumes:
+      - ${RESTORE_BACKUP_DIR:?Set RESTORE_BACKUP_DIR}:/backup:ro
+      - backend_uploads:/target/public
+      - backend_private_uploads:/target/private
+      - ./scripts/restore-in-container.sh:/restore.sh:ro
+    entrypoint: ["sh", "/restore.sh"]
+    networks: [congdoan-net]
+networks:
+  congdoan-net:
+    driver: bridge
+    internal: true
+volumes:
+  mongo_data:
+  backend_uploads:
+  backend_private_uploads:

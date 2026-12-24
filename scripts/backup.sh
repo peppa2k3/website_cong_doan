@@ -19,9 +19,11 @@ while true; do
      mv "$STAGING" "$DEST"; then
     echo "[Backup] Complete: $DEST"
     find "$BACKUP_DIR" -maxdepth 1 -name 'congdoan_*' -type d -mtime "+$RETENTION_DAYS" -exec rm -rf {} \;
+    [ "${BACKUP_ONCE:-0}" != 1 ] || exit 0
   else
     echo "[Backup] FAILED: $STAMP" >&2
     rm -rf "$STAGING"
+    [ "${BACKUP_ONCE:-0}" != 1 ] || exit 1
   fi
   sleep "$INTERVAL_SECONDS"
 done

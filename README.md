@@ -4,7 +4,7 @@
 
 Hệ thống website Công đoàn nội bộ cấp doanh nghiệp: website công khai (tin tức, văn bản, cơ cấu tổ chức, hỏi đáp, tiếp nhận góp ý/phản ánh/tố cáo) + trang quản trị nội dung đầy đủ dành cho cán bộ Công đoàn.
 
-Đây là một **hệ thống sẵn sàng vận hành** (không phải demo): có xác thực JWT, phân quyền RBAC, audit log, sao lưu dữ liệu tự động, và kiến trúc module hoá dễ mở rộng.
+Đây là một **hệ thống đang được kiểm thử trước vận hành** (không phải demo): có xác thực JWT, phân quyền RBAC, audit log, sao lưu dữ liệu tự động, và kiến trúc module hoá dễ mở rộng.
 
 ---
 
@@ -66,8 +66,10 @@ Middleware `protect` (xác thực JWT) + `authorize(...permissions)` (kiểm tra
 
 ### Bước 1 — Cấu hình biến môi trường
 ```bash
+cp .env.example .env
 cp backend/.env.example backend/.env
-# Mở backend/.env, đổi JWT_ACCESS_SECRET, JWT_REFRESH_SECRET và SEED_ADMIN_PASSWORD
+# Cấu hình cả hai file theo SECURITY-HARDENING.md; đặt tài khoản Mongo, URI có auth,
+# JWT secrets riêng biệt, SEED_ADMIN_PASSWORD mạnh và CLIENT_URL phù hợp.
 ```
 
 ### Bước 2 — Khởi chạy
@@ -86,7 +88,15 @@ Sau đó truy cập:
 - Tài khoản đăng nhập đầu tiên: theo `SEED_ADMIN_USERNAME` / `SEED_ADMIN_PASSWORD` trong `backend/.env` — **đổi mật khẩu ngay sau khi đăng nhập lần đầu** (mục "Tài khoản của tôi" trong trang quản trị).
 
 ### Sao lưu dữ liệu
-Container `mongo-backup` tự động chạy `mongodump` mỗi 24 giờ, lưu vào thư mục `./backups` trên máy host, tự xoá bản cũ hơn 14 ngày (chỉnh `RETENTION_DAYS` trong `scripts/backup.sh`). Khôi phục: xem hướng dẫn trong `scripts/restore.sh`.
+Container `mongo-backup` tự động sao lưu database dạng archive nén, cả hai volume file (public/legacy và private), kèm `SHA256SUMS` vào `./backups` trên host. Giữ bản sao ngoài máy chủ, mã hóa và hạn chế quyền đọc. Để có bản sao nhất quán, cần dừng các thao tác ghi trong khi sao lưu.
+
+**Thử khôi phục an toàn:** tạo một `.env` riêng với tài khoản Mongo root/app/backup mới và mật khẩu mạnh cho staging; không dùng thông tin của production. Chạy từ tài khoản có quyền đọc thư mục backup và chạy Docker:
+
+```sh
+sh scripts/restore.sh ./backups/congdoan_YYYYMMDD_HHMMSS restore-drill-01 /path/to/staging.env
+```
+
+Script chỉ nhận dự án mới có tiền tố `restore-`, kiểm tra checksum, phục hồi database có xác thực và hai volume file vào mạng Docker riêng, không mở cổng, không dùng `--drop`. Script giữ lại dự án thử nghiệm khi có lỗi; không tự xóa dữ liệu. Không dùng bản khôi phục để thay thế hệ thống thật trước khi kiểm tra hồ sơ, file đính kèm, phân quyền và thử rollback. Backup BSON đời cũ cần quy trình riêng; không dùng script này cho định dạng đó.
 
 ---
 
@@ -163,5 +173,5 @@ Nhớ cập nhật `CLIENT_URL` trong `backend/.env` thành domain HTTPS thật 
 | Trường | Giá trị mặc định (đổi trong `backend/.env`) |
 |---|---|
 | Tên đăng nhập | `superadmin` |
-| Mật khẩu | `DoiMatKhauNgay!123` — **bắt buộc đổi ngay** |
+| Mật khẩu | Tự cấu hình `SEED_ADMIN_PASSWORD` mạnh, không có mặc định |
 
