@@ -14,7 +14,7 @@ async function seedRoles() {
     const role = await Role.findOneAndUpdate(
       { key: roleDef.key },
       { $set: roleDef },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
     );
     roleMap[roleDef.key] = role;
   }

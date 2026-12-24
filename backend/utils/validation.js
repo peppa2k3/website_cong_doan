@@ -19,7 +19,7 @@ function textQuery(value, max = 200) {
 }
 
 function escapeRegex(value) {
-  return textQuery(value).replace(/[.*+?^$${}()|[\]\\]/g, '\\$&');
+  return textQuery(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function validPassword(value) {

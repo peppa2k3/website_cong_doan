@@ -1,8 +1,9 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Search, FileText, Download, Sparkles, Filter, Calendar, Layers } from 'lucide-react';
 import api from '../../services/api';
 import { LoadingSpinner, EmptyState, Pagination } from '../../components/common/Feedback';
 import { DOC_TYPE_STYLES, DOC_TYPES } from '../../utils/constants';
+import { formatDate } from '../../utils/format';
 import DocumentPreview from '../../components/public/DocumentPreview';
 
 export default function DocumentsPage() {
@@ -13,23 +14,20 @@ export default function DocumentsPage() {
   const [search, setSearch] = useState('');
   const [docType, setDocType] = useState('');
   const [loading, setLoading] = useState(true);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const { data } = await api.get('/public/documents', {
-        params: { page, limit: 10, search, docType },
-      });
-      setRows(data.data);
-      setTotal(data.pagination.total);
-    } finally {
-      setLoading(false);
-    }
-  }, [page, search, docType]);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    const controller = new AbortController();
+    setLoading(true); setError(false);
+    api.get('/public/documents', { params: { page, limit: 10, search, docType }, signal: controller.signal })
+      .then(({ data }) => {
+        if (!controller.signal.aborted) { setRows(data.data); setTotal(data.pagination.total); }
+      })
+      .catch(() => { if (!controller.signal.aborted) setError(true); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [page, search, docType, retry]);
 
   return (
     <div className="container-page min-h-[400px] min-h-screen bg-slate-100/70 p-0">
@@ -133,7 +131,7 @@ export default function DocumentsPage() {
                 Tất cả
               </button>
               {Object.entries(DOC_TYPES).map(([key, label]) => {
-                const style = DOC_TYPE_STYLES[key] ?? DEFAULT_DOC_STYLE;
+                const style = DOC_TYPE_STYLES[key] ?? DOC_TYPE_STYLES.khac;
                 const isActive = docType === key;
 
                 return (
@@ -206,6 +204,8 @@ export default function DocumentsPage() {
           <div className="py-20">
             <LoadingSpinner />
           </div>
+        ) : error ? (
+          <div role="alert" className="rounded-lg bg-white p-6 text-center">Không thể tải văn bản. <button className="underline" onClick={() => setRetry(n => n + 1)}>Thử lại</button></div>
         ) : rows.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center shadow-sm">
             <EmptyState title="Không tìm thấy văn bản nào phù hợp" />
@@ -244,14 +244,14 @@ export default function DocumentsPage() {
                         </span>
 
                         {/* Tag số hiệu phụ (nếu có) */}
-                        {item.codeNumber && (
+                        {item.docNumber && (
                           <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                            {item.codeNumber}
+                            {item.docNumber}
                           </span>
                         )}
 
                         <span className="flex items-center gap-1 text-[11px] font-medium text-slate-400">
-                          <Calendar className="h-3 w-3" /> {item.issuedDate || 'Mới cập nhật'}
+                          <Calendar className="h-3 w-3" /> {item.issuedDate ? formatDate(item.issuedDate) : 'Mới cập nhật'}
                         </span>
                       </div>
 

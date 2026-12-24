@@ -112,7 +112,7 @@ const publicDownload = asyncHandler(async (req, res) => {
   const item = await Document.findOneAndUpdate(
     { _id: req.params.id, status: 'published' },
     { $inc: { downloadCount: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!item) throw new ApiError(404, 'Không tìm thấy văn bản.');
   ok(res, { fileUrl: documentView(item, true).fileUrl, fileName: item.fileName });

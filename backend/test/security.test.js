@@ -19,6 +19,7 @@ const User = require('../models/User');
 const Document = require('../models/Document');
 const Feedback = require('../models/Feedback');
 const News = require('../models/News');
+const Banner = require('../models/Banner');
 const Organization = require('../models/Organization');
 const { DEFAULT_ROLES } = require('../config/permissions');
 const password = 'DummyReview123!';
@@ -186,6 +187,25 @@ test('uploads, XSS, input checks and hierarchy', async t => {
     assert.notEqual(edited.slug,r.slug);
     const oldUrl=status(await call('GET','/api/public/news/'+r.slug,null),200); assert.equal(oldUrl.item.slug,edited.slug);
     status(await call('GET','/api/public/news/highlights',null),200);
+  });
+  await t.test('banner URLs, legacy position and article metadata parser', async () => {
+    status(await call('POST','/api/banners','editor',multipart({title:'Bad link',linkUrl:'javascript:void(0)'},'image','pixel.png','image/png',png)),400);
+    const b=status(await call('POST','/api/banners','editor',multipart({title:'Valid banner',linkUrl:'/tin-tuc',position:'popup'},'image','pixel.png','image/png',png)),201);
+    oldFiles.push(path.join(__dirname,'..',b.imageUrl));
+    const updated=status(await call('PUT','/api/banners/'+b._id,'editor',{title:'Legacy banner changed'}),200);
+    assert.equal(updated.position,'popup');
+    await Banner.updateOne({_id:b._id},{$set:{linkUrl:'javascript:void(0)'}});
+    const rows=status(await call('GET','/api/banners','editor'),200);
+    assert.equal(rows.find(x=>x._id===b._id).linkUrl,'');
+    status(await call('POST','/api/news/link-preview','editor',{url:'http://127.0.0.1:27017/'}),400);
+    const { extractMetadata }=require('../utils/newsLink');
+    const meta=extractMetadata('<title>Dummy title</title><meta property="og:description" content="Dummy summary"><meta property="og:image" content="/logo.png">',new URL('https://example.invalid/test'));
+    assert.equal(meta.title,'Dummy title'); assert.equal(meta.summary,'Dummy summary'); assert.equal(meta.thumbnail,'https://example.invalid/logo.png');
+  });
+  await t.test('activity category returns only matching articles', async () => {
+    status(await call('POST','/api/news','editor',{title:'Activity test',content:'<p>Activity</p>',category:'hoat_dong',status:'published'}),201);
+    const rows=status(await call('GET','/api/public/news?category=hoat_dong',null),200);
+    assert.ok(rows.length > 0 && rows.every(x=>x.category==='hoat_dong'));
   });
   await t.test('pagination & malformed search', async () => {
     for(const q of ['limit=0','limit=101','limit=-1','page=1.5','page%5B%5D=1'])status(await call('GET','/api/public/news?'+q,null),400);

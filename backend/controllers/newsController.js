@@ -182,7 +182,7 @@ const publicGetBySlug = asyncHandler(async (req, res) => {
   const item = await News.findOneAndUpdate(
     { $or: [{ slug: req.params.slug }, { previousSlugs: req.params.slug }], status: 'published' },
     { $inc: { views: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   ).populate('author', 'fullName');
   if (!item) throw new ApiError(404, 'Không tìm thấy tin tức.');
 
