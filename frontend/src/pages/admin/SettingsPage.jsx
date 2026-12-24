@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import api from '../../services/api';
+import api, { setAccessToken } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 
@@ -18,7 +18,9 @@ export default function SettingsPage() {
     setSaving(true);
     try {
       await api.put('/auth/change-password', { currentPassword: form.currentPassword, newPassword: form.newPassword });
-      toast.success('Đổi mật khẩu thành công.');
+      toast.success('Đổi mật khẩu thành công. Vui lòng đăng nhập lại.');
+      setAccessToken(null);
+      window.dispatchEvent(new CustomEvent('auth:logout'));
       setForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Có lỗi xảy ra.');

@@ -7,3 +7,4 @@ uploads/media/*
 !uploads/documents/.gitkeep
 !uploads/media/.gitkeep
 npm-debug.log
+private-uploads/

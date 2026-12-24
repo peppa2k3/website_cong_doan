@@ -48,20 +48,25 @@ export default function HomePage() {
   const [highlights, setHighlights] = useState(null);
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    Promise.all([
-      api.get('/public/banners', { params: { position: 'home_slider' } }),
-      api.get('/public/news/highlights'),
-      api.get('/public/documents', { params: { limit: 5 } }),
-    ])
-      .then(([b, h, d]) => {
-        setBanners(b.data.data);
-        setHighlights(h.data.data);
-        setDocuments(d.data.data);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+    const controller = new AbortController();
+    setLoading(true); setError(false);
+    Promise.allSettled([
+      api.get('/public/banners', { params: { position: 'home_slider' }, signal: controller.signal }),
+      api.get('/public/news/highlights', { signal: controller.signal }),
+      api.get('/public/documents', { params: { limit: 5 }, signal: controller.signal }),
+    ]).then(([b, h, d]) => {
+      if (controller.signal.aborted) return;
+      if (b.status === 'fulfilled') setBanners(b.value.data.data);
+      if (h.status === 'fulfilled') setHighlights(h.value.data.data);
+      if (d.status === 'fulfilled') setDocuments(d.value.data.data);
+      setError([b, h, d].some(r => r.status === 'rejected'));
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [attempt]);
 
   if (loading) return <LoadingSpinner label="Đang tải trang chủ..." />;
 
@@ -146,6 +151,8 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
   ];
 
   return (
+    <>
+      {error && <div role="alert" className="container-page py-2 text-sm text-union-700">Một số nội dung chưa tải được. <button className="underline" onClick={() => setAttempt(a => a + 1)}>Thử lại</button></div>}
     <div>
       <section className="container-page relative h-auto min-h-[336px] overflow-hidden bg-sky-600 py-4 text-white lg:h-[336px]">
         {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
@@ -312,5 +319,6 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
         </div>
       </section>
     </div>
+    </>
   );
 }

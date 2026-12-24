@@ -13,7 +13,8 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
-app.set('trust proxy', 1);
+// Only trust a proxy when configured for the deployment.
+app.set('trust proxy', process.env.TRUST_PROXY_HOPS ? Number(process.env.TRUST_PROXY_HOPS) : false);
 
 app.use(
   helmet({
@@ -43,7 +44,16 @@ const globalLimiter = rateLimit({
 app.use('/api', globalLimiter);
 
 // Phục vụ file tĩnh đã upload (ảnh, văn bản, media)
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// Never mount the document directory (including legacy complaint files).
+for (const directory of ['images', 'media']) {
+  app.use('/uploads/' + directory, express.static(path.join(__dirname, 'uploads', directory), {
+    dotfiles: 'deny',
+    setHeaders(res) {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'");
+    },
+  }));
+}
 
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'API đang hoạt động.' }));
 app.get('/api/upload-limits', (req, res) => {

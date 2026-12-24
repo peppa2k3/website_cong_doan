@@ -1,3 +1,5 @@
+> **Lưu ý nâng cấp:** xem [SECURITY-HARDENING.md](SECURITY-HARDENING.md) trước khi chạy Compose hoặc chuyển dữ liệu cũ.
+
 # Cổng thông tin điện tử Công đoàn
 
 Hệ thống website Công đoàn nội bộ cấp doanh nghiệp: website công khai (tin tức, văn bản, cơ cấu tổ chức, hỏi đáp, tiếp nhận góp ý/phản ánh/tố cáo) + trang quản trị nội dung đầy đủ dành cho cán bộ Công đoàn.
@@ -35,9 +37,9 @@ congdoan-portal/
 Ba mục này có cùng cấu trúc dữ liệu (tiêu đề, tóm tắt, nội dung, hình ảnh...), chỉ khác nhau ở cách hiển thị. Thay vì tạo 3 model trùng lặp, hệ thống dùng field `category` (`tin_tuc` / `thong_bao` / `hoat_dong`) — giúp cán bộ Công đoàn quản lý tập trung tại **một** màn hình "Tin tức & Thông báo", đúng tinh thần dễ bảo trì/mở rộng mà yêu cầu đề ra. "Thông báo mới" trên trang chủ chính là tin có `isPinned = true`.
 
 ### Vì sao đoàn viên không cần đăng nhập để gửi góp ý/phản ánh/tố cáo?
-Theo đúng yêu cầu, đoàn viên cần: xem nội dung công khai, gửi góp ý/phản ánh/**tố cáo có thể ẩn danh**, và theo dõi trạng thái xử lý. Bắt buộc đăng nhập sẽ mâu thuẫn với yêu cầu ẩn danh khi tố cáo. Hệ thống thay vào đó:
-- Mỗi lượt gửi tạo một **mã tra cứu** (vd: `TC-7K3F9D`) và yêu cầu người gửi tự đặt **mã PIN**.
-- Trang **"Tra cứu trạng thái xử lý"** (`/tra-cuu`) dùng mã tra cứu + PIN để xem trạng thái và các phản hồi từ Công đoàn — không lộ danh tính nếu chọn ẩn danh.
+Đoàn viên xem nội dung và gửi phản ánh mà không cần đăng nhập. Phiên bản hiện tại vẫn yêu cầu họ tên/mã nhân viên; gửi ẩn danh cần xác nhận chính sách nghiệp vụ. Hệ thống:
+- Mỗi lượt gửi tạo một **mã tra cứu** (mã ngẫu nhiên 96-bit) và yêu cầu người gửi tự đặt **mã PIN**.
+- Trang **"Tra cứu trạng thái xử lý"** (`/tra-cuu`) dùng mã tra cứu + PIN để xem trạng thái và các phản hồi từ Công đoàn. Hồ sơ cũ chưa có PIN dùng mã nhân viên đã gửi.
 
 Model `User`/`Role` đã có sẵn vai trò `member` (đoàn viên) dự phòng — nếu sau này cần thêm cổng đăng nhập riêng cho đoàn viên (vd. xem lịch sử tất cả phản ánh đã gửi, nhận thông báo cá nhân hoá...), chỉ cần bật thêm route đăng nhập public dùng chung cơ chế JWT hiện có.
 
@@ -90,7 +92,7 @@ Container `mongo-backup` tự động chạy `mongodump` mỗi 24 giờ, lưu v�
 
 ## 4. Chạy ở môi trường phát triển (không dùng Docker)
 
-**Yêu cầu:** Node.js 20+, MongoDB 6+ đang chạy tại `mongodb://localhost:27017`.
+**Yêu cầu:** Node.js 24+, MongoDB 7+ đang chạy tại `mongodb://localhost:27017`.
 
 ```bash
 # Backend
@@ -103,7 +105,7 @@ npm run dev                 # http://localhost:5000
 # Frontend (terminal khác)
 cd frontend
 npm install
-npm run dev                 # http://localhost:3000 (đã cấu hình proxy /api, /uploads -> :5000 trong vite.config.js)
+npm run dev                 # http://localhost:8443 (đã cấu hình proxy /api, /uploads -> :5000 trong vite.config.js)
 ```
 
 ---

@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Paperclip, Send, ShieldAlert } from 'lucide-react';
+import { downloadPrivate } from '../../services/download';
 import api from '../../services/api';
 import { LoadingSpinner, EmptyState, Pagination } from '../../components/common/Feedback';
 import { Modal } from '../../components/common/Modal';
@@ -115,9 +116,9 @@ export default function FeedbackAdminPage() {
             {detail.attachments?.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {detail.attachments.map((a, i) => (
-                  <a key={i} href={a.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-xs text-ink-600 hover:border-union-300">
+                  <button key={i} type="button" onClick={() => downloadPrivate(a.url, a.name).catch(() => toast.error("Không tải được tệp."))} className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-xs text-ink-600 hover:border-union-300">
                     <Paperclip className="h-3.5 w-3.5" /> {a.name}
-                  </a>
+                  </button>
                 ))}
               </div>
             )}

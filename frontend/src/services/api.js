@@ -6,8 +6,16 @@ const api = axios.create({
 });
 
 let accessToken = null;
-let isRefreshing = false;
-let refreshQueue = [];
+let refreshPromise = null;
+// React StrictMode and simultaneous expired requests share one rotating refresh.
+export function refreshSession() {
+  if (!refreshPromise) {
+    refreshPromise = api.post('/auth/refresh', null, { params: { optional: '1' } })
+      .then(({ data }) => data.data)
+      .finally(() => { refreshPromise = null; });
+  }
+  return refreshPromise;
+}
 
 export function setAccessToken(token) {
   accessToken = token;
@@ -42,36 +50,23 @@ api.interceptors.response.use(
   (res) => res,
   async (error) => {
     const originalRequest = error.config;
-    const isAuthEndpoint = originalRequest?.url?.includes('/auth/login') || originalRequest?.url?.includes('/auth/refresh');
-
-    if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint) {
+    const isAuthEndpoint = /\/auth\/(login|refresh|change-password)/.test(originalRequest?.url || '');
+    if (error.response?.status === 401 && originalRequest && !originalRequest._retry &&
+        !isAuthEndpoint && !originalRequest.url?.startsWith('/public/')) {
       originalRequest._retry = true;
-
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          refreshQueue.push({ resolve, reject });
-        }).then((token) => {
-          originalRequest.headers.Authorization = `Bearer ${token}`;
-          return api(originalRequest);
-        });
-      }
-
-      isRefreshing = true;
       try {
-        const { data } = await api.post('/auth/refresh');
-        setAccessToken(data.data.accessToken);
-        refreshQueue.forEach((p) => p.resolve(data.data.accessToken));
-        refreshQueue = [];
-        originalRequest.headers.Authorization = `Bearer ${data.data.accessToken}`;
+        // An in-flight request may have used a token superseded by a previous refresh.
+        const prior = originalRequest.headers?.Authorization;
+        if (accessToken && prior && prior !== 'Bearer ' + accessToken) return api(originalRequest);
+        const session = await refreshSession();
+        if (!session?.accessToken) throw error;
+        setAccessToken(session.accessToken);
+        originalRequest.headers.Authorization = 'Bearer ' + session.accessToken;
         return api(originalRequest);
       } catch (refreshError) {
-        refreshQueue.forEach((p) => p.reject(refreshError));
-        refreshQueue = [];
         setAccessToken(null);
         window.dispatchEvent(new CustomEvent('auth:logout'));
         return Promise.reject(refreshError);
-      } finally {
-        isRefreshing = false;
       }
     }
 

@@ -16,15 +16,19 @@ const userSchema = new mongoose.Schema(
     lastLoginAt: { type: Date },
     refreshTokenHash: { type: String, select: false },
     passwordChangedAt: { type: Date },
+    sessionId: { type: String, select: false },
   },
-  { timestamps: true }
+  { timestamps: true, optimisticConcurrency: true }
 );
 
-userSchema.pre('save', async function hashPassword(next) {
-  if (!this.isModified('password')) return next();
+userSchema.pre('save', async function hashPassword() {
+  if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 12);
-  if (!this.isNew) this.passwordChangedAt = new Date();
-  next();
+  if (!this.isNew) {
+    this.passwordChangedAt = new Date();
+    this.sessionId = undefined;
+    this.refreshTokenHash = undefined;
+  }
 });
 
 userSchema.methods.comparePassword = function comparePassword(candidate) {
@@ -35,6 +39,7 @@ userSchema.methods.toSafeObject = function toSafeObject() {
   const obj = this.toObject();
   delete obj.password;
   delete obj.refreshTokenHash;
+  delete obj.sessionId;
   return obj;
 };
 

@@ -4,13 +4,44 @@ const { ok } = require('../utils/response');
 const { logAction } = require('../middleware/auditLogger');
 const Organization = require('../models/Organization');
 
+let organizationWrite = Promise.resolve();
+function serializeWrite(fn) {
+  return (req, res, next) => {
+    const work = organizationWrite.then(() => fn(req, res));
+    organizationWrite = work.catch(() => {});
+    work.catch(next);
+  };
+}
+
+async function validateParent(parent, id) {
+  const seen = new Set(id ? [String(id)] : []);
+  let cursor = parent;
+  while (cursor) {
+    const key = String(cursor);
+    if (seen.has(key)) throw new ApiError(400, 'Cơ cấu tổ chức không được tạo vòng lặp.');
+    seen.add(key);
+    if (seen.size > 1000) throw new ApiError(400, 'Cơ cấu tổ chức vượt độ sâu cho phép.');
+    const node = await Organization.findById(cursor).select('parent');
+    if (!node) throw new ApiError(400, 'Cấp trên không tồn tại.');
+    cursor = node.parent;
+  }
+}
+
 function buildTree(flatList) {
   const map = new Map();
   flatList.forEach((item) => map.set(String(item._id), { ...item.toObject(), children: [] }));
 
   const roots = [];
   map.forEach((node) => {
-    if (node.parent && map.has(String(node.parent))) {
+    const seen = new Set([String(node._id)]);
+    let cursor = node.parent;
+    let cyclic = false;
+    while (cursor && map.has(String(cursor))) {
+      if (seen.has(String(cursor))) { cyclic = true; break; }
+      seen.add(String(cursor));
+      cursor = map.get(String(cursor)).parent;
+    }
+    if (!cyclic && node.parent && map.has(String(node.parent))) {
       map.get(String(node.parent)).children.push(node);
     } else {
       roots.push(node);
@@ -31,10 +62,11 @@ const publicTree = asyncHandler(async (req, res) => {
   ok(res, buildTree(items));
 });
 
-const create = asyncHandler(async (req, res) => {
+const create = serializeWrite(async (req, res) => {
   const { fullName, position, unit, parent, avatar, email, phone, bio, order } = req.body;
   if (!fullName || !position) throw new ApiError(400, 'Vui lòng nhập họ tên và chức vụ.');
 
+  await validateParent(parent);
   const item = await Organization.create({
     fullName,
     position,
@@ -56,13 +88,11 @@ const create = asyncHandler(async (req, res) => {
   ok(res, item, 'Thêm thành công.', 201);
 });
 
-const update = asyncHandler(async (req, res) => {
+const update = serializeWrite(async (req, res) => {
   const item = await Organization.findById(req.params.id);
   if (!item) throw new ApiError(404, 'Không tìm thấy.');
 
-  if (req.body.parent === req.params.id) {
-    throw new ApiError(400, 'Không thể chọn chính mình làm cấp trên.');
-  }
+  if (req.body.parent !== undefined) await validateParent(req.body.parent, item._id);
 
   const fields = ['fullName', 'position', 'unit', 'parent', 'avatar', 'email', 'phone', 'bio', 'order', 'isActive'];
   fields.forEach((f) => {
@@ -83,7 +113,7 @@ const update = asyncHandler(async (req, res) => {
   ok(res, item, 'Cập nhật thành công.');
 });
 
-const remove = asyncHandler(async (req, res) => {
+const remove = serializeWrite(async (req, res) => {
   const item = await Organization.findById(req.params.id);
   if (!item) throw new ApiError(404, 'Không tìm thấy.');
 

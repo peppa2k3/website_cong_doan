@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
 const officeTypes = ['docx', 'xlsx', 'pptx'];
-const imageTypes = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'];
+const imageTypes = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
 
 async function officeText(buffer, type) {
   const { unzipSync, strFromU8 } = await import('fflate');
@@ -63,6 +63,7 @@ async function officeText(buffer, type) {
 export default function DocumentPreview({ item, onClose }) {
   const dialog = useRef(null);
   const [content, setContent] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
   const [error, setError] = useState('');
   const url = item.fileUrl;
   const type = (item.fileName || url || '').split(/[?#]/)[0].split('.').pop().toLowerCase();
@@ -72,37 +73,46 @@ export default function DocumentPreview({ item, onClose }) {
     return () => element.close();
   }, []);
   useEffect(() => {
-    if (!url || !officeTypes.includes(type)) return;
+    if (!url || !(officeTypes.includes(type) || imageTypes.includes(type) || type === 'pdf')) return;
     const controller = new AbortController();
+    let objectUrl;
+    setContent(null); setError(''); setPreviewUrl(null);
     async function load() {
       try {
         const response = await fetch(url, { signal: controller.signal });
         if (!response.ok) throw new Error('unavailable');
-        const text = await officeText(await response.arrayBuffer(), type);
-        if (!controller.signal.aborted)
-          setContent(text || 'Tệp không có nội dung văn bản để xem trước.');
+        const bytes = await response.arrayBuffer();
+        if (controller.signal.aborted) return;
+        if (officeTypes.includes(type)) {
+          const text = await officeText(bytes, type);
+          if (!controller.signal.aborted) setContent(text || 'Tệp không có nội dung văn bản để xem trước.');
+        } else {
+          const mime = type === 'pdf' ? 'application/pdf' : 'image/' + (type === 'jpg' ? 'jpeg' : type);
+          objectUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+          setPreviewUrl(objectUrl);
+        }
       } catch {
         if (!controller.signal.aborted)
           setError('Không thể đọc bản xem trước. Bạn có thể tải tệp gốc bên dưới.');
       }
     }
     load();
-    return () => controller.abort();
+    return () => { controller.abort(); if (objectUrl) URL.revokeObjectURL(objectUrl); };
   }, [url, type]);
 
   let body = <p>Định dạng này chưa hỗ trợ xem trước. Bạn có thể tải tệp gốc bên dưới.</p>;
   if (!url) body = <p>Văn bản chưa có tệp đính kèm.</p>;
   else if (error) body = <p role="alert">{error}</p>;
   else if (type === 'pdf')
-    body = (
-      <object data={url} type="application/pdf" aria-label={item.title} className="h-[65vh] w-full">
+    body = !previewUrl ? <p>Đang tải bản xem trước…</p> : (
+      <object data={previewUrl} type="application/pdf" aria-label={item.title} className="h-[65vh] w-full">
         <p>Trình duyệt chưa hỗ trợ xem PDF. Bạn có thể tải tệp gốc bên dưới.</p>
       </object>
     );
   else if (imageTypes.includes(type))
-    body = (
+    body = !previewUrl ? <p>Đang tải bản xem trước…</p> : (
       <img
-        src={url}
+        src={previewUrl}
         alt={item.title}
         className="mx-auto max-h-[65vh] object-contain"
         onError={() => setError('Không tải được ảnh.')}

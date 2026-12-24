@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import api, { setAccessToken } from '../services/api';
+import api, { setAccessToken, refreshSession } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -10,8 +10,7 @@ export function AuthProvider({ children }) {
 
   const loadSession = useCallback(async () => {
     try {
-      const { data } = await api.post('/auth/refresh', null, { params: { optional: '1' } });
-      const session = data.data;
+      const session = await refreshSession();
       if (!session) return;
 
       setAccessToken(session.accessToken);

@@ -1,3 +1,5 @@
+const { sanitizeHtml, safeNews } = require('../utils/sanitizeHtml');
+const { pagination, textQuery } = require('../utils/validation');
 const asyncHandler = require('../middleware/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const { ok, paginated, uniqueSlug } = require('../utils/response');
@@ -18,9 +20,10 @@ const linkPreview = asyncHandler(async (req, res) => {
 
 // GET /api/news (admin - xem cả draft)
 const adminList = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 20, search = '', category = '', status = '' } = req.query;
+  const { page, limit } = pagination(req.query, 20);
+  const { search = '', category = '', status = '' } = req.query;
   const query = {};
-  if (search) query.$text = { $search: search };
+  if (search) query.$text = { $search: textQuery(search) };
   if (category) query.category = category;
   if (status) query.status = status;
 
@@ -33,13 +36,13 @@ const adminList = asyncHandler(async (req, res) => {
     News.countDocuments(query),
   ]);
 
-  paginated(res, { items, total, page: Number(page), limit: Number(limit) });
+  paginated(res, { items: items.map(safeNews), total, page, limit });
 });
 
 const adminGet = asyncHandler(async (req, res) => {
   const item = await News.findById(req.params.id).populate('author', 'fullName');
   if (!item) throw new ApiError(404, 'Không tìm thấy tin.');
-  ok(res, item);
+  ok(res, safeNews(item));
 });
 
 const create = asyncHandler(async (req, res) => {
@@ -60,7 +63,7 @@ const create = asyncHandler(async (req, res) => {
     sourceName,
     sourceUrl,
     sourcePublishedAt,
-    content,
+    content: sanitizeHtml(content),
     thumbnail,
     category,
     tags,
@@ -73,13 +76,14 @@ const create = asyncHandler(async (req, res) => {
   });
 
   await logAction(req, { action: 'create', module: 'news', targetId: item._id, description: `Tạo tin "${title}"` });
-  ok(res, item, 'Tạo tin thành công.', 201);
+  ok(res, safeNews(item), 'Tạo tin thành công.', 201);
 });
 
 const update = asyncHandler(async (req, res) => {
   const item = await News.findById(req.params.id);
   if (!item) throw new ApiError(404, 'Không tìm thấy tin.');
 
+  const previousTitle = item.title;
   const fields = [
     'title',
     'summary',
@@ -98,11 +102,15 @@ const update = asyncHandler(async (req, res) => {
     'galleryImages',
   ];
   fields.forEach((f) => {
-    if (req.body[f] !== undefined) item[f] = req.body[f];
+    if (req.body[f] !== undefined) item[f] = f === 'content' ? sanitizeHtml(req.body[f]) : req.body[f];
   });
 
-  if (req.body.title && req.body.title !== item.title) {
-    item.slug = await uniqueSlug(News, req.body.title, item._id);
+  if (req.body.title && req.body.title !== previousTitle) {
+    const nextSlug = await uniqueSlug(News, req.body.title, item._id);
+    if (nextSlug !== item.slug) {
+      item.previousSlugs = [...new Set([...(item.previousSlugs || []), item.slug])].filter(s => s !== nextSlug);
+      item.slug = nextSlug;
+    }
   }
 
   if (req.body.status === 'published' && !item.publishedAt) {
@@ -112,7 +120,7 @@ const update = asyncHandler(async (req, res) => {
   await item.save();
 
   await logAction(req, { action: 'update', module: 'news', targetId: item._id, description: `Cập nhật tin "${item.title}"` });
-  ok(res, item, 'Cập nhật thành công.');
+  ok(res, safeNews(item), 'Cập nhật thành công.');
 });
 
 const remove = asyncHandler(async (req, res) => {
@@ -127,10 +135,11 @@ const remove = asyncHandler(async (req, res) => {
 
 // GET /api/public/news
 const publicList = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 8, category = '', search = '' } = req.query;
+  const { page, limit } = pagination(req.query, 8);
+  const { category = '', search = '' } = req.query;
   const query = { status: 'published' };
   if (category) query.category = category;
-  if (search) query.$text = { $search: search };
+  if (search) query.$text = { $search: textQuery(search) };
 
   const [items, total] = await Promise.all([
     News.find(query)
@@ -141,7 +150,7 @@ const publicList = asyncHandler(async (req, res) => {
     News.countDocuments(query),
   ]);
 
-  paginated(res, { items, total, page: Number(page), limit: Number(limit) });
+  paginated(res, { items: items.map(safeNews), total, page, limit });
 });
 
 // GET /api/public/news/stats/summary
@@ -159,19 +168,19 @@ const publicHighlights = asyncHandler(async (req, res) => {
     News.find({ status: 'published', isFeatured: true }).select('-content').sort({ publishedAt: -1 }).limit(6),
     News.aggregate([
       { $match: { status: 'published' } },
-      { $sort: { publishedAt: -1 } },
-      { $group: { _id: '$category', items: { $push: '$$ROOT' } } },
-      { $project: { category: '$_id', items: { $slice: ['$items', 4] } } },
+      { $project: { content: 0, previousSlugs: 0 } },
+      { $group: { _id: '$category', items: { $topN: { n: 4, sortBy: { publishedAt: -1, _id: -1 }, output: '$$ROOT' } } } },
+      { $project: { category: '$_id', items: 1 } },
     ]),
   ]);
 
-  ok(res, { pinned, featured, byCategory: latestByCategory });
+  ok(res, { pinned, featured, byCategory: latestByCategory.map(group => ({ ...group, items: group.items.map(safeNews) })) });
 });
 
 // GET /api/public/news/:slug
 const publicGetBySlug = asyncHandler(async (req, res) => {
   const item = await News.findOneAndUpdate(
-    { slug: req.params.slug, status: 'published' },
+    { $or: [{ slug: req.params.slug }, { previousSlugs: req.params.slug }], status: 'published' },
     { $inc: { views: 1 } },
     { new: true }
   ).populate('author', 'fullName');
@@ -186,7 +195,7 @@ const publicGetBySlug = asyncHandler(async (req, res) => {
     .sort({ publishedAt: -1 })
     .limit(4);
 
-  ok(res, { item, related });
+  ok(res, { item: safeNews(item), related: related.map(safeNews) });
 });
 
 module.exports = {

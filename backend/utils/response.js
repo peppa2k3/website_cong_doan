@@ -23,7 +23,7 @@ async function uniqueSlug(Model, text, excludeId = null) {
   let slug = base;
   let counter = 1;
   // eslint-disable-next-line no-await-in-loop
-  while (await Model.exists({ slug, ...(excludeId ? { _id: { $ne: excludeId } } : {}) })) {
+  while (await Model.exists({ ...(Model.schema.path('previousSlugs') ? { $or: [{ slug }, { previousSlugs: slug }] } : { slug }), ...(excludeId ? { _id: { $ne: excludeId } } : {}) })) {
     slug = `${base}-${counter}`;
     counter += 1;
   }

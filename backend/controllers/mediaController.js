@@ -1,3 +1,4 @@
+const { pagination } = require('../utils/validation');
 const asyncHandler = require('../middleware/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const { ok, paginated } = require('../utils/response');
@@ -5,7 +6,8 @@ const { logAction } = require('../middleware/auditLogger');
 const Media = require('../models/Media');
 
 const adminList = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 24, album = '', type = '' } = req.query;
+  const { page, limit } = pagination(req.query, 24);
+  const { album = '', type = '' } = req.query;
   const query = {};
   if (album) query.album = album;
   if (type) query.type = type;
@@ -21,7 +23,8 @@ const adminList = asyncHandler(async (req, res) => {
 });
 
 const publicList = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 24, album = '', type = '' } = req.query;
+  const { page, limit } = pagination(req.query, 24);
+  const { album = '', type = '' } = req.query;
   const query = {};
   if (album) query.album = album;
   if (type) query.type = type;

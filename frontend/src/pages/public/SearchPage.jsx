@@ -10,11 +10,14 @@ export default function SearchPage() {
   const q = params.get('q') || '';
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     if (!q) { setData({ news: [], documents: [], faqs: [] }); setLoading(false); return; }
-    setLoading(true);
-    api.get('/public/search', { params: { q } }).then((res) => setData(res.data.data)).finally(() => setLoading(false));
+    const c = new AbortController();
+    setLoading(true); setError(false); setData(null);
+    api.get('/public/search', { params: { q }, signal: c.signal }).then(res => { if (!c.signal.aborted) setData(res.data.data); }).catch(() => { if (!c.signal.aborted) setError(true); }).finally(() => { if (!c.signal.aborted) setLoading(false); });
+    return () => c.abort();
   }, [q]);
 
   const totalResults = data ? data.news.length + data.documents.length + data.faqs.length : 0;
@@ -23,7 +26,7 @@ export default function SearchPage() {
     <div className="container-page py-10">
       <h1 className="font-display text-2xl font-bold text-ink-800">Kết quả tìm kiếm cho “{q}”</h1>
 
-      {loading ? <LoadingSpinner /> : totalResults === 0 ? <EmptyState title="Không tìm thấy kết quả phù hợp" /> : (
+      {loading ? <LoadingSpinner /> : error ? <p role="alert">Không thể tìm kiếm. Vui lòng thử lại.</p> : totalResults === 0 ? <EmptyState title="Không tìm thấy kết quả phù hợp" /> : (
         <div className="mt-8 space-y-10">
           {data.news.length > 0 && (
             <div>

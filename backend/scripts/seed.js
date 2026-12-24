@@ -30,11 +30,13 @@ async function seedSuperAdmin(roleMap) {
     return existing;
   }
 
+  const seedPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!require('../utils/validation').validPassword(seedPassword) || seedPassword.length < 12) throw new Error('SEED_ADMIN_PASSWORD cần mật khẩu mạnh tối thiểu 12 ký tự.');
   const user = await User.create({
     fullName: process.env.SEED_ADMIN_NAME || 'Quản trị hệ thống',
     username,
     email: process.env.SEED_ADMIN_EMAIL || 'superadmin@congdoan.local',
-    password: process.env.SEED_ADMIN_PASSWORD || 'DoiMatKhauNgay!123',
+    password: seedPassword,
     role: roleMap.superadmin._id,
   });
   console.log(`[Seed] Đã tạo tài khoản superadmin: ${username} / (mật khẩu trong .env) — HÃY ĐỔI MẬT KHẨU SAU KHI ĐĂNG NHẬP LẦN ĐẦU.`);

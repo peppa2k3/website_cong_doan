@@ -8,7 +8,7 @@ import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { PERMISSIONS } from '../../utils/permissions';
 
-const POSITIONS = { home_slider: 'Slider trang chủ' };
+const POSITIONS = { home_slider: 'Slider trang chủ', home_side: 'Banner phụ (dữ liệu cũ)', popup: 'Popup (dữ liệu cũ)' };
 const EMPTY_FORM = { title: '', linkUrl: '', position: 'home_slider', order: 0, isActive: true };
 
 export default function BannerAdminPage() {
@@ -193,7 +193,7 @@ export default function BannerAdminPage() {
                 value={form.position}
                 onChange={(e) => setForm({ ...form, position: e.target.value })}
               >
-                {Object.entries(POSITIONS).map(([k, l]) => (
+                {Object.entries(POSITIONS).filter(([k]) => k === 'home_slider' || k === form.position).map(([k, l]) => (
                   <option key={k} value={k}>
                     {l}
                   </option>

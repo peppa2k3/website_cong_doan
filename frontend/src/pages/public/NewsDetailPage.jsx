@@ -15,15 +15,29 @@ export default function NewsDetailPage() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
-    setError(false);
-    api
-      .get(`/public/news/${slug}`)
-      .then((res) => setData(res.data.data))
-      .catch(() => setError(true))
-      .finally(() => setLoading(false));
+    const controller = new AbortController();
+    setLoading(true); setError(false); setData(null);
+    api.get(`/public/news/${encodeURIComponent(slug)}`, { signal: controller.signal })
+      .then((res) => { if (!controller.signal.aborted) setData(res.data.data); })
+      .catch(() => { if (!controller.signal.aborted) setError(true); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     window.scrollTo(0, 0);
+    return () => controller.abort();
   }, [slug]);
+  useEffect(() => {
+    if (!data?.item) return;
+    const { item } = data;
+    const previousTitle = document.title;
+    const meta = document.querySelector('meta[name="description"]');
+    const previous = meta?.content;
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = new URL('/tin-tuc/' + encodeURIComponent(item.slug), window.location.origin).href;
+    document.head.appendChild(canonical);
+    document.title = item.title + ' | Cổng thông tin Công đoàn';
+    if (meta) meta.content = item.summary || item.title;
+    return () => { document.title = previousTitle; if (meta) meta.content = previous; canonical.remove(); };
+  }, [data]);
 
   if (loading)
     return (
@@ -66,14 +80,13 @@ export default function NewsDetailPage() {
 
         <NewsArticleBody item={item} />
 
-        {/* {item.galleryImages?.length > 0 && (
-          <div
-            key={i}
-            className="flex items-center justify-center overflow-hidden rounded-md bg-gray-100"
-          >
-            <img src={img} alt="" className="h-auto max-h-64 w-auto max-w-full object-contain" />
+        {item.galleryImages?.length > 0 && (
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {item.galleryImages.map((img, i) => (
+              <img key={i} src={img} alt={item.title + ' - ảnh ' + (i + 1)} loading="lazy" className="w-full rounded-md object-contain" />
+            ))}
           </div>
-        )} */}
+        )}
       </div>
 
       {related?.length > 0 && (

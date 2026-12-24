@@ -1,3 +1,4 @@
+const { pagination, escapeRegex, validPassword } = require('../utils/validation');
 const asyncHandler = require('../middleware/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const { ok, paginated } = require('../utils/response');
@@ -7,13 +8,14 @@ const Role = require('../models/Role');
 
 // GET /api/users
 const listUsers = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 20, search = '', role = '' } = req.query;
+  const { page, limit } = pagination(req.query, 20);
+  const { search = '', role = '' } = req.query;
   const query = {};
   if (search) {
     query.$or = [
-      { fullName: { $regex: search, $options: 'i' } },
-      { username: { $regex: search, $options: 'i' } },
-      { email: { $regex: search, $options: 'i' } },
+      { fullName: { $regex: escapeRegex(search), $options: 'i' } },
+      { username: { $regex: escapeRegex(search), $options: 'i' } },
+      { email: { $regex: escapeRegex(search), $options: 'i' } },
     ];
   }
   if (role) query.role = role;
@@ -40,7 +42,7 @@ const getUser = asyncHandler(async (req, res) => {
 // POST /api/users
 const createUser = asyncHandler(async (req, res) => {
   const { fullName, username, email, password, phone, department, position, role } = req.body;
-  if (!fullName || !username || !email || !password || !role) {
+  if (typeof fullName !== 'string' || !fullName.trim() || typeof username !== 'string' || !username.trim() || typeof email !== 'string' || !email.includes('@') || !validPassword(password) || !role) {
     throw new ApiError(400, 'Vui lòng nhập đầy đủ thông tin bắt buộc.');
   }
 
@@ -71,16 +73,24 @@ const createUser = asyncHandler(async (req, res) => {
 // PUT /api/users/:id
 const updateUser = asyncHandler(async (req, res) => {
   const { fullName, phone, department, position, role, isActive } = req.body;
-  const user = await User.findById(req.params.id);
+  const user = await User.findById(req.params.id).select('+sessionId +refreshTokenHash');
   if (!user) throw new ApiError(404, 'Không tìm thấy người dùng.');
 
-  if (isActive === false && String(user._id) === String(req.user._id)) {
-    throw new ApiError(400, 'Không thể tự khoá tài khoản đang đăng nhập.');
+  if (isActive !== undefined && typeof isActive !== 'boolean') {
+    throw new ApiError(400, 'Trạng thái tài khoản không hợp lệ.');
+  }
+  const currentRole = await Role.findById(user.role);
+  // System administrators cannot be disabled, demoted or removed through normal
+  // CRUD. This conservative rule also prevents simultaneous cross-demotion.
+  if (currentRole?.key === 'superadmin' &&
+      (isActive === false || (role !== undefined && String(role) !== String(user.role)))) {
+    throw new ApiError(409, 'Không thể khoá hoặc hạ quyền quản trị hệ thống.');
   }
 
-  if (role) {
+  if (role !== undefined) {
     const roleDoc = await Role.findById(role);
     if (!roleDoc) throw new ApiError(400, 'Vai trò không hợp lệ.');
+    if (String(user.role) !== String(role)) { user.sessionId = undefined; user.refreshTokenHash = undefined; }
     user.role = role;
   }
 
@@ -88,7 +98,10 @@ const updateUser = asyncHandler(async (req, res) => {
   if (phone !== undefined) user.phone = phone;
   if (department !== undefined) user.department = department;
   if (position !== undefined) user.position = position;
-  if (isActive !== undefined) user.isActive = isActive;
+  if (isActive !== undefined) {
+    if (user.isActive !== isActive) { user.sessionId = undefined; user.refreshTokenHash = undefined; }
+    user.isActive = isActive;
+  }
 
   await user.save();
 
@@ -105,10 +118,10 @@ const updateUser = asyncHandler(async (req, res) => {
 // PUT /api/users/:id/reset-password
 const resetPassword = asyncHandler(async (req, res) => {
   const { newPassword } = req.body;
-  if (!newPassword || newPassword.length < 8) {
+  if (!validPassword(newPassword)) {
     throw new ApiError(400, 'Mật khẩu mới phải có ít nhất 8 ký tự.');
   }
-  const user = await User.findById(req.params.id);
+  const user = await User.findById(req.params.id).select('+sessionId +refreshTokenHash');
   if (!user) throw new ApiError(404, 'Không tìm thấy người dùng.');
 
   user.password = newPassword;
@@ -127,14 +140,16 @@ const resetPassword = asyncHandler(async (req, res) => {
 
 // DELETE /api/users/:id
 const deleteUser = asyncHandler(async (req, res) => {
-  const user = await User.findById(req.params.id);
+  const user = await User.findById(req.params.id).select('+sessionId +refreshTokenHash');
   if (!user) throw new ApiError(404, 'Không tìm thấy người dùng.');
 
-  if (String(user._id) === String(req.user._id)) {
-    throw new ApiError(400, 'Không thể tự xoá tài khoản đang đăng nhập.');
+  const targetRole = await Role.findById(user.role);
+  if (targetRole?.key === 'superadmin' || String(user._id) === String(req.user._id)) {
+    throw new ApiError(400, 'Không thể xoá tài khoản quản trị hệ thống hoặc tài khoản đang đăng nhập.');
   }
 
-  await user.deleteOne();
+  const deleted = await User.deleteOne({ _id: user._id, role: user.role, __v: user.__v });
+  if (!deleted.deletedCount) throw new ApiError(409, 'Dữ liệu đã thay đổi; vui lòng thử lại.');
 
   await logAction(req, {
     action: 'delete',

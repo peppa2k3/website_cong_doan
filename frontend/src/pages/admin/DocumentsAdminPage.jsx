@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Pencil, Trash2, FileText as FileIcon, Download } from 'lucide-react';
+import { downloadPrivate } from '../../services/download';
 import api from '../../services/api';
 import DataTable from '../../components/admin/DataTable';
 import AdminToolbar from '../../components/admin/AdminToolbar';
@@ -139,9 +140,9 @@ export default function DocumentsAdminPage() {
           { key: 'downloadCount', header: 'Lượt tải' },
           {
             key: 'file', header: 'File', render: (r) => (
-              <a href={r.fileUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-union-600 hover:underline">
+              <button type="button" onClick={() => downloadPrivate(r.fileUrl, r.fileName).catch(() => toast.error("Không tải được tệp."))} className="inline-flex items-center gap-1 text-xs font-medium text-union-600 hover:underline">
                 <Download className="h-3.5 w-3.5" /> Tải xuống
-              </a>
+              </button>
             ),
           },
         ]}

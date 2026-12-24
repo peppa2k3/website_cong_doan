@@ -5,7 +5,7 @@ import { FEEDBACK_TYPES, FEEDBACK_STATUS } from '../../utils/constants';
 import { formatDateTime } from '../../utils/format';
 
 export default function TrackStatusPage() {
-  const [form, setForm] = useState({ trackingCode: '' });
+  const [form, setForm] = useState({ trackingCode: '', lookupPin: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
@@ -18,6 +18,7 @@ export default function TrackStatusPage() {
     try {
       const { data } = await api.post('/public/feedback/track', {
         trackingCode: form.trackingCode.trim(),
+        lookupPin: form.lookupPin,
       });
       setResult(data.data);
     } catch (err) {
@@ -29,13 +30,17 @@ export default function TrackStatusPage() {
     <div className="container-page py-12">
       <div className="mx-auto max-w-lg text-center">
         <h1 className="font-display text-3xl font-extrabold text-ink-800">Tra cứu trạng thái xử lý</h1>
-        <p className="mt-2 text-ink-500">Nhập mã tra cứu đã nhận khi gửi góp ý/phản ánh.</p>
+        <p className="mt-2 text-ink-500">Nhập mã tra cứu và PIN đã chọn khi gửi góp ý/phản ánh. Hồ sơ cũ chưa có PIN dùng mã nhân viên đã gửi.</p>
       </div>
 
       <form onSubmit={submit} className="card mx-auto mt-8 max-w-lg p-6">
         <div className="mb-4">
           <label className="label">Mã tra cứu</label>
           <input required className="input font-mono uppercase" placeholder="VD: PA-7K3F9D" value={form.trackingCode} onChange={(e) => setForm({ ...form, trackingCode: e.target.value })} />
+        </div>
+        <div className="mb-4">
+          <label htmlFor="track-pin" className="label">PIN hoặc mã nhân viên (hồ sơ cũ)</label>
+          <input id="track-pin" required type="password" autoComplete="off" maxLength={128} className="input" value={form.lookupPin} onChange={e => setForm({...form, lookupPin: e.target.value})} />
         </div>
         {error && <div className="mb-4 rounded-md border border-union-200 bg-union-50 px-3 py-2.5 text-sm text-union-700">{error}</div>}
         <button disabled={loading} className="btn-primary w-full !py-3"><Search className="h-4 w-4" /> {loading ? 'Đang tra cứu...' : 'Tra cứu'}</button>

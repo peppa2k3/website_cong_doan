@@ -7,8 +7,17 @@ const Faq = require('../models/Faq');
 const User = require('../models/User');
 const Media = require('../models/Media');
 const AuditLog = require('../models/AuditLog');
+const { PERMISSIONS } = require('../config/permissions');
 
 const stats = asyncHandler(async (req, res) => {
+  const has = (...permissions) => permissions.some(p => req.userPermissions.includes(p));
+  const canFeedback = has(PERMISSIONS.FEEDBACK_VIEW, PERMISSIONS.FEEDBACK_MANAGE);
+  const canAudit = has(PERMISSIONS.AUDITLOG_VIEW);
+  const canUsers = req.user.role?.key === 'superadmin' && has(PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE);
+  const canNews = has(PERMISSIONS.NEWS_VIEW, PERMISSIONS.NEWS_MANAGE);
+  const canDocs = has(PERMISSIONS.DOCUMENT_VIEW, PERMISSIONS.DOCUMENT_MANAGE);
+  const canFaq = has(PERMISSIONS.FAQ_MANAGE);
+  const canMedia = has(PERMISSIONS.MEDIA_MANAGE);
   const [
     newsPublished,
     newsDraft,
@@ -23,15 +32,15 @@ const stats = asyncHandler(async (req, res) => {
     newsViewsAgg,
   ] = await Promise.all([
     News.countDocuments({ status: 'published' }),
-    News.countDocuments({ status: 'draft' }),
-    Document.countDocuments(),
-    Feedback.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
-    Feedback.aggregate([{ $group: { _id: '$type', count: { $sum: 1 } } }]),
-    Faq.countDocuments({ status: 'cho_duyet' }),
-    User.countDocuments(),
-    Media.countDocuments(),
-    Feedback.find().sort({ createdAt: -1 }).limit(6).select('type title status trackingCode createdAt'),
-    AuditLog.find().sort({ createdAt: -1 }).limit(10),
+    canNews ? News.countDocuments({ status: 'draft' }) : null,
+    canDocs ? Document.countDocuments() : null,
+    canFeedback ? Feedback.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]) : [],
+    canFeedback ? Feedback.aggregate([{ $group: { _id: '$type', count: { $sum: 1 } } }]) : [],
+    canFaq ? Faq.countDocuments({ status: 'cho_duyet' }) : null,
+    canUsers ? User.countDocuments() : null,
+    canMedia ? Media.countDocuments() : null,
+    canFeedback ? Feedback.find().sort({ createdAt: -1 }).limit(6).select('type title status createdAt') : [],
+    canAudit ? AuditLog.find().sort({ createdAt: -1 }).limit(10).select('userName description action module createdAt') : [],
     News.aggregate([{ $group: { _id: null, totalViews: { $sum: '$views' } } }]),
   ]);
 
@@ -48,13 +57,13 @@ const stats = asyncHandler(async (req, res) => {
   ok(res, {
     news: { published: newsPublished, draft: newsDraft },
     documentCount,
-    feedback: { byStatus: feedbackStatusMap, byType: feedbackTypeMap, total: Object.values(feedbackStatusMap).reduce((a, b) => a + b, 0) },
+    feedback: canFeedback ? { byStatus: feedbackStatusMap, byType: feedbackTypeMap, total: Object.values(feedbackStatusMap).reduce((a, b) => a + b, 0) } : null,
     faqPending,
     userCount,
     mediaCount,
     totalNewsViews: newsViewsAgg[0]?.totalViews || 0,
-    recentFeedback,
-    recentLogs,
+    recentFeedback: canFeedback ? recentFeedback : null,
+    recentLogs: canAudit ? recentLogs : null,
   });
 });
 

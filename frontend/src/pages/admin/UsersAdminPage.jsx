@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Pencil, Trash2, KeyRound, ShieldCheck, ShieldOff } from 'lucide-react';
-import api from '../../services/api';
+import api, { setAccessToken } from '../../services/api';
 import DataTable from '../../components/admin/DataTable';
 import AdminToolbar from '../../components/admin/AdminToolbar';
 import { Modal, ConfirmDialog } from '../../components/common/Modal';
@@ -73,7 +73,7 @@ export default function UsersAdminPage() {
   };
 
   const toggleActive = async (row) => {
-    if (row.isActive && String(row._id) === String(currentUser?._id)) {
+    if (row.isActive && (row.role?.key === 'superadmin' || String(row._id) === String(currentUser?._id))) {
       toast.error('Không thể tự khoá tài khoản đang đăng nhập.');
       return;
     }
@@ -88,6 +88,10 @@ export default function UsersAdminPage() {
     e.preventDefault();
     try {
       await api.put(`/users/${resetTarget._id}/reset-password`, { newPassword });
+      if (String(resetTarget._id) === String(currentUser?._id)) {
+        setAccessToken(null);
+        window.dispatchEvent(new CustomEvent('auth:logout'));
+      }
       toast.success('Đặt lại mật khẩu thành công.');
       setResetTarget(null);
       setNewPassword('');
@@ -129,14 +133,14 @@ export default function UsersAdminPage() {
         ]}
         actions={canManage ? (row) => (
           <>
-            {String(row._id) !== String(currentUser?._id) && (
+            {row.role?.key !== 'superadmin' && String(row._id) !== String(currentUser?._id) && (
               <button onClick={() => toggleActive(row)} className="btn-ghost !p-2" title={row.isActive ? 'Khoá tài khoản' : 'Mở khoá'}>
                 {row.isActive ? <ShieldOff className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
               </button>
             )}
             <button onClick={() => setResetTarget(row)} className="btn-ghost !p-2" title="Đặt lại mật khẩu"><KeyRound className="h-4 w-4" /></button>
             <button onClick={() => openEdit(row)} className="btn-ghost !p-2" title="Sửa"><Pencil className="h-4 w-4" /></button>
-            {String(row._id) !== String(currentUser?._id) && (
+            {row.role?.key !== 'superadmin' && String(row._id) !== String(currentUser?._id) && (
               <button onClick={() => setDeleteTarget(row)} className="btn-ghost !p-2 text-union-600" title="Xoá"><Trash2 className="h-4 w-4" /></button>
             )}
           </>
@@ -154,7 +158,7 @@ export default function UsersAdminPage() {
             </div>
             <div>
               <label className="label">Vai trò</label>
-              <select className="select" required value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
+              <select className="select" disabled={!!editingId && rows.find(row => row._id === editingId)?.role?.key === 'superadmin'} required value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
                 {roles.map((r) => <option key={r._id} value={r._id}>{r.name}</option>)}
               </select>
             </div>

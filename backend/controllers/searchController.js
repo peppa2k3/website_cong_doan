@@ -6,7 +6,7 @@ const Faq = require('../models/Faq');
 
 // GET /api/public/search?q=...
 const search = asyncHandler(async (req, res) => {
-  const { q = '' } = req.query;
+  const q = require('../utils/validation').textQuery(req.query.q ?? '');
   if (!q || q.trim().length < 2) {
     return ok(res, { news: [], documents: [], faqs: [] }, 'Vui lòng nhập ít nhất 2 ký tự.');
   }
@@ -23,7 +23,7 @@ const search = asyncHandler(async (req, res) => {
       .limit(5),
   ]);
 
-  ok(res, { news, documents, faqs });
+  ok(res, { news, documents: documents.map(d => require('../utils/privateFiles').documentView(d, true)), faqs });
 });
 
 module.exports = { search };

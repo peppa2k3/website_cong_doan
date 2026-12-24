@@ -1,3 +1,4 @@
+const { pagination, textQuery } = require('../utils/validation');
 const asyncHandler = require('../middleware/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const { ok, paginated } = require('../utils/response');
@@ -8,9 +9,10 @@ const Faq = require('../models/Faq');
 
 // GET /api/public/faqs - danh sách câu hỏi đã được trả lời & công khai
 const publicList = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 20, search = '', category = '' } = req.query;
+  const { page, limit } = pagination(req.query, 20);
+  const { search = '', category = '' } = req.query;
   const query = { isPublished: true, status: 'da_tra_loi' };
-  if (search) query.$text = { $search: search };
+  if (search) query.$text = { $search: textQuery(search) };
   if (category) query.category = category;
 
   const [items, total] = await Promise.all([
@@ -36,10 +38,11 @@ const submit = asyncHandler(async (req, res) => {
 // ---------- ADMIN ----------
 
 const adminList = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 20, status = '', search = '' } = req.query;
+  const { page, limit } = pagination(req.query, 20);
+  const { status = '', search = '' } = req.query;
   const query = {};
   if (status) query.status = status;
-  if (search) query.$text = { $search: search };
+  if (search) query.$text = { $search: textQuery(search) };
 
   const [items, total] = await Promise.all([
     Faq.find(query)

@@ -28,28 +28,31 @@ function StatCard({ icon: Icon, label, value, accent = 'union' }) {
 export default function DashboardPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    api.get('/dashboard/stats').then((res) => setData(res.data.data)).finally(() => setLoading(false));
+    const c = new AbortController();
+    api.get('/dashboard/stats', {signal: c.signal}).then((res) => setData(res.data.data)).catch(() => { if (!c.signal.aborted) setError(true); }).finally(() => { if (!c.signal.aborted) setLoading(false); });
+    return () => c.abort();
   }, []);
 
   if (loading) return <LoadingSpinner />;
-  if (!data) return null;
+  if (error || !data) return <p role="alert">Không thể tải thống kê. Vui lòng tải lại trang.</p>;
 
   return (
     <div>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
         <StatCard icon={Newspaper} label="Tin đã đăng" value={data.news.published} />
-        <StatCard icon={FileText} label="Văn bản" value={data.documentCount} accent="brass" />
-        <StatCard icon={MessageSquareWarning} label="Góp ý/Phản ánh" value={data.feedback.total} />
+        {data.documentCount != null && <StatCard icon={FileText} label="Văn bản" value={data.documentCount} accent="brass" />}
+        {data.feedback && <StatCard icon={MessageSquareWarning} label="Góp ý/Phản ánh" value={data.feedback.total} />}
         <StatCard icon={Eye} label="Lượt xem tin tức" value={data.totalNewsViews} accent="brass" />
-        <StatCard icon={Images} label="Ảnh/Video" value={data.mediaCount} />
-        <StatCard icon={Users2} label="Tài khoản quản trị" value={data.userCount} accent="brass" />
-        <StatCard icon={MessageSquareWarning} label="Câu hỏi chờ trả lời" value={data.faqPending} />
-        <StatCard icon={Newspaper} label="Tin nháp chưa đăng" value={data.news.draft} accent="brass" />
+        {data.mediaCount != null && <StatCard icon={Images} label="Ảnh/Video" value={data.mediaCount} />}
+        {data.userCount != null && <StatCard icon={Users2} label="Tài khoản quản trị" value={data.userCount} accent="brass" />}
+        {data.faqPending != null && <StatCard icon={MessageSquareWarning} label="Câu hỏi chờ trả lời" value={data.faqPending} />}
+        {data.news.draft != null && <StatCard icon={Newspaper} label="Tin nháp chưa đăng" value={data.news.draft} accent="brass" />}
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
+      {data.feedback && <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 xl:grid-cols-3">
         <div className="card min-w-0 p-4 sm:p-5 xl:col-span-2">
           <h3 className="font-display font-semibold text-ink-800">Trạng thái xử lý Góp ý / Phản ánh</h3>
           <div className="mt-4 space-y-3">
@@ -88,7 +91,7 @@ export default function DashboardPage() {
             {data.recentFeedback.map((f) => (
               <Link key={f._id} to="/admin/feedback" className="block rounded-md border border-line p-3 hover:border-union-300">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="break-all font-mono text-xs text-ink-400">{f.trackingCode}</span>
+                  <span className="text-xs text-ink-400">{formatDateTime(f.createdAt)}</span>
                   <span className={`badge ${FEEDBACK_STATUS[f.status]?.color}`}>{FEEDBACK_STATUS[f.status]?.label}</span>
                 </div>
                 <p className="mt-1.5 truncate text-sm font-medium text-ink-700">{f.title}</p>
@@ -97,9 +100,9 @@ export default function DashboardPage() {
             {data.recentFeedback.length === 0 && <p className="text-sm text-ink-400">Chưa có phản ánh nào.</p>}
           </div>
         </div>
-      </div>
+      </div>}
 
-      <div className="card mt-4 p-4 sm:mt-6 sm:p-5">
+      {data.recentLogs && <div className="card mt-4 p-4 sm:mt-6 sm:p-5">
         <h3 className="font-display font-semibold text-ink-800">Nhật ký hoạt động gần đây</h3>
         <div className="mt-3 divide-y divide-line">
           {data.recentLogs.map((log) => (
@@ -116,7 +119,7 @@ export default function DashboardPage() {
           ))}
           {data.recentLogs.length === 0 && <p className="py-3 text-sm text-ink-400">Chưa có hoạt động nào.</p>}
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

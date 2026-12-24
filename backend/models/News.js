@@ -1,12 +1,14 @@
 const mongoose = require('mongoose');
+const { sanitizeHtml } = require('../utils/sanitizeHtml');
 const { webUrl } = require('../utils/newsLink');
 
 const newsSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, index: true },
+    previousSlugs: { type: [String], default: [], index: true },
     summary: { type: String, default: '', maxlength: 500 },
-    content: { type: String, default: '', required() { return !this.sourceUrl && !this.facebookEmbed; } },
+    content: { type: String, set: sanitizeHtml, default: '', required() { return !this.sourceUrl && !this.facebookEmbed; } },
     facebookEmbed: { type: String, trim: true, maxlength: 8192 },
     sourceName: { type: String, trim: true },
     sourceUrl: { type: String, trim: true, validate: { validator: v => !v || !!webUrl(v), message: 'Liên kết nguồn không hợp lệ.' } },

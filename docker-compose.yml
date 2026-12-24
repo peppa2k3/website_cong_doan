@@ -1,15 +1,20 @@
 services:
   mongo:
-    image: mongo:6.0
+    image: mongo:7.0
     container_name: congdoan-mongo
     restart: unless-stopped
     command: ["--wiredTigerCacheSizeGB", "0.5"]
     environment:
-      # Bỏ trống để chạy không xác thực (chỉ phù hợp mạng nội bộ cô lập).
-      # Khuyến nghị production: đặt user/pass và cập nhật MONGO_URI trong backend/.env tương ứng.
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?Set MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD}
       MONGO_INITDB_DATABASE: congdoan_portal
+      MONGO_APP_USER: ${MONGO_APP_USER:?Set MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD}
+      MONGO_BACKUP_USER: ${MONGO_BACKUP_USER:?Set MONGO_BACKUP_USER}
+      MONGO_BACKUP_PASSWORD: ${MONGO_BACKUP_PASSWORD:?Set MONGO_BACKUP_PASSWORD}
     volumes:
       - mongo_data:/data/db
+      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/10-app-users.js:ro
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
       interval: 10s
@@ -24,14 +29,15 @@ services:
     env_file:
       - ./backend/.env
     environment:
-      MONGO_URI: mongodb://mongo:27017/congdoan_portal
+      TRUST_PROXY_HOPS: "1"
     depends_on:
       mongo:
         condition: service_healthy
     volumes:
       - backend_uploads:/app/uploads
-    ports:
-      - "5000:5000" # Có thể bỏ nếu chỉ truy cập qua frontend/reverse proxy
+      - backend_private_uploads:/app/private-uploads
+    expose:
+      - "5000"
     networks: [congdoan-net]
 
   frontend:
@@ -48,14 +54,18 @@ services:
 
   # Tự động sao lưu MongoDB mỗi ngày, giữ lại 14 bản gần nhất
   mongo-backup:
-    image: mongo:6.0
+    image: mongo:7.0
     container_name: congdoan-mongo-backup
     restart: unless-stopped
     depends_on:
       mongo:
         condition: service_healthy
+    environment:
+      MONGO_URI: ${MONGO_BACKUP_URI:?Set MONGO_BACKUP_URI}
     volumes:
       - ./backups:/backups
+      - backend_uploads:/source/public:ro
+      - backend_private_uploads:/source/private:ro
       - ./scripts/backup.sh:/backup.sh:ro
     entrypoint: ["sh", "/backup.sh"]
     networks: [congdoan-net]
@@ -67,3 +77,4 @@ networks:
 volumes:
   mongo_data:
   backend_uploads:
+  backend_private_uploads:

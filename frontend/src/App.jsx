@@ -74,6 +74,7 @@ export default function App() {
             path="/hoat-dong"
             element={
               <NewsListPage
+                fixedCategory="hoat_dong"
                 pageTitle="Hoạt động truyền thông"
                 pageSubtitle="Hình ảnh, bài viết về các hoạt động, sự kiện của Công đoàn."
               />

@@ -1,9 +1,11 @@
+const { pagination } = require('../utils/validation');
 const asyncHandler = require('../middleware/asyncHandler');
 const { paginated } = require('../utils/response');
 const AuditLog = require('../models/AuditLog');
 
 const list = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 30, module: moduleFilter = '', action = '' } = req.query;
+  const { page, limit } = pagination(req.query, 30);
+  const { module: moduleFilter = '', action = '' } = req.query;
   const query = {};
   if (moduleFilter) query.module = moduleFilter;
   if (action) query.action = action;

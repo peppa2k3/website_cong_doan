@@ -19,6 +19,6 @@ const auditLogRouter = express.Router();
 auditLogRouter.get('/', protect, authorize(PERMISSIONS.AUDITLOG_VIEW), auditLogCtrl.list);
 
 const uploadRouter = express.Router();
-uploadRouter.post('/image', protect, uploadImage.single('image'), uploadCtrl.uploadSingleImage);
+uploadRouter.post('/image', protect, authorize(PERMISSIONS.NEWS_MANAGE, PERMISSIONS.ORGANIZATION_MANAGE, PERMISSIONS.BANNER_MANAGE, PERMISSIONS.MEDIA_MANAGE), uploadImage.single('image'), uploadCtrl.uploadSingleImage);
 
 module.exports = { dashboardRouter, searchRouter, auditLogRouter, uploadRouter };

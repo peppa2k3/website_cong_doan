@@ -29,6 +29,7 @@ const EMPTY_FORM = {
   submitterEmployeeCode: '',
   submitterPhone: '',
   submitterDepartment: '',
+  lookupPin: '',
 };
 
 export default function ContactPage() {
@@ -298,6 +299,12 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  <div>
+                    <label className="label" htmlFor="lookup-pin">PIN tra cứu (6–12 chữ số) *</label>
+                    <input id="lookup-pin" type="password" inputMode="numeric" autoComplete="new-password" required pattern="[0-9]{6,12}" maxLength={12} className="input" value={form.lookupPin}
+                      onChange={e => setForm({ ...form, lookupPin: e.target.value })} />
+                    <p className="text-xs text-slate-500">Hãy nhớ PIN và giữ bí mật để tra cứu phản hồi sau này.</p>
+                  </div>
                   {/* Tệp đính kèm */}
                   <div>
                     <label className="mb-1.5 block text-xs font-bold text-slate-700">

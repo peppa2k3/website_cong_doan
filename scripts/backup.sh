@@ -1,29 +1,27 @@
 #!/bin/sh
-# Sao lưu MongoDB tự động mỗi ngày, giữ lại RETENTION_DAYS bản gần nhất.
-# Chạy liên tục bên trong container mongo-backup (xem docker-compose.yml).
-
-MONGO_URI="mongodb://mongo:27017/congdoan_portal"
-BACKUP_DIR="/backups"
+set -eu
+: "${MONGO_URI:?Configure the dedicated backup connection string}"
+BACKUP_DIR=/backups
 RETENTION_DAYS=14
-INTERVAL_SECONDS=86400 # 24 giờ
-
+INTERVAL_SECONDS=86400
+umask 077
 mkdir -p "$BACKUP_DIR"
 
-echo "[Backup] Dịch vụ sao lưu MongoDB đã khởi động. Thư mục lưu: $BACKUP_DIR"
-
 while true; do
-  TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
-  DEST="$BACKUP_DIR/congdoan_$TIMESTAMP"
-
-  echo "[Backup] Bắt đầu sao lưu lúc $TIMESTAMP..."
-  if mongodump --uri="$MONGO_URI" --out="$DEST" --gzip; then
-    echo "[Backup] Hoàn tất: $DEST"
+  STAMP=$(date -u +"%Y%m%d_%H%M%S")
+  DEST="$BACKUP_DIR/congdoan_$STAMP"
+  STAGING=$(mktemp -d "$BACKUP_DIR/.partial.XXXXXX")
+  # Copy both volumes, including legacy files. Online DB/file snapshots are
+  # not atomic; schedule quiesced backups for a consistent recovery point.
+  if mongodump --uri="$MONGO_URI" --db=congdoan_portal --archive="$STAGING/db.archive.gz" --gzip &&
+     tar -czf "$STAGING/uploads.tar.gz" -C /source public private &&
+     (cd "$STAGING" && sha256sum db.archive.gz uploads.tar.gz > SHA256SUMS) &&
+     mv "$STAGING" "$DEST"; then
+    echo "[Backup] Complete: $DEST"
+    find "$BACKUP_DIR" -maxdepth 1 -name 'congdoan_*' -type d -mtime "+$RETENTION_DAYS" -exec rm -rf {} \;
   else
-    echo "[Backup] LỖI: sao lưu thất bại lúc $TIMESTAMP"
+    echo "[Backup] FAILED: $STAMP" >&2
+    rm -rf "$STAGING"
   fi
-
-  # Xoá các bản sao lưu cũ hơn RETENTION_DAYS ngày
-  find "$BACKUP_DIR" -maxdepth 1 -name "congdoan_*" -type d -mtime "+$RETENTION_DAYS" -exec rm -rf {} \;
-
   sleep "$INTERVAL_SECONDS"
 done

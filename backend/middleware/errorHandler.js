@@ -34,8 +34,15 @@ function errorHandler(err, req, res, next) {
     message = 'Định dạng ID không hợp lệ.';
   }
 
-  if (statusCode === 500) {
+  if (err.name === 'VersionError' || err.name === 'DocumentNotFoundError') {
+    statusCode = 409;
+    message = 'Dữ liệu đã thay đổi; vui lòng tải lại và thử lại.';
+    details = null;
+  }
+  if (statusCode >= 500) {
     console.error('[ERROR]', err);
+    message = 'Đã xảy ra lỗi hệ thống.';
+    details = null;
   }
 
   res.status(statusCode).json({
