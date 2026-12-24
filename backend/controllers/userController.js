@@ -74,6 +74,10 @@ const updateUser = asyncHandler(async (req, res) => {
   const user = await User.findById(req.params.id);
   if (!user) throw new ApiError(404, 'Không tìm thấy người dùng.');
 
+  if (isActive === false && String(user._id) === String(req.user._id)) {
+    throw new ApiError(400, 'Không thể tự khoá tài khoản đang đăng nhập.');
+  }
+
   if (role) {
     const roleDoc = await Role.findById(role);
     if (!roleDoc) throw new ApiError(400, 'Vai trò không hợp lệ.');

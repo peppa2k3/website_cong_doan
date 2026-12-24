@@ -52,7 +52,12 @@ const DEFAULT_ROLES = [
     key: 'union_admin',
     name: 'Cán bộ Công đoàn',
     description: 'Quản lý toàn bộ nội dung, cơ cấu tổ chức, xử lý góp ý/phản ánh/tố cáo.',
-    permissions: ALL_PERMISSIONS.filter((p) => p !== PERMISSIONS.ROLE_MANAGE && p !== PERMISSIONS.SETTINGS_MANAGE),
+    permissions: ALL_PERMISSIONS.filter((p) => ![
+      PERMISSIONS.USER_VIEW,
+      PERMISSIONS.USER_MANAGE,
+      PERMISSIONS.ROLE_MANAGE,
+      PERMISSIONS.SETTINGS_MANAGE,
+    ].includes(p)),
     isSystem: true,
   },
   {

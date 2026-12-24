@@ -195,7 +195,7 @@ export default function App() {
           <Route
             path="users"
             element={
-              <ProtectedRoute permissions={[PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE]}>
+              <ProtectedRoute roles={['superadmin']}>
                 <AdminSuspense>
                   <UsersAdminPage />
                 </AdminSuspense>

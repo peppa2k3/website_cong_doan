@@ -73,6 +73,10 @@ export default function UsersAdminPage() {
   };
 
   const toggleActive = async (row) => {
+    if (row.isActive && String(row._id) === String(currentUser?._id)) {
+      toast.error('Không thể tự khoá tài khoản đang đăng nhập.');
+      return;
+    }
     try {
       await api.put(`/users/${row._id}`, { isActive: !row.isActive });
       toast.success(row.isActive ? 'Đã khoá tài khoản.' : 'Đã mở khoá tài khoản.');
@@ -91,6 +95,11 @@ export default function UsersAdminPage() {
   };
 
   const confirmDelete = async () => {
+    if (String(deleteTarget?._id) === String(currentUser?._id)) {
+      toast.error('Không thể tự xoá tài khoản đang đăng nhập.');
+      setDeleteTarget(null);
+      return;
+    }
     try {
       await api.delete(`/users/${deleteTarget._id}`);
       toast.success('Đã xoá tài khoản.');
@@ -120,9 +129,11 @@ export default function UsersAdminPage() {
         ]}
         actions={canManage ? (row) => (
           <>
-            <button onClick={() => toggleActive(row)} className="btn-ghost !p-2" title={row.isActive ? 'Khoá tài khoản' : 'Mở khoá'}>
-              {row.isActive ? <ShieldOff className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
-            </button>
+            {String(row._id) !== String(currentUser?._id) && (
+              <button onClick={() => toggleActive(row)} className="btn-ghost !p-2" title={row.isActive ? 'Khoá tài khoản' : 'Mở khoá'}>
+                {row.isActive ? <ShieldOff className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
+              </button>
+            )}
             <button onClick={() => setResetTarget(row)} className="btn-ghost !p-2" title="Đặt lại mật khẩu"><KeyRound className="h-4 w-4" /></button>
             <button onClick={() => openEdit(row)} className="btn-ghost !p-2" title="Sửa"><Pencil className="h-4 w-4" /></button>
             {String(row._id) !== String(currentUser?._id) && (

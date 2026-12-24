@@ -26,12 +26,12 @@ const ITEMS = [
   { to: '/admin/media', label: 'Thư viện ảnh/video', icon: Images, perm: PERMISSIONS.MEDIA_MANAGE },
   { to: '/admin/faqs', label: 'Hỏi đáp', icon: HelpCircle, perm: PERMISSIONS.FAQ_MANAGE },
   { to: '/admin/feedback', label: 'Góp ý / Phản ánh', icon: MessageSquareWarning, perm: [PERMISSIONS.FEEDBACK_VIEW, PERMISSIONS.FEEDBACK_MANAGE] },
-  { to: '/admin/users', label: 'Người dùng & Phân quyền', icon: Users2, perm: [PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE] },
+  { to: '/admin/users', label: 'Người dùng & Phân quyền', icon: Users2, perm: [PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE], role: 'superadmin' },
   { to: '/admin/audit-logs', label: 'Nhật ký hệ thống', icon: ScrollText, perm: PERMISSIONS.AUDITLOG_VIEW },
 ];
 
 export default function Sidebar({ onClose }) {
-  const { hasPermission } = useAuth();
+  const { hasPermission, user } = useAuth();
 
   return (
     <aside className="flex h-full min-h-0 flex-col border-r border-ink-700 bg-ink-800 text-ink-100">
@@ -50,7 +50,8 @@ export default function Sidebar({ onClose }) {
       <nav aria-label="Điều hướng quản trị" className="flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 py-3">
         {ITEMS.filter((item) => {
           const perms = Array.isArray(item.perm) ? item.perm : [item.perm];
-          return hasPermission(...perms);
+          const hasRequiredRole = !item.role || user?.role?.key === item.role;
+          return hasRequiredRole && hasPermission(...perms);
         }).map((item) => (
           <NavLink
             key={item.to}

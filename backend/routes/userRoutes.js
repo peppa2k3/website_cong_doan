@@ -1,12 +1,13 @@
 const express = require('express');
 const { protect } = require('../middleware/auth');
-const { authorize } = require('../middleware/rbac');
+const { authorize, authorizeRole } = require('../middleware/rbac');
 const { PERMISSIONS } = require('../config/permissions');
 const ctrl = require('../controllers/userController');
 
 const router = express.Router();
 
 router.use(protect);
+router.use(authorizeRole('superadmin'));
 
 router.get('/roles/all', authorize(PERMISSIONS.USER_VIEW, PERMISSIONS.USER_MANAGE), ctrl.listRoles);
 

@@ -127,7 +127,7 @@ export default function FaqPage() {
             WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
           }}
         />
-        <div className="container-page relative z-10 py-6">
+        <div className="container-page relative z-10 py-2 md:py-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Tư vấn &amp; Giải đáp trực tuyến</span>

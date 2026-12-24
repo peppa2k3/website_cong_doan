@@ -14,4 +14,12 @@ const authorize = (...requiredPermissions) => (req, res, next) => {
   next();
 };
 
-module.exports = { authorize };
+const authorizeRole = (...requiredRoleKeys) => (req, res, next) => {
+  const roleKey = req.user?.role?.key;
+  if (!requiredRoleKeys.includes(roleKey)) {
+    return next(new ApiError(403, 'Bạn không có quyền thực hiện thao tác này.'));
+  }
+  next();
+};
+
+module.exports = { authorize, authorizeRole };
