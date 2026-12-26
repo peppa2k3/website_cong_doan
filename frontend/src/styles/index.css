@@ -14,15 +14,34 @@ body:has(#admin-mobile-nav[open]) {
   color: theme('colors.slate.700');
 }
 
-.public-content :is(.text-ink-600, .text-ink-700, .text-ink-800, .text-slate-600, .text-slate-700, .text-slate-800, .label) {
+.public-content
+  :is(
+    .text-ink-600,
+    .text-ink-700,
+    .text-ink-800,
+    .text-slate-600,
+    .text-slate-700,
+    .text-slate-800,
+    .label
+  ) {
   color: theme('colors.slate.950');
 }
 
-.public-content :is(.card, .btn-outline, .border-line, .border-slate-100, .border-slate-200, .border-slate-200\/80, .border-sky-100, .border-sky-200\/80) {
+.public-content
+  :is(
+    .card,
+    .btn-outline,
+    .border-line,
+    .border-slate-100,
+    .border-slate-200,
+    .border-slate-200\/80,
+    .border-sky-100,
+    .border-sky-200\/80
+  ) {
   border-color: theme('colors.slate.400');
 }
 
-.public-content :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select) {
+.public-content :is(input:not([type='checkbox'], [type='radio'], [type='file']), textarea, select) {
   border-color: theme('colors.slate.500');
   color: theme('colors.slate.950');
 }
@@ -32,17 +51,21 @@ body:has(#admin-mobile-nav[open]) {
   opacity: 1;
 }
 
-.public-content :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select):focus {
+.public-content
+  :is(input:not([type='checkbox'], [type='radio'], [type='file']), textarea, select):focus {
   border-color: theme('colors.sky.700');
   @apply ring-2 ring-sky-700/30;
 }
 
 @layer base {
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     @apply font-display text-ink-800;
   }
   :focus-visible {
-    outline: 2px solid #B4232C;
+    outline: 2px solid #b4232c;
     outline-offset: 2px;
   }
 }
@@ -51,12 +74,12 @@ body:has(#admin-mobile-nav[open]) {
   .container-page {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
-  .title-medium{
-    @apply mt-2 font-display text-5xl font-extrabold text-white [text-shadow:_0_2px_4px_rgba(0,0,0,0.6)]
+  .title-medium {
+    @apply mt-2 font-display text-5xl font-extrabold text-white [text-shadow:_0_2px_4px_rgba(0,0,0,0.6)];
   }
   /* chữ của header */
-  .title-large{
-    @apply mt-2 font-display text-6xl font-extrabold text-white [text-shadow:_0_2px_4px_rgba(0,0,0,0.6)]
+  .title-large {
+    @apply mt-2 font-display text-6xl font-extrabold text-white [text-shadow:_0_2px_4px_rgba(0,0,0,0.6)];
   }
   .eyebrow {
     @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-union-500;
@@ -66,7 +89,7 @@ body:has(#admin-mobile-nav[open]) {
     @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-union-500 text-white hover:bg-union-600 shadow-sm;
+    @apply btn bg-union-500 text-white shadow-sm hover:bg-union-600;
   }
   .btn-secondary {
     @apply btn bg-ink-700 text-white hover:bg-ink-800;
@@ -103,43 +126,132 @@ body:has(#admin-mobile-nav[open]) {
   }
 }
 
-/* Ghi đè giao diện mặc định của react-quill để hợp với hệ thống thiết kế */
-.ql-toolbar.ql-snow {
-  @apply rounded-t-md border-line bg-ink-50;
+/* Shared typography for the editor, the two previews and published news. */
+.prose-doc {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  color: #334155;
 }
-.ql-container.ql-snow {
-  @apply rounded-b-md border-line font-body text-[15px];
-  min-height: 220px;
+.prose-doc :is(h1, h2, h3, h4, h5, h6) {
+  @apply mb-3 mt-6 font-display font-bold text-ink-800;
+  line-height: 1.35;
 }
-
-.prose-doc :where(h2, h3) {
-  @apply font-display font-bold text-ink-800 mt-6 mb-3;
+.prose-doc h1 {
+  font-size: 1.75em;
+}
+.prose-doc h2 {
+  font-size: 1.5em;
+}
+.prose-doc h3 {
+  font-size: 1.25em;
 }
 .prose-doc p {
-  @apply mb-4 leading-relaxed text-ink-700;
+  margin-bottom: 1em;
+}
+.prose-doc p:empty {
+  min-height: 1em;
 }
 .prose-doc a {
   @apply text-union-600 underline;
 }
-.prose-doc ul, .prose-doc ol {
-  @apply mb-4 ml-5 list-disc space-y-1;
+.prose-doc :is(ul, ol) {
+  @apply mb-4 ml-6 list-disc;
 }
-/* Keep pasted icon glyphs inline. Photo dimensions may come from old HTML. */
-.prose-doc img,
-.news-editor .ql-editor img {
+.prose-doc ol {
+  list-style: decimal;
+}
+.prose-doc li p,
+.prose-doc :is(td, th) p {
+  margin-bottom: 0;
+}
+.prose-doc blockquote {
+  @apply my-4 border-l-4 border-blue-500 bg-slate-50 px-4 py-3 italic;
+}
+.prose-doc blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose-doc pre {
+  white-space: pre-wrap;
+  background: #f1f5f9;
+  padding: 1em;
+}
+.prose-doc hr {
+  margin: 1.5em 0;
+}
+.prose-doc [data-indent='1'] {
+  padding-left: 5%;
+}
+.prose-doc [data-indent='2'] {
+  padding-left: 10%;
+}
+.prose-doc [data-indent='3'] {
+  padding-left: 15%;
+}
+.prose-doc [data-indent='4'] {
+  padding-left: 20%;
+}
+.prose-doc img {
   @apply mx-auto my-4 block h-auto max-w-full rounded-md object-contain;
   max-height: min(72vh, 760px);
 }
-.news-editor .ql-editor img {
-  cursor: pointer;
-}
-.news-editor .ql-editor {
-  max-height: 55vh;
-}
-:is(.prose-doc, .news-editor .ql-editor) img:is([src*="/emoji.php"], [width="16"], [width="20"], [width="24"], [width="32"]) {
+.prose-doc img:is([src*='/emoji.php'], [width='16'], [width='20'], [width='24'], [width='32']) {
   display: inline-block;
   width: 1em;
   height: 1em;
   margin: 0;
   vertical-align: -0.12em;
+}
+.prose-doc [data-photo] {
+  display: block;
+  margin: 1em auto;
+  width: fit-content;
+  max-width: 100%;
+}
+.prose-doc [data-photo] img {
+  margin: 0;
+  width: 100%;
+}
+.prose-doc [data-photo][data-align='left'] {
+  margin-left: 0;
+}
+.prose-doc [data-photo][data-align='right'] {
+  margin-right: 0;
+}
+.prose-doc [data-photo][data-align='row'] {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0.5em 0.5%;
+  max-width: 99%;
+}
+.prose-doc [data-photo][data-caption]:not([data-caption=''])::after {
+  content: attr(data-caption);
+  display: block;
+  margin-top: 0.45em;
+  font-size: 14px;
+  font-style: italic;
+  color: #475569;
+  text-align: center;
+}
+.prose-doc table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.prose-doc :is(td, th) {
+  position: relative;
+  padding: 8px;
+  vertical-align: top;
+  border: 1px solid #94a3b8;
+}
+.prose-doc th {
+  background: #eff6ff;
+  font-weight: bold;
+}
+.prose-doc:not(.ProseMirror) {
+  overflow-x: auto;
+}
+.prose-doc img[role='button'],
+img[role='button'][tabindex='0'].object-contain {
+  cursor: zoom-in;
 }

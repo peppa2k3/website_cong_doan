@@ -26,8 +26,8 @@
     "mongoose": "^9.13.6",
     "morgan": "^1.10.0",
     "multer": "^2.0.0",
-    "slugify": "^1.6.6",
-    "xss": "^1.0.15"
+    "sanitize-html": "^2.19.0",
+    "slugify": "^1.6.6"
   },
   "overrides": {
     "qs": "^6.17.2"

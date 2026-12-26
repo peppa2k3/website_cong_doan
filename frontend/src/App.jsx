@@ -26,6 +26,7 @@ import { PERMISSIONS } from './utils/permissions';
 const AdminLayout = lazy(() => import('./components/layout/AdminLayout'));
 const LoginPage = lazy(() => import('./pages/admin/LoginPage'));
 const DashboardPage = lazy(() => import('./pages/admin/DashboardPage'));
+const NewsEditorPage = lazy(() => import('./pages/admin/NewsEditorPage'));
 const NewsAdminPage = lazy(() => import('./pages/admin/NewsAdminPage'));
 const DocumentsAdminPage = lazy(() => import('./pages/admin/DocumentsAdminPage'));
 const OrganizationAdminPage = lazy(() => import('./pages/admin/OrganizationAdminPage'));
@@ -97,6 +98,16 @@ export default function App() {
           }
         />
 
+        <Route
+          path="/admin/news/:id/edit"
+          element={
+            <ProtectedRoute permissions={[PERMISSIONS.NEWS_MANAGE]}>
+              <AdminSuspense>
+                <NewsEditorPage />
+              </AdminSuspense>
+            </ProtectedRoute>
+          }
+        />
         {/* ---- Trang quản trị ---- */}
         <Route
           path="/admin"
