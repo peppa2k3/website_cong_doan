@@ -10,7 +10,7 @@ const newsCategories = {
 const Actions = {
   'tuyen-truyen': { label: 'Tuyên truyền', link: '/hoat-dong?category=tuyen_truyen' },
   'cham-lo': { label: 'Hoạt động chăm lo', link: '/hoat-dong?category=cham_lo' },
-  'the-thao': { label: 'Thế thao', link: '/hoat-dong?category=the_thao' },
+  'the-thao': { label: 'Thể thao', link: '/hoat-dong?category=the_thao' },
   'thi-dua': { label: 'Thi đua', link: '/hoat-dong?category=thi_dua' },
 };
 const NAV_ITEMS = [

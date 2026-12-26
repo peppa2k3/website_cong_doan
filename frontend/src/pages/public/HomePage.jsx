@@ -263,7 +263,7 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
       {hoatDong.length > 0 && (
         <section className="bg-white">
           <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-2 pb-2">
-            <SectionHeading title="Hoạt động truyền thông" viewAllHref="/hoat-dong" />
+            <SectionHeading title="Hoạt động truyền thông" viewAllHref="/hoat-dong?category=hoat_dong" />
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {hoatDong.map((n) => (
                 <NewsCard key={n._id} item={n} />
