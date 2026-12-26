@@ -7,6 +7,8 @@ import { Modal, ConfirmDialog } from '../../components/common/Modal';
 import { Pagination } from '../../components/common/Feedback';
 import RichTextEditor from '../../components/admin/RichTextEditor';
 import ImagePickerField from '../../components/admin/ImagePickerField';
+import NewsImageSettings from '../../components/admin/NewsImageSettings';
+import { defaultLayout } from '../../components/public/NewsThumbnail';
 import NewsArticleBody from '../../components/public/NewsArticleBody';
 import { parseFacebookPost } from '../../components/public/FacebookPost';
 import { useToast } from '../../context/ToastContext';
@@ -18,7 +20,7 @@ import { PERMISSIONS } from '../../utils/permissions';
 const EMPTY_FORM = {
   title: '', summary: '', content: '', category: 'tin_tuc', status: 'draft', isPinned: false, isFeatured: false,
   sourceName: '', sourceUrl: '', sourcePublishedAt: '',
-  displayOrder: '',
+  displayOrder: '', thumbnailLayout: defaultLayout,
 };
 
 export default function NewsAdminPage() {
@@ -49,6 +51,7 @@ export default function NewsAdminPage() {
     setLocalPreview(url);
     return () => URL.revokeObjectURL(url);
   }, [thumbFile]);
+  const previewSrc = thumbFile instanceof File ? localPreview : thumbFile?.preview;
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
@@ -110,6 +113,7 @@ export default function NewsAdminPage() {
     setLinkStep(item.sourceUrl ? 'review' : '');
     setEditingId(item._id);
     setForm({
+      thumbnailLayout: item.thumbnailLayout || defaultLayout,
       title: item.title, summary: item.summary || '', content: item.content, category: item.category,
       status: item.status, isPinned: item.isPinned, isFeatured: item.isFeatured,
       sourceName: item.sourceName || '', sourceUrl: item.sourceUrl || '',
@@ -282,8 +286,15 @@ export default function NewsAdminPage() {
             label="Ảnh đại diện"
             currentUrl={thumbFile?.preview}
             file={thumbFile instanceof File ? thumbFile : null}
-            onChange={(f) => setThumbFile(f)}
+            onChange={(f) => {
+              setThumbFile(f);
+              setForm(prev => ({ ...prev, thumbnailLayout: defaultLayout }));
+            }}
           />
+          {previewSrc && (
+            <NewsImageSettings src={previewSrc} layout={form.thumbnailLayout}
+              onChange={thumbnailLayout => setForm(prev => ({ ...prev, thumbnailLayout }))} />
+          )}
           {linkStep === 'review' && (
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="label">Tên nguồn
@@ -299,7 +310,7 @@ export default function NewsAdminPage() {
           )}
           <div>
             <label className="label">Nội dung</label>
-            <RichTextEditor value={form.content} onChange={(v) => setForm({ ...form, content: v })} placeholder="Soạn nội dung tin..." />
+            <RichTextEditor resizeImages value={form.content} onChange={(v) => setForm({ ...form, content: v })} placeholder="Soạn nội dung tin..." />
           </div>
           <label className="label">Mã nhúng bài viết Facebook
             <textarea className="input mt-1" rows={3} maxLength={8192} placeholder="Dán mã iframe của bài viết Facebook" value={form.facebookEmbed || ''} onChange={e => setForm({ ...form, facebookEmbed: e.target.value })} />
@@ -314,13 +325,11 @@ export default function NewsAdminPage() {
               Tin nổi bật
             </label>
           </div>
-          {linkStep === 'review' && (
-            <details className="rounded-lg border border-line p-4">
-              <summary className="cursor-pointer font-semibold">Xem trước bài viết</summary>
-              <h2 className="mt-4 font-display text-2xl font-bold">{form.title}</h2>
-              <NewsArticleBody item={{ ...form, thumbnail: thumbFile instanceof File ? localPreview : thumbFile?.preview }} />
-            </details>
-          )}
+          <details className="rounded-lg border border-line p-4">
+            <summary className="cursor-pointer font-semibold">Xem trước bài viết</summary>
+            <h2 className="mt-4 font-display text-2xl font-bold">{form.title}</h2>
+            <NewsArticleBody item={{ ...form, thumbnail: previewSrc }} />
+          </details>
           <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
             <button type="button" className="btn-outline" onClick={closeModal}>Huỷ</button>
             {linkStep === 'review' ? <>

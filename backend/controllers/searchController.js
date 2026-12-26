@@ -13,7 +13,7 @@ const search = asyncHandler(async (req, res) => {
 
   const [news, documents, faqs] = await Promise.all([
     News.find({ status: 'published', $text: { $search: q } })
-      .select('title slug summary thumbnail category publishedAt')
+      .select('title slug summary thumbnail thumbnailLayout category publishedAt')
       .limit(8),
     Document.find({ status: 'published', $text: { $search: q } })
       .select('title slug docNumber docType issuedDate fileUrl')

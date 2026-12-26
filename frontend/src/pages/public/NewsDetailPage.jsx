@@ -63,12 +63,12 @@ export default function NewsDetailPage() {
         <ArrowLeft className="h-4 w-4" /> Quay lại danh sách
       </Link>
 
-      <div className="mx-auto w-full">
+      <div className="mx-auto w-full max-w-4xl px-3 sm:px-5">
         <span className="eyebrow">{NEWS_CATEGORIES[item.category]?.label}</span>
         <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight text-ink-800 sm:text-3xl">
           {item.title}
         </h1>
-        <div className="mt-3 flex items-center gap-4 text-sm text-ink-400">
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-ink-400">
           <span className="flex items-center gap-1">
             <CalendarDays className="h-4 w-4" /> {formatDate(item.publishedAt)}
           </span>
@@ -83,7 +83,7 @@ export default function NewsDetailPage() {
         {item.galleryImages?.length > 0 && (
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {item.galleryImages.map((img, i) => (
-              <img key={i} src={img} alt={item.title + ' - ảnh ' + (i + 1)} loading="lazy" className="w-full rounded-md object-contain" />
+              <img key={i} src={img} alt={item.title + ' - ảnh ' + (i + 1)} loading="lazy" className="mx-auto max-h-[70vh] w-auto max-w-full self-center rounded-md object-contain" />
             ))}
           </div>
         )}

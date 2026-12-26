@@ -124,6 +124,22 @@ body:has(#admin-mobile-nav[open]) {
 .prose-doc ul, .prose-doc ol {
   @apply mb-4 ml-5 list-disc space-y-1;
 }
-.prose-doc img {
-  @apply my-4 rounded-md;
+/* Keep pasted icon glyphs inline. Photo dimensions may come from old HTML. */
+.prose-doc img,
+.news-editor .ql-editor img {
+  @apply mx-auto my-4 block h-auto max-w-full rounded-md object-contain;
+  max-height: min(72vh, 760px);
+}
+.news-editor .ql-editor img {
+  cursor: pointer;
+}
+.news-editor .ql-editor {
+  max-height: 55vh;
+}
+:is(.prose-doc, .news-editor .ql-editor) img:is([src*="/emoji.php"], [width="16"], [width="20"], [width="24"], [width="32"]) {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  vertical-align: -0.12em;
 }

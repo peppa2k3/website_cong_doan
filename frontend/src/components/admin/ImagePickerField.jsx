@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { UploadCloud, X } from 'lucide-react';
 
 /**
@@ -8,6 +8,8 @@ import { UploadCloud, X } from 'lucide-react';
 export default function ImagePickerField({ file, onChange, currentUrl, label = 'Chọn hình ảnh' }) {
   const inputRef = useRef(null);
   const [preview, setPreview] = useState(null);
+
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const handleFile = (f) => {
     if (!f) return;
@@ -33,7 +35,7 @@ export default function ImagePickerField({ file, onChange, currentUrl, label = '
           <>
             <img src={displayUrl} alt="preview" className="max-h-40 rounded-md object-contain" />
             <button
-              type="button"
+              type="button" aria-label="Xóa ảnh"
               onClick={(e) => {
                 e.stopPropagation();
                 setPreview(null);
@@ -55,7 +57,7 @@ export default function ImagePickerField({ file, onChange, currentUrl, label = '
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
           className="hidden"
-          onChange={(e) => handleFile(e.target.files[0])}
+          onChange={(e) => { handleFile(e.target.files[0]); e.target.value = ''; }}
         />
       </div>
     </div>

@@ -176,6 +176,25 @@ test('uploads, XSS, input checks and hierarchy', async t => {
     oldFiles.push(path.join(__dirname,'..',ok.url));
     status(await call('GET',ok.url,null),200);
   });
+  await t.test('news image layout persists, defaults to no cropping and rejects invalid crops', async () => {
+    const content = '<p><img src="/uploads/images/test.jpg" width="50%"></p>';
+    const created = status(await call('POST', '/api/news', 'editor', {
+      title: 'Image layout', content, thumbnail: '/uploads/images/test.jpg', status: 'published',
+    }), 201);
+    assert.equal(created.thumbnailLayout.fit, 'contain');
+    const route = '/api/news/' + created._id;
+    const layout = { fit: 'cover', x: 0, y: 75, zoom: 125, showInArticle: false };
+    status(await call('PUT', route, 'editor', { thumbnailLayout: layout }), 200);
+    for (const invalid of [{ x: 101 }, { y: -1 }, { zoom: 99 }, { fit: 'stretch' }]) {
+      status(await call('PUT', route, 'editor', { thumbnailLayout: invalid }), 400);
+    }
+    const { item } = status(await call('GET', '/api/public/news/' + created.slug), 200);
+    assert.deepEqual(item.thumbnailLayout, layout);
+    assert.match(item.content, /width="50%"/);
+    const list = status(await call('GET', '/api/public/news'), 200);
+    assert.deepEqual(list.find(row => row._id === created._id).thumbnailLayout, layout);
+    status(await call('DELETE', route, 'editor'), 200);
+  });
   await t.test('sanitize new and legacy news and retain safe markup', async () => {
     const content='<p onclick="void(0)">Safe <strong>text</strong></p><script>bad()</script>';
     const r=status(await call('POST','/api/news','editor',{title:'Dummy news',content,status:'published'}),201);

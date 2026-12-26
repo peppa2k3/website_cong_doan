@@ -14,11 +14,11 @@ export default function NewsArticleBody({ item }) {
 
   return (
     <>
-      {item.thumbnail && (
+      {item.thumbnail && item.thumbnailLayout?.showInArticle !== false && (
         <img
           src={item.thumbnail}
           alt={item.title}
-          className="mt-4 w-full rounded-lg object-cover"
+          className="mx-auto mt-4 block h-auto max-h-[70vh] w-auto max-w-full rounded-lg object-contain"
         />
       )}
       {source && item.summary && (
@@ -27,7 +27,7 @@ export default function NewsArticleBody({ item }) {
 
       {item.content && (
         <div
-          className="prose-doc mt-6 [&_img]:mx-auto [&_img]:block [&_img]:h-auto [&_img]:max-w-full [&_img]:border-x [&_img]:border-gray-200 [&_img]:bg-gray-50 [&_img]:p-2"
+          className="prose-doc mt-6 break-words"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.content, { USE_PROFILES: { html: true } }) }}
         />
       )}

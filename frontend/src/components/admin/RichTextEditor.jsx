@@ -12,12 +12,20 @@ const toolbar = [
   ['clean'],
 ];
 
-export default function RichTextEditor({ value, onChange, placeholder }) {
+export default function RichTextEditor({ value, onChange, placeholder, resizeImages = false }) {
   const host = useRef(null);
   const instance = useRef(null);
   const change = useRef(onChange);
   const initialValue = useRef(value);
   const lastEmitted = useRef(null);
+  const [selected, setSelected] = useState(null);
+  const resize = (width) => {
+    const editor = instance.current;
+    if (!editor?.root.contains(selected)) return setSelected(null);
+    const blot = Quill.find(selected);
+    if (!blot) return;
+    editor.formatText(editor.getIndex(blot), 1, { width: width || false, height: false }, 'user');
+  };
   const [uploadError, setUploadError] = useState('');
   change.current = onChange;
 
@@ -36,6 +44,11 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
       change.current(html);
     };
     editor.on('text-change', handler);
+    const pick = (event) => {
+      const img = event.target.closest('img');
+      setSelected(img);
+    };
+    if (resizeImages) editor.root.addEventListener('click', pick);
     editor.getModule('toolbar').addHandler('image', () => {
       const input = document.createElement('input');
       input.type = 'file';
@@ -56,11 +69,12 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
     });
     return () => {
       disposed = true;
+      editor.root.removeEventListener('click', pick);
       editor.off('text-change', handler);
       instance.current = null;
       wrapper.replaceChildren();
     };
-  }, [placeholder]);
+  }, [placeholder, resizeImages]);
 
   useEffect(() => {
     const editor = instance.current;
@@ -72,5 +86,24 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
     lastEmitted.current = value;
   }, [value]);
 
-  return <div><div ref={host} />{uploadError && <p role="alert" className="text-xs text-union-700">{uploadError}</p>}</div>;
+  return (
+    <div className={resizeImages ? 'news-editor' : ''}>
+      <div ref={host} />
+      {resizeImages && (
+        <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-md bg-slate-50 p-2 text-sm text-ink-600">
+          {selected ? (
+            <>
+              <img src={selected.src} alt="Ảnh đang chỉnh" className="h-10 w-10 object-contain" />
+              <span>Độ rộng ảnh</span>
+              {['', '25%', '50%', '75%', '100%'].map(width => (
+                <button key={width} type="button" className="rounded border border-line bg-white px-2 py-1 hover:border-union-500"
+                  onClick={() => resize(width)}>{width || 'Tự động'}</button>
+              ))}
+            </>
+          ) : 'Chọn một ảnh trong nội dung để chỉnh độ rộng.'}
+        </div>
+      )}
+      {uploadError && <p role="alert" className="text-xs text-union-700">{uploadError}</p>}
+    </div>
+  );
 }
