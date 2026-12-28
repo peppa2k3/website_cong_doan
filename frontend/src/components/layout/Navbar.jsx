@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, Search, ShieldCheck, Phone, ChevronDown } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { Menu, X, Search, ArrowUp, ChevronDown } from 'lucide-react';
 
 const newsCategories = {
   'tin-tuc': { label: 'Tin tức Công đoàn', link: '/tin-tuc?category=tin_tuc' },
@@ -124,6 +123,34 @@ function NavItem({ item, mobile = false, active = false, onNavigate }) {
   );
 }
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setVisible(window.scrollY > 300);
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', updateVisibility);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      aria-label="Lên đầu trang"
+      title="Lên đầu trang"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 grid h-11 w-11 place-items-center rounded-full bg-blue-700 text-white shadow-lg hover:bg-blue-800 sm:right-6"
+      onClick={() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+      }}
+    >
+      <ArrowUp className="h-5 w-5" aria-hidden="true" />
+    </button>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -146,10 +173,24 @@ export default function Navbar() {
       })
     : null;
   const currentNavLabel = currentNavOption?.label || currentNavItem?.label || 'Trang chủ';
-  const { user } = useAuth();
   const toggleRef = useRef(null);
-  const adminPath = user ? '/admin' : '/admin/login';
-  const adminLabel = user ? 'Trang quản trị' : 'Đăng nhập quản trị';
+
+  const mobileNavRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const panel = mobileNavRef.current;
+    const updateHeight = () => {
+      panel.style.maxHeight = `calc(100dvh - ${panel.getBoundingClientRect().top}px)`;
+    };
+    updateHeight();
+    window.addEventListener('resize', updateHeight);
+    window.addEventListener('scroll', updateHeight, { passive: true });
+    return () => {
+      window.removeEventListener('resize', updateHeight);
+      window.removeEventListener('scroll', updateHeight);
+    };
+  }, [open]);
 
   const submitSearch = (e) => {
     e.preventDefault();
@@ -160,17 +201,8 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className="relative top-0 z-50 bg-white shadow-md [--nav-height:4.5rem] md:[--nav-height:6.75rem]"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && open) {
-          setOpen(false);
-          toggleRef.current?.focus();
-        }
-      }}
-    >
+    <>
       <header className="container-page w-full overflow-hidden border border-[#deded2] bg-[#fffde9]">
-        {/* Header content */}{' '}
         <Link to="/" onClick={() => setOpen(false)}>
           <div className="relative flex min-h-[90px] w-full items-center gap-3 bg-[radial-gradient(ellipse_at_center,#fffef2_0%,#fffbe5_100%)] px-3 py-2 sm:gap-4 sm:px-6 lg:gap-5 lg:px-10">
             {/* Decorative background */}
@@ -210,9 +242,15 @@ export default function Navbar() {
           </div>
         </Link>
       </header>
-      {/* sticky top-0 z-50 container-page mx-auto flex h-[48px] w-full items-center justify-between
-      gap-4 bg-blue-500 px-4 shadow-md */}
-      <div className="container-page mx-auto flex h-[48px] w-full items-center justify-between gap-4 bg-blue-500 px-4 text-white">
+      <header
+        className="container-page sticky top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-4 bg-blue-500 px-4 text-white shadow-md"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && open) {
+            setOpen(false);
+            toggleRef.current?.focus();
+          }
+        }}
+      >
         <div className="min-w-0 flex-1 xl:hidden">
           <span className="block truncate text-sm font-semibold text-white" aria-live="polite">
             {currentNavLabel}
@@ -253,7 +291,7 @@ export default function Navbar() {
           <button
             ref={toggleRef}
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-lg text-slate-600 hover:bg-slate-100 xl:hidden"
+            className="grid h-11 w-11 place-items-center rounded-lg text-white hover:bg-blue-700 xl:hidden"
             onClick={() => setOpen((current) => !current)}
             aria-label={open ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={open}
@@ -262,57 +300,51 @@ export default function Navbar() {
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
-      </div>
-      <div
-        id="public-mobile-nav"
-        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white shadow-xl xl:hidden ${open ? '' : 'hidden'}`}
-      >
-        <div className="container-page py-3">
-          {/* <Link
-            to={adminPath}
-            onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center gap-2 rounded-lg bg-blue-50 px-3 text-sm font-semibold text-blue-800 hover:bg-blue-100"
-          >
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            {adminLabel}
-          </Link> */}
-          <form onSubmit={submitSearch} className="relative mb-2 mt-3">
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm kiếm..."
-              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-blue-500 focus:outline-none"
-              aria-label="Tìm kiếm toàn website"
-            />
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
-          </form>
+        <div
+          ref={mobileNavRef}
+          id="public-mobile-nav"
+          className={`absolute inset-x-0 top-full max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white shadow-xl xl:hidden ${open ? '' : 'hidden'}`}
+        >
+          <div className="container-page py-3">
+            <form onSubmit={submitSearch} className="relative mb-2 mt-3">
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Tìm kiếm..."
+                className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-blue-500 focus:outline-none"
+                aria-label="Tìm kiếm toàn website"
+              />
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
+            </form>
 
-          <nav aria-label="Điều hướng chính" className="flex flex-col">
-            {NAV_ITEMS.map((item) => {
-              const active =
-                item.options &&
-                (location.pathname === item.to || location.pathname.startsWith(`${item.to}/`));
+            <nav aria-label="Điều hướng chính" className="flex flex-col">
+              {NAV_ITEMS.map((item) => {
+                const active =
+                  item.options &&
+                  (location.pathname === item.to || location.pathname.startsWith(`${item.to}/`));
 
-              return (
-                <NavItem
-                  key={item.to}
-                  item={item}
-                  active={Boolean(active)}
-                  mobile
-                  onNavigate={() => setOpen(false)}
-                />
-              );
-            })}
-            <Link
-              to="/tra-cuu"
-              onClick={() => setOpen(false)}
-              className="border-b border-slate-100 py-3 text-sm font-semibold text-slate-700 hover:text-blue-600"
-            >
-              Tra cứu trạng thái xử lý
-            </Link>
-          </nav>
+                return (
+                  <NavItem
+                    key={item.to}
+                    item={item}
+                    active={Boolean(active)}
+                    mobile
+                    onNavigate={() => setOpen(false)}
+                  />
+                );
+              })}
+              <Link
+                to="/tra-cuu"
+                onClick={() => setOpen(false)}
+                className="border-b border-slate-100 py-3 text-sm font-semibold text-slate-700 hover:text-blue-600"
+              >
+                Tra cứu trạng thái xử lý
+              </Link>
+            </nav>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <BackToTop />
+    </>
   );
 }
