@@ -1,7 +1,7 @@
 export const NEWS_CATEGORIES = {
-  tin_tuc: { label: 'Tin tức', path: 'tin-tuc' },
-  thong_bao: { label: 'Thông báo', path: 'thong-bao' },
-  hoat_dong: { label: 'Hoạt động truyền thông', path: 'hoat-dong' },
+  tin_tuc: { label: 'Tin tức công đoàn', path: 'tin-tuc' },
+  thong_bao: { label: 'Thông báo chung', path: 'thong-bao' },
+  hoat_dong: { label: 'Tất cả hoạt động', path: 'hoat-dong' },
   tuyen_truyen: { label: 'Tuyên truyền', path: 'tuyen-truyen' },
   cham_lo: { label: 'Hoạt động chăm lo', path: 'cham-lo' },
   the_thao: { label: 'Thể thao', path: 'the-thao' },

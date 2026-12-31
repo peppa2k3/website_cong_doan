@@ -53,18 +53,26 @@ export default function HomePage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true); setError(false);
+    setLoading(true);
+    setError(false);
     Promise.allSettled([
-      api.get('/public/banners', { params: { position: 'home_slider' }, signal: controller.signal }),
+      api.get('/public/banners', {
+        params: { position: 'home_slider' },
+        signal: controller.signal,
+      }),
       api.get('/public/news/highlights', { signal: controller.signal }),
       api.get('/public/documents', { params: { limit: 5 }, signal: controller.signal }),
-    ]).then(([b, h, d]) => {
-      if (controller.signal.aborted) return;
-      if (b.status === 'fulfilled') setBanners(b.value.data.data);
-      if (h.status === 'fulfilled') setHighlights(h.value.data.data);
-      if (d.status === 'fulfilled') setDocuments(d.value.data.data);
-      setError([b, h, d].some(r => r.status === 'rejected'));
-    }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    ])
+      .then(([b, h, d]) => {
+        if (controller.signal.aborted) return;
+        if (b.status === 'fulfilled') setBanners(b.value.data.data);
+        if (h.status === 'fulfilled') setHighlights(h.value.data.data);
+        if (d.status === 'fulfilled') setDocuments(d.value.data.data);
+        setError([b, h, d].some((r) => r.status === 'rejected'));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
     return () => controller.abort();
   }, [attempt]);
 
@@ -152,173 +160,178 @@ Thông qua chương trình, người lao động được nâng cao nhận thứ
 
   return (
     <>
-      {error && <div role="alert" className="container-page py-2 text-sm text-union-700">Một số nội dung chưa tải được. <button className="underline" onClick={() => setAttempt(a => a + 1)}>Thử lại</button></div>}
-    <div>
-      <section className="container-page relative h-auto min-h-[336px] overflow-hidden bg-sky-600 py-4 text-white lg:h-[336px]">
-        {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
-        <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[50%] select-none">
-          <img
-            src="/daihoi2025-1.JPG"
-            alt="Logo Billion VN"
-            className="h-full w-full object-cover object-center opacity-40 sm:opacity-100"
-          />
-        </div>
-
-        {/* LỚP 2: Nền màu xanh đè lên trên, nhưng MỜ DẦN VỀ BÊN PHẢI để làm lộ bức ảnh ở Lớp 1 */}
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600"
-          style={{
-            maskImage: 'linear-gradient(to right, black 0%, black 35%, transparent 85%)',
-            WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
-          }}
-        />
-        {/* <div className="relative z-10 flex flex-col gap-3"></div> */}
-        <div className="py-auto relative z-10">
-          <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Cổng thông tin điện tử Công đoàn</span>
+      {/* {error && <div role="alert" className="container-page py-2 text-sm text-union-700">Một số nội dung chưa tải được. <button className="underline" onClick={() => setAttempt(a => a + 1)}>Thử lại</button></div>} */}
+      <div>
+        <section className="container-page relative h-auto min-h-[336px] overflow-hidden bg-sky-600 py-4 text-white lg:h-[336px]">
+          {/* LỚP 1: Ảnh công ty gốc nằm ở dưới cùng bên phải (rõ nét 100%, không bị đổi màu) */}
+          <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[50%] select-none">
+            <img
+              src="/daihoi2025-1.JPG"
+              alt="Logo Billion VN"
+              className="h-full w-full object-cover object-center opacity-40 sm:opacity-100"
+            />
           </div>
-          {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
-          <div className="relative my-2">
-            <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-4 py-3 shadow-2xl sm:px-8 sm:py-4">
-              {/* <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl"> */}
-              {/* Tiêu đề chính */}
-              <h1 className="text-xl font-extrabold leading-tight sm:text-4xl lg:text-4xl">
-                <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-ink-600 text-transparent drop-shadow-md">
-                  "Đồng hành cùng đoàn viên,
-                </span>{' '}
-                <br className="hidden lg:block" />
-                <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-ink-600 text-transparent drop-shadow-md">
-                  lan tỏa tiếng nói người lao động"
-                </span>
-              </h1>
-            </div>
-          </div>
-          <p className="max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-lg">
-            Nơi cập nhật tin tức, văn bản và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi ích
-            hợp pháp của đoàn viên & người lao động.
-          </p>{' '}
-          <div className="grid w-full grid-cols-2 gap-2 pt-3 sm:w-fit sm:grid-cols-3 sm:gap-3 sm:pt-4">
-            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
-              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
-              <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
-            </div>
-            <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
-              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">24/7</div>
-              <div className="text-xs text-sky-100">Lắng nghe & Hỗ trợ</div>
-            </div>
-            <div className="col-span-2 rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md sm:col-span-1">
-              <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">Đoàn kết</div>
-              <div className="text-xs text-sky-100">Phát triển bền vững</div>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-2 pb-2 */}
-      <div className="container-page mt-2 block p-0">
-        <BannerSlider banners={banners} />
-      </div>
 
-      {/* THÔNG BÁO MỚI */}
-      {highlights?.pinned?.length > 0 && (
-        <section className="container-page mt-2 p-0">
-          <div className="flex flex-col gap-4 rounded-lg border border-union-100 bg-union-50/60 p-4 sm:flex-row sm:items-center">
-            <div className="flex shrink-0 items-center gap-2 font-display font-bold text-union-600">
-              <Megaphone className="h-5 w-5" /> Thông báo mới
-            </div>
-            <div className="flex-1 divide-y divide-union-100 sm:flex sm:flex-wrap sm:gap-x-6 sm:divide-y-0">
-              {highlights.pinned.slice(0, 4).map((n) => (
-                <Link
-                  key={n._id}
-                  to={`/tin-tuc/${n.slug}`}
-                  className="flex items-center justify-between gap-3 py-2 text-sm text-ink-700 hover:text-union-600 sm:py-1"
-                >
-                  <span className="truncate">{n.title}</span>
-                  <span className="shrink-0 text-xs text-ink-400">{formatDate(n.publishedAt)}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Khong gian van hoa HCM */}
-      <HomeSlider data={kgvhhcm} />
-      <HomeSlider data={phongchongmatuy260805} />
-
-      {/* TIN NỔI BẬT */}
-      {highlights?.featured?.length > 0 && (
-        <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-red-100 p-2 pb-2">
-          <SectionHeading title="Tin nổi bật" viewAllHref="/tin-tuc" />
+          {/* LỚP 2: Nền màu xanh đè lên trên, nhưng MỜ DẦN VỀ BÊN PHẢI để làm lộ bức ảnh ở Lớp 1 */}
           <div
-            className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${highlights.featured.length >= 3 ? 'lg:grid-cols-3' : ''}`}
-          >
-            {highlights.featured.slice(0, 5).map((n) => (
-              <NewsCard key={n._id} item={n} size="uniform" />
-            ))}
-          </div>
-        </section>
-      )}
-      {/* HOẠT ĐỘNG TRUYỀN THÔNG */}
-      {hoatDong.length > 0 && (
-        <section className="bg-white">
-          <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-2 pb-2">
-            <SectionHeading title="Hoạt động truyền thông" viewAllHref="/hoat-dong?category=hoat_dong" />
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {hoatDong.map((n) => (
-                <NewsCard key={n._id} item={n} />
-              ))}
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600"
+            style={{
+              maskImage: 'linear-gradient(to right, black 0%, black 35%, transparent 85%)',
+              WebkitMaskImage: 'linear-gradient(to right, black 0%, black 50%, transparent 90%)',
+            }}
+          />
+          {/* <div className="relative z-10 flex flex-col gap-3"></div> */}
+          <div className="py-auto relative z-10">
+            <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-yellow-300/60 bg-yellow-400/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-yellow-200 backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Cổng thông tin điện tử Công đoàn</span>
+            </div>
+            {/* Dải Ruy-băng Vàng Kim mang tinh thần Đại hội */}
+            <div className="relative my-2">
+              <div className="inline-block max-w-full rounded-r-2xl border-l-8 border-[#801B24] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 px-4 py-3 shadow-2xl sm:px-8 sm:py-4">
+                {/* <h1 className="font-display text-3xl font-black uppercase tracking-wide text-[#801B24] drop-shadow-sm sm:text-3xl"> */}
+                {/* Tiêu đề chính */}
+                <h1 className="text-xl font-extrabold leading-tight sm:text-4xl lg:text-4xl">
+                  <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-ink-600 text-transparent drop-shadow-md">
+                    "Đồng hành cùng đoàn viên,
+                  </span>{' '}
+                  <br className="hidden lg:block" />
+                  <span className="bg-gradient-to-r via-amber-200 to-white bg-clip-text text-ink-600 text-transparent drop-shadow-md">
+                    lan tỏa tiếng nói người lao động"
+                  </span>
+                </h1>
+              </div>
+            </div>
+            <p className="max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-lg">
+              Nơi cập nhật tin tức, văn bản và tiếp nhận ý kiến, phản ánh nhằm bảo vệ quyền, lợi ích
+              hợp pháp của đoàn viên & người lao động.
+            </p>{' '}
+            <div className="grid w-full grid-cols-2 gap-2 pt-3 sm:w-fit sm:grid-cols-3 sm:gap-3 sm:pt-4">
+              <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+                <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">100%</div>
+                <div className="text-xs text-sky-100">Bảo vệ quyền, lợi ích hợp pháp</div>
+              </div>
+              <div className="rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md">
+                <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">24/7</div>
+                <div className="text-xs text-sky-100">Lắng nghe & Hỗ trợ</div>
+              </div>
+              <div className="col-span-2 rounded-xl border border-white/20 bg-white/15 p-3 text-center shadow-lg backdrop-blur-md sm:col-span-1">
+                <div className="text-xl font-extrabold text-yellow-300 sm:text-2xl">Đoàn kết</div>
+                <div className="text-xs text-sky-100">Phát triển bền vững</div>
+              </div>
             </div>
           </div>
         </section>
-      )}
-      {/* VĂN BẢN MỚI + QUICK ACCESS */}
-      <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-4 pb-4">
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <SectionHeading title="Văn bản mới ban hành" />
-            <div className="space-y-3">
-              {documents.map((d) => (
-                <DocumentRow key={d._id} item={d} />
-              ))}
-              {documents.length === 0 && (
-                <p className="text-sm text-ink-400">Chưa có văn bản nào.</p>
-              )}
-            </div>
-            <Link
-              to="/van-ban"
-              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-union-600 hover:underline sm:hidden"
-            >
-              Xem tất cả văn bản <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div>
-            <SectionHeading title="Kênh tiếp nhận ý kiến" />
-            <div className="space-y-3">
-              {QUICK_ACCESS.map((q) => (
-                <Link
-                  key={q.title}
-                  to={q.href}
-                  className="card flex h-[78px] items-center gap-3 p-2 hover:border-union-300 hover:shadow-md"
-                >
-                  <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${ACCENT[q.color]}`}
-                  >
-                    <q.icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-medium text-ink-800">{q.title}</p>
-                    <p className="truncate text-xs text-ink-400">{q.desc}</p>
-                  </div>
-                  <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-ink-300" />
-                </Link>
-              ))}
-            </div>
-          </div>
+        {/* container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-2 pb-2 */}
+        <div className="container-page mt-2 block p-0">
+          <BannerSlider banners={banners} />
         </div>
-      </section>
-    </div>
+
+        {/* THÔNG BÁO MỚI */}
+        {highlights?.pinned?.length > 0 && (
+          <section className="container-page mt-2 p-0">
+            <div className="flex flex-col gap-4 rounded-lg border border-union-100 bg-union-50/60 p-4 sm:flex-row sm:items-center">
+              <div className="flex shrink-0 items-center gap-2 font-display font-bold text-union-600">
+                <Megaphone className="h-5 w-5" /> Thông báo mới
+              </div>
+              <div className="flex-1 divide-y divide-union-100 sm:flex sm:flex-wrap sm:gap-x-6 sm:divide-y-0">
+                {highlights.pinned.slice(0, 4).map((n) => (
+                  <Link
+                    key={n._id}
+                    to={`/tin-tuc/${n.slug}`}
+                    className="flex items-center justify-between gap-3 py-2 text-sm text-ink-700 hover:text-union-600 sm:py-1"
+                  >
+                    <span className="truncate">{n.title}</span>
+                    <span className="shrink-0 text-xs text-ink-400">
+                      {formatDate(n.publishedAt)}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Khong gian van hoa HCM */}
+        <HomeSlider data={kgvhhcm} />
+        <HomeSlider data={phongchongmatuy260805} />
+
+        {/* TIN NỔI BẬT */}
+        {highlights?.featured?.length > 0 && (
+          <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-red-100 p-2 pb-2">
+            <SectionHeading title="Tin nổi bật" viewAllHref="/tin-tuc" />
+            <div
+              className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${highlights.featured.length >= 3 ? 'lg:grid-cols-3' : ''}`}
+            >
+              {highlights.featured.slice(0, 5).map((n) => (
+                <NewsCard key={n._id} item={n} size="uniform" />
+              ))}
+            </div>
+          </section>
+        )}
+        {/* HOẠT ĐỘNG TRUYỀN THÔNG */}
+        {hoatDong.length > 0 && (
+          <section className="bg-white">
+            <div className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-2 pb-2">
+              <SectionHeading
+                title="Hoạt động truyền thông"
+                viewAllHref="/hoat-dong?category=hoat_dong"
+              />
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {hoatDong.map((n) => (
+                  <NewsCard key={n._id} item={n} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+        {/* VĂN BẢN MỚI + QUICK ACCESS */}
+        <section className="container-page text-blue mt-2 block rounded-xl border-2 bg-orange-100 p-4 pb-4">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <SectionHeading title="Văn bản mới ban hành" />
+              <div className="space-y-3">
+                {documents.map((d) => (
+                  <DocumentRow key={d._id} item={d} />
+                ))}
+                {documents.length === 0 && (
+                  <p className="text-sm text-ink-400">Chưa có văn bản nào.</p>
+                )}
+              </div>
+              <Link
+                to="/van-ban"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-union-600 hover:underline sm:hidden"
+              >
+                Xem tất cả văn bản <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div>
+              <SectionHeading title="Kênh tiếp nhận ý kiến" />
+              <div className="space-y-3">
+                {QUICK_ACCESS.map((q) => (
+                  <Link
+                    key={q.title}
+                    to={q.href}
+                    className="card flex h-[78px] items-center gap-3 p-2 hover:border-union-300 hover:shadow-md"
+                  >
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${ACCENT[q.color]}`}
+                    >
+                      <q.icon className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-medium text-ink-800">{q.title}</p>
+                      <p className="truncate text-xs text-ink-400">{q.desc}</p>
+                    </div>
+                    <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-ink-300" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }
